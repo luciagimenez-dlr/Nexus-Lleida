@@ -2,13 +2,18 @@
 // each flagged playable or blocked (with the reason) via the engine's canPlay.
 import { canPlay } from '../engine/state.js';
 
+// Data names are Title Case; the UI is sentence case (place names kept).
+const KEEP = new Set(['Lleida']);
+export const sectorName = (model, id) => (model.sectors[id]?.n ?? id)
+  .split(' ').map((w, i) => (i === 0 || KEEP.has(w) ? w : w.toLowerCase())).join(' ');
+
 export function tierCatalog(model, state, tier) {
   const groups = new Map();
   for (const d of model.decisions) {
     if (d.tier !== tier) continue;
     const check = canPlay(state, d);
     const blocked = check.ok ? null : check.reason;
-    if (!groups.has(d.sector)) groups.set(d.sector, { sector: d.sector, name: model.sectors[d.sector]?.n ?? d.sector, items: [] });
+    if (!groups.has(d.sector)) groups.set(d.sector, { sector: d.sector, name: sectorName(model, d.sector), items: [] });
     groups.get(d.sector).items.push({ decision: d, blocked });
   }
   return [...groups.values()].sort((a, b) => a.sector.localeCompare(b.sector, 'en', { numeric: true }));

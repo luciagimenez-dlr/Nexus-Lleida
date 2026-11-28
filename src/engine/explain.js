@@ -13,7 +13,7 @@ export function explainDecision(model, entry) {
   const steps = [];
 
   steps.push({
-    title: `1. Escala del tier ${d.tier}`,
+    title: `1. Escala del nivell ${d.tier}`,
     lines: [`S = ${tier.S}: cada delta de perfil és m × S × volatilitat, limitat a ±${tier.S}.`],
   });
 

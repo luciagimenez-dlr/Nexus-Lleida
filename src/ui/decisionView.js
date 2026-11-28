@@ -5,6 +5,7 @@ import { explainDecision } from '../engine/explain.js';
 import { groupRows, headline, priorities } from '../engine/summary.js';
 import { ICON } from './icons.js';
 import { PROFILE_LABEL } from './avatars.js';
+import { sectorName } from './actionCatalog.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const sign = (n) => (n > 0 ? `+${n}` : `${n}`);
@@ -54,10 +55,13 @@ export function renderDecisionView(el, { model, state, entry, city, onClose }) {
   const steps = explainDecision(model, entry);
   const pr = priorities(model, state.log, entry.turn);
   const updated = Object.values(entry.adjust).some(Boolean);
+  const hadFocus = !opening && el.contains(document.activeElement);
+  const openSteps = opening ? null : [...el.querySelectorAll('details')].map((x) => x.open);
+  const scroll = el.scrollTop;
   el.hidden = false;
   el.innerHTML = `
     <header class="dv-head">
-      <div><span class="decision__meta"><span class="tier-tag">${d.tier}</span>Torn ${entry.turn} · ${esc(model.sectors[d.sector]?.n ?? d.sector)} · ${zone.id} ${esc(zone.name)}</span>
+      <div><span class="decision__meta"><span class="tier-tag">${d.tier}</span>Torn ${entry.turn} · ${esc(sectorName(model, d.sector))} · ${zone.id} ${esc(zone.name)}</span>
       <h2 id="dv-title">${esc(d.title)}</h2>
       <p class="dv-headline">${esc(headline(entry, label))}${updated ? ' <span class="dv-updated">nota actualitzada</span>' : ''}</p></div>
       <button class="dv-close" aria-label="Tancar">${ICON.close}</button>
@@ -74,7 +78,7 @@ export function renderDecisionView(el, { model, state, entry, city, onClose }) {
         <div class="reaction__txt">«${esc(v.txt)}»</div></div>`).join('') || '<p class="muted">Encara cap veu.</p>'}
     </section>
     <section><h3>Com s'ha calculat</h3>
-      ${steps.map((s) => `<details${s.title.startsWith('5') ? ' open' : ''}><summary>${esc(s.title)}</summary><ul>${s.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>`).join('')}
+      ${steps.map((s, i) => `<details${(openSteps ? openSteps[i] : s.title.startsWith('5')) ? ' open' : ''}><summary>${esc(s.title)}</summary><ul>${s.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>`).join('')}
     </section>`;
   el.querySelector('.dv-close').addEventListener('click', onClose);
   el.onkeydown = (e) => { if (e.key === 'Escape') onClose(); };
@@ -82,6 +86,9 @@ export function renderDecisionView(el, { model, state, entry, city, onClose }) {
     el.dataset.turn = String(entry.turn);
     el.scrollTop = 0;
     el.querySelector('.dv-close').focus();
+  } else {
+    el.scrollTop = scroll;
+    if (hadFocus) el.querySelector('.dv-close').focus({ preventScroll: true });
   }
 }
 

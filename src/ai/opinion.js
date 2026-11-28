@@ -2,6 +2,7 @@
 // 2-sentence "Què ha passat" explanation (/api/city, cached per feedbackVersion).
 import { pendingEntries, applyOpinion, closeRound, MAX_VOICES_PER_ROUND, finalDelta } from '../engine/opinion.js';
 import { priorities } from '../engine/summary.js';
+import { PROFILE_LABEL } from '../ui/avatars.js';
 import { decisionInfo, zoneInfo } from './payload.js';
 import { postJson, DEBATE_TIMEOUT_MS } from './client.js';
 
@@ -91,7 +92,7 @@ export function buildCityPayload(model, state, entry) {
 function localCity(model, state, entry) {
   const zone = model.zonesById[entry.zoneId];
   const pr = priorities(model, state.log, entry.turn);
-  const names = (ids) => ids.map((p) => shortOf(model, p)).join(' i ');
+  const names = (ids) => ids.map((p) => PROFILE_LABEL[p] ?? shortOf(model, p)).join(' i ');
   return [
     `Al voltant de ${zone.landmark} encara se'n parla.`,
     pr.forgotten.length ? `Fins ara afavoreixes ${names(pr.prioritized) || 'pocs grups'} i deixes enrere ${names(pr.forgotten)}.`

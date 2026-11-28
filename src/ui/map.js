@@ -27,7 +27,7 @@ export function createMap(el, { geojson, provisional, model, onSelect }) {
       layers[id] = layer;
       const z = model.zonesById[id];
       const name = feature.properties.name ?? z?.name ?? id;
-      layer.bindTooltip(`<b>${id} · ${name}</b>${z ? `<br>${z.landmark}` : ''}`, { sticky: true, className: 'zone-tip' });
+      layer.bindTooltip(`<b>${id} · ${name}</b>${z ? `<br>${z.landmark}` : ''}`, { sticky: true, direction: 'top', offset: [0, -12], className: 'zone-tip' });
       layer.on('click', () => onSelect(id));
       // Keyboard: zones are focusable SVG paths (Enter/Space selects).
       layer.on('add', () => {
