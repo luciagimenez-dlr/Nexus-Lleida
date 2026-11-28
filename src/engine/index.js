@@ -9,3 +9,5 @@ export * from './offer.js';
 export * from './citizens.js';
 export * from './opinion.js';
 export * from './explain.js';
+export * from './context.js';
+export * from './config.js';

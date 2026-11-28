@@ -3,11 +3,12 @@ import { PROFILE_IDS, START_SAT, SAT_MIN, SAT_MAX } from './model.js';
 import { createRng } from './rng.js';
 import { clamp, sampleDecision } from './sample.js';
 import { computeZoneImpact } from './zones.js';
-import { influenceGain, unlockedTiers, currentTier } from './influence.js';
+import { explainInfluence, unlockedTiers, currentTier } from './influence.js';
 import { polarization } from './polarization.js';
 import { newLogEntry } from './opinion.js';
+import { GAME_CONFIG, MEMORY_SIZE } from './config.js';
 
-export const MEMORY_SIZE = 5;
+export { MEMORY_SIZE };
 
 const startSat = () => Object.fromEntries(PROFILE_IDS.map((p) => [p, START_SAT]));
 
@@ -15,7 +16,11 @@ export function zoneOverall(zone, sat) {
   return PROFILE_IDS.reduce((a, p) => a + sat[p] * zone.profileShare[p], 0);
 }
 
-export function createState(model, seed = 42) {
+export function cityOverall(model, zones) {
+  return model.zones.reduce((a, z) => a + zones[z.id].overall * z.share, 0);
+}
+
+export function createState(model, seed = 42, config = {}) {
   const zones = {};
   for (const z of model.zones) {
     const sat = startSat();
@@ -33,26 +38,56 @@ export function createState(model, seed = 42) {
     used: [],
     log: [],
     lastResult: null,
+    config: { ...GAME_CONFIG, ...config },
+    round: 1,
+    roundsDone: 0,
+    actionsInRound: 0,
+    end: null,
   };
+}
+
+// Plan v2 point 11: N rounds, or reaching the win tier (optionally with a city floor).
+export function checkEnd(state, model) {
+  const c = state.config ?? GAME_CONFIG;
+  const city = cityOverall(model, state.zones);
+  if (c.loseCityBelow != null && city < c.loseCityBelow) return { result: 'lose', reason: 'city', city };
+  if (c.winTier && state.unlocked.includes(c.winTier) && (c.winCityAbove == null || city > c.winCityAbove)) {
+    return { result: 'win', reason: 'tier', city };
+  }
+  if (c.maxRounds != null && state.roundsDone >= c.maxRounds) return { result: 'end', reason: 'rounds', city };
+  return null;
+}
+
+export function actionsLeft(state) {
+  const c = state.config ?? GAME_CONFIG;
+  return Math.max(0, c.actionsPerRound - (state.actionsInRound ?? 0));
+}
+
+export function endRound(state, model) {
+  const next = { ...state, round: state.round + 1, roundsDone: state.roundsDone + 1, actionsInRound: 0 };
+  return { ...next, end: checkEnd(next, model) };
 }
 
 export function canPlay(state, decision) {
   if (!decision) return { ok: false, reason: 'unknown_decision' };
+  if (state.end) return { ok: false, reason: 'game_over' };
+  if (state.config && !state.config.autoEndRound && actionsLeft(state) === 0) return { ok: false, reason: 'round_limit' };
   if (state.used.includes(decision.id)) return { ok: false, reason: 'already_used' };
   if (!state.unlocked.includes(decision.tier)) return { ok: false, reason: 'tier_locked' };
   return { ok: true };
 }
 
-export function applyDecision(state, model, decisionId, zoneId, overrides = {}) {
+// opts.paramValue: slider value for decision.param.
+export function applyDecision(state, model, decisionId, zoneId, overrides = {}, opts = {}) {
   const decision = model.decisionsById[decisionId];
   const check = canPlay(state, decision);
   if (!check.ok) throw new Error(`Cannot play ${decisionId}: ${check.reason}`);
   if (!model.zonesById[zoneId]) throw new Error(`Unknown zone ${zoneId}`);
 
   const rng = createRng(state.rngState);
-  const samples = sampleDecision(model, decision, rng, overrides);
+  const samples = sampleDecision(model, decision, rng, overrides, opts);
   const deltas = samples.map((s) => s.delta);
-  const impact = computeZoneImpact(model, decision, samples, zoneId);
+  const impact = computeZoneImpact(model, decision, samples, zoneId, state.zones);
   const turn = state.turn + 1;
 
   const profiles = { ...state.profiles };
@@ -67,12 +102,13 @@ export function applyDecision(state, model, decisionId, zoneId, overrides = {}) 
     for (const p of PROFILE_IDS) sat[p] = clamp(sat[p] + zi.deltas[p], SAT_MIN, SAT_MAX);
     const memory = [
       ...prev.memory,
-      { turn, id: decision.id, sector: decision.sector, delta: Math.round(zi.overall), tags },
+      { turn, id: decision.id, sector: decision.sector, target: zoneId, delta: Math.round(zi.overall), tags },
     ].slice(-MEMORY_SIZE);
     zones[z.id] = { sat, overall: zoneOverall(z, sat), memory };
   }
 
-  const gain = influenceGain(model, decision.tier, deltas);
+  const influenceInfo = explainInfluence(model, decision.tier, deltas, state.influence);
+  const gain = influenceInfo.gain;
   const influence = state.influence + gain;
   const unlocked = unlockedTiers(model, influence);
   const newlyUnlocked = unlocked.filter((t) => !state.unlocked.includes(t));
@@ -84,11 +120,13 @@ export function applyDecision(state, model, decisionId, zoneId, overrides = {}) 
     zoneImpact: impact.zones,
     cityDelta: impact.city,
     influenceGain: gain,
+    influence: influenceInfo,
+    paramValue: decision.param ? (opts.paramValue ?? decision.param.default) : null,
     newlyUnlocked,
     polarization: polarization(samples),
   };
 
-  return {
+  const next = {
     ...state,
     turn,
     rngState: rng.getState(),
@@ -100,5 +138,8 @@ export function applyDecision(state, model, decisionId, zoneId, overrides = {}) 
     used: [...state.used, decision.id],
     log: [...(state.log ?? []), newLogEntry(turn, lastResult)],
     lastResult,
+    actionsInRound: (state.actionsInRound ?? 0) + 1,
   };
+  if (next.config?.autoEndRound && actionsLeft(next) === 0) return endRound(next, model);
+  return { ...next, end: checkEnd(next, model) };
 }
