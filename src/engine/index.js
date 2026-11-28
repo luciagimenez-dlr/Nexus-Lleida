@@ -5,3 +5,4 @@ export * from './zones.js';
 export * from './influence.js';
 export * from './polarization.js';
 export * from './state.js';
+export * from './offer.js';
