@@ -7,6 +7,9 @@ import { createMap } from './ui/map.js';
 import { renderBars } from './ui/bars.js';
 import { renderDecisionPanel } from './ui/decisionPanel.js';
 import { renderReactions } from './ui/reactions.js';
+import { renderDecisionView, renderBell } from './ui/decisionView.js';
+import { runOpinionRound, cityTalk } from './ai/opinion.js';
+import { pendingEntries, shouldRunRound, markRead, unreadTotal } from './engine/opinion.js';
 
 const params = new URLSearchParams(location.search);
 const seed = Number(params.get('seed') ?? 42);
@@ -19,13 +22,23 @@ let selectedZone = null;
 let reactions = [];
 let debate = null;
 let busy = false;
+let openTurn = null; // decision view
+let city = null; // { turn, version, lines, loading }
+let roundBusy = false;
+let lastRound = { turn: 0, at: Date.now() };
 
 document.querySelector('#app').innerHTML = `
   <aside class="panel panel--left"></aside>
-  <main id="map"></main>
+  <main class="stage">
+    <div id="map"></div>
+    <button class="bell" aria-label="Notificacions"></button>
+    <section class="dview" hidden></section>
+  </main>
   <aside class="panel panel--right"></aside>`;
 const left = document.querySelector('.panel--left');
 const right = document.querySelector('.panel--right');
+const dview = document.querySelector('.dview');
+const bell = document.querySelector('.bell');
 
 const map = createMap(document.querySelector('#map'), {
   geojson: zonesGeojson,
@@ -52,6 +65,7 @@ async function decide() {
   selectedDecision = null;
   busy = false;
   render();
+  maybeRound();
   if (state.lastResult.polarization.polarized) {
     const shownTurn = state.turn;
     const d = await requestDebate({ model, state, phrases: fallbackPhrases, offline });
@@ -59,7 +73,60 @@ async function decide() {
   }
 }
 
+// Opinion round every 3 turns or 60 s; a single call in flight at a time.
+async function maybeRound() {
+  if (roundBusy) return;
+  const go = shouldRunRound({
+    turn: state.turn, lastRoundTurn: lastRound.turn,
+    msSinceLastRound: Date.now() - lastRound.at, pending: pendingEntries(state).length,
+  });
+  if (!go) return;
+  roundBusy = true;
+  const r = await runOpinionRound({ model, state, offline });
+  lastRound = { turn: r.state.turn, at: Date.now() };
+  // Merge only the log/satisfaction changes onto any state produced meanwhile.
+  if (r.state.turn === state.turn) state = r.state;
+  roundBusy = false;
+  if (r.added) {
+    if (openTurn != null) state = markRead(state, openTurn);
+    render();
+  }
+}
+setInterval(maybeRound, 5000);
+
+function openDecision(turn) {
+  openTurn = turn;
+  state = markRead(state, turn);
+  if (city?.turn !== turn) city = null;
+  render();
+}
+
+async function loadCity() {
+  const entry = state.log.find((e) => e.turn === openTurn);
+  if (!entry) return;
+  city = { turn: entry.turn, version: entry.feedbackVersion, loading: true, lines: [] };
+  render();
+  const data = await cityTalk({ model, state, entry, offline });
+  if (openTurn === entry.turn) {
+    city = { turn: entry.turn, version: entry.feedbackVersion, lines: data.lines };
+    render();
+  }
+}
+
 function render() {
+  const entry = state.log.find((e) => e.turn === openTurn) ?? null;
+  // New feedback invalidates the shown summary: the button reappears.
+  if (city && (!entry || city.version !== entry.feedbackVersion) && !city.loading) city = null;
+  renderDecisionView(dview, {
+    model, entry, city: city?.turn === openTurn ? city : null,
+    onClose: () => { openTurn = null; render(); },
+    onCity: loadCity,
+  });
+  renderBell(bell, unreadTotal(state), () => {
+    const next = [...state.log].reverse().find((e) => e.unread) ?? state.log[state.log.length - 1];
+    if (next) openDecision(next.turn);
+  });
+  map.setPins(state.log, openDecision);
   renderDecisionPanel(left, {
     model, state, offer, selectedDecision, selectedZone,
     onPick: (id) => { selectedDecision = id; render(); },
