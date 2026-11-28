@@ -2,11 +2,12 @@
 // voices and the on-demand "Què es diu a la ciutat" summary.
 import { expectedDelta, zoneHeat } from '../engine/opinion.js';
 import { explainDecision } from '../engine/explain.js';
+import { ICON } from './icons.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const sign = (n) => (n > 0 ? `+${n}` : `${n}`);
-const POS = '#2f7fc1';
-const NEG = '#d64541';
+const POS = '#1d6a85';
+const NEG = '#a9502b';
 
 function barsSvg(model, entry) {
   const d = model.decisionsById[entry.decisionId];
@@ -43,7 +44,7 @@ function heatSvg(model, entry) {
     const r = 7 + 7 * Math.sqrt(z.pop / maxPop);
     const cx = 10 + z.xy[0] * 1.8, cy = 10 + (100 - z.xy[1]) * 1.1;
     const ring = z.id === entry.zoneId ? ' class="dv-target"' : '';
-    return `<g${ring}><circle cx="${cx}" cy="${cy}" r="${r}" fill="${v >= 0 ? POS : NEG}" fill-opacity="${a.toFixed(2)}" stroke="#1d2330" stroke-width="${z.id === entry.zoneId ? 2 : 0.5}">
+    return `<g${ring}><circle cx="${cx}" cy="${cy}" r="${r}" fill="${v >= 0 ? POS : NEG}" fill-opacity="${a.toFixed(2)}" stroke="#2b2420" stroke-width="${z.id === entry.zoneId ? 2 : 0.5}">
       <title>${z.id} · ${esc(z.name)}: ${sign(Math.round(v * 10) / 10)}</title></circle>
       <text x="${cx}" y="${cy + r + 10}" text-anchor="middle" class="dv-l">${z.id} ${sign(Math.round(v))}</text></g>`;
   }).join('');
@@ -58,9 +59,9 @@ export function renderDecisionView(el, { model, entry, city, onClose, onCity }) 
   el.hidden = false;
   el.innerHTML = `
     <header class="dv-head">
-      <div><span class="decision__meta">Torn ${entry.turn} · ${d.tier} · ${esc(model.sectors[d.sector]?.n ?? d.sector)} · ${zone.id} ${esc(zone.name)}</span>
+      <div><span class="decision__meta"><span class="tier-tag">${d.tier}</span>Torn ${entry.turn} · ${esc(model.sectors[d.sector]?.n ?? d.sector)} · ${zone.id} ${esc(zone.name)}</span>
       <h2>${esc(d.title)}</h2></div>
-      <button class="dv-close" aria-label="Tancar">×</button>
+      <button class="dv-close" aria-label="Tancar">${ICON.close}</button>
     </header>
     <div class="dv-grid">
       <section><h3>Impacte per perfil</h3>${barsSvg(model, entry)}</section>
@@ -73,18 +74,19 @@ export function renderDecisionView(el, { model, entry, city, onClose, onCity }) 
     <section><h3>Veus rebudes (${entry.voices.length})</h3>
       ${entry.voices.map((v) => `<div class="reaction${v.round ? ' reaction--round' : ''}">
         <div class="reaction__who">${v.name ? `${esc(v.name)} · ` : ''}${v.pid} · ${esc(v.tag ?? '')}${v.round ? ` · ronda ${v.round}${v.adj ? ` · ajust ${sign(v.adj)}` : ''}` : ''}</div>
-        <div class="reaction__txt">«${esc(v.txt)}»</div></div>`).join('') || '<p class="hud">Encara cap veu.</p>'}
+        <div class="reaction__txt">«${esc(v.txt)}»</div></div>`).join('') || '<p class="muted">Encara cap veu.</p>'}
     </section>
     <section class="dv-city">
       ${city ? `<h3>Què es diu a la ciutat${city.loading ? '…' : ''}</h3>${(city.lines ?? []).map((l) => `<p>${esc(l)}</p>`).join('')}`
-        : '<button class="decide dv-city-btn">Què es diu a la ciutat</button>'}
+        : '<button class="btn-primary dv-city-btn">Què es diu a la ciutat</button>'}
     </section>`;
   el.querySelector('.dv-close').addEventListener('click', onClose);
   el.querySelector('.dv-city-btn')?.addEventListener('click', onCity);
 }
 
 export function renderBell(el, count, onClick) {
-  el.innerHTML = `<span aria-hidden="true">🔔</span>${count ? `<span class="bell__count">${count}</span>` : ''}`;
+  el.innerHTML = `${ICON.bell}${count ? `<span class="bell__count" aria-hidden="true">${count}</span>` : ''}`;
   el.title = count ? `${count} veus noves` : 'Sense veus noves';
+  el.setAttribute('aria-label', el.title);
   el.onclick = onClick;
 }
