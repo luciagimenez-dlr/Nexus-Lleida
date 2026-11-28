@@ -23,3 +23,23 @@ function parseFeatures(text) {
 const realZones = parseFeatures(Object.values(rawZones)[0] ?? '');
 export const zonesGeojson = realZones ?? JSON.parse(zonesMock);
 export const zonesProvisional = !realZones;
+
+// Teammate-filled JSON files (may be empty): fall back to src/mocks/.
+import poolMock from './mocks/citizens_pool.json';
+import phrasesMock from './mocks/fallback_phrases.json';
+
+const rawData = import.meta.glob(['../data/citizens_pool.json', '../data/fallback_phrases.json'], {
+  query: '?raw', import: 'default', eager: true,
+});
+
+function parseOr(path, mock, ok) {
+  try {
+    const v = JSON.parse(rawData[path] ?? '');
+    return ok(v) ? v : mock;
+  } catch {
+    return mock;
+  }
+}
+
+export const citizensPool = parseOr('../data/citizens_pool.json', poolMock, (v) => Array.isArray(v) && v.length > 0);
+export const fallbackPhrases = parseOr('../data/fallback_phrases.json', phrasesMock, (v) => v && typeof v === 'object' && Object.keys(v).length > 0);

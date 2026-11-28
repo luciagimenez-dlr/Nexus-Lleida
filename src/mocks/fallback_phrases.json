@@ -1,0 +1,61 @@
+{
+ "molt_molest": [
+  "Això és una barbaritat, a {landmark} no hi ha qui visqui.",
+  "Ni ho somiïs, això ens destrossa el barri."
+ ],
+ "molest": [
+  "No m'agrada gens, a {zona} ja anem prou carregats.",
+  "Mal fet. Ningú ens ha preguntat res."
+ ],
+ "una_mica_molest": [
+  "Home, no em fa gaire gràcia, la veritat.",
+  "Tenia dubtes i ara encara més."
+ ],
+ "lleu_molest": [
+  "Em grinyola una mica, però ja veurem.",
+  "No sé, no ho acabo de veure clar."
+ ],
+ "lleu_molestia": [
+  "Una mica pesat, però ens hi adaptarem.",
+  "Molesta poc, però molesta."
+ ],
+ "neutre": [
+  "Ni fu ni fa, jo continuaré igual.",
+  "A mi, plim. Que facin."
+ ],
+ "indiferent": [
+  "Tant me fa, sincerament.",
+  "Ni em va ni em ve."
+ ],
+ "lleu_positiu": [
+  "Bé, és un petit pas endavant.",
+  "No està malament, mira."
+ ],
+ "poc_positiu": [
+  "Alguna cosa és alguna cosa.",
+  "Ho trobo bé, tot i que poc ambiciós."
+ ],
+ "positiu": [
+  "Molt bé, això a {landmark} feia falta.",
+  "Per fi una cosa sensata per al barri."
+ ],
+ "positiu_suau": [
+  "M'agrada, encara que s'hauria de fer més.",
+  "Bona idea, a poc a poc."
+ ],
+ "molt_positiu": [
+  "Fantàstic! Això canvia {zona} de dalt a baix.",
+  "Ostres, quina alegria, ja era hora!"
+ ],
+ "sorpresa_positiva": [
+  "No m'ho esperava, però mira, m'agrada.",
+  "Al final potser no està tan malament."
+ ],
+ "rebuig_rar": [
+  "Tothom content menys jo: això a mi em perjudica.",
+  "Bona idea per a tothom, però a mi em fa la guitza."
+ ],
+ "default": [
+  "Ja veurem com acaba això."
+ ]
+}

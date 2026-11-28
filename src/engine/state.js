@@ -41,14 +41,14 @@ export function canPlay(state, decision) {
   return { ok: true };
 }
 
-export function applyDecision(state, model, decisionId, zoneId) {
+export function applyDecision(state, model, decisionId, zoneId, overrides = {}) {
   const decision = model.decisionsById[decisionId];
   const check = canPlay(state, decision);
   if (!check.ok) throw new Error(`Cannot play ${decisionId}: ${check.reason}`);
   if (!model.zonesById[zoneId]) throw new Error(`Unknown zone ${zoneId}`);
 
   const rng = createRng(state.rngState);
-  const samples = sampleDecision(model, decision, rng);
+  const samples = sampleDecision(model, decision, rng, overrides);
   const deltas = samples.map((s) => s.delta);
   const impact = computeZoneImpact(model, decision, samples, zoneId);
   const turn = state.turn + 1;

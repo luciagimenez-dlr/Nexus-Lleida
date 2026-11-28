@@ -1,0 +1,194 @@
+[
+ {
+  "id": "c1",
+  "pid": "P1",
+  "name": "Montserrat",
+  "age": 78,
+  "bio": "Viu sola a un tercer sense ascensor del Barri Antic.",
+  "triggers": "Bancs, ombra, silenci, voreres netes"
+ },
+ {
+  "id": "c2",
+  "pid": "P1",
+  "name": "Josep",
+  "age": 82,
+  "bio": "Jubilat del ferrocarril, passeja cada matí per la Catedral Nova.",
+  "triggers": "Bancs, ombra, anti-patinets"
+ },
+ {
+  "id": "c3",
+  "pid": "P2",
+  "name": "Oriol",
+  "age": 20,
+  "bio": "Estudia Informàtica a la UdL i comparteix pis a Cappont.",
+  "triggers": "Oci barat, cultura, bus de nit"
+ },
+ {
+  "id": "c4",
+  "pid": "P2",
+  "name": "Laia",
+  "age": 19,
+  "bio": "Primer any de Magisteri, va amb bici a tot arreu.",
+  "triggers": "Bici, concerts, anti-multes"
+ },
+ {
+  "id": "c5",
+  "pid": "P3",
+  "name": "Aina",
+  "age": 31,
+  "bio": "Infermera de nit a l'Arnau, torna a casa a les 7.",
+  "triggers": "Llum uniforme, carrers vius de nit"
+ },
+ {
+  "id": "c6",
+  "pid": "P3",
+  "name": "Sergi",
+  "age": 35,
+  "bio": "Cambrer de discoteca, plega a les 5.",
+  "triggers": "Parades a demanda, seguretat de nit"
+ },
+ {
+  "id": "c7",
+  "pid": "P4",
+  "name": "Jordi",
+  "age": 56,
+  "bio": "Té una sabateria al carrer Major des de fa 25 anys.",
+  "triggers": "Vianants, neteja, càrrega i descàrrega àgil"
+ },
+ {
+  "id": "c8",
+  "pid": "P4",
+  "name": "Rosa",
+  "age": 49,
+  "bio": "Porta una merceria a la Rambla Ferran.",
+  "triggers": "Clients amb cotxe, aparcament proper"
+ },
+ {
+  "id": "c9",
+  "pid": "P5",
+  "name": "Marta",
+  "age": 42,
+  "bio": "Regenta un bar amb terrassa a Ricard Viñes.",
+  "triggers": "Terrasses, horaris de nit, esdeveniments"
+ },
+ {
+  "id": "c10",
+  "pid": "P5",
+  "name": "Khalid",
+  "age": 38,
+  "bio": "Té un restaurant de tapes a l'Eix.",
+  "triggers": "Flexibilitat d'horaris, turisme"
+ },
+ {
+  "id": "c11",
+  "pid": "P6",
+  "name": "Laura",
+  "age": 39,
+  "bio": "Mare de dos nens a Pardinyes, treballa a mitja jornada.",
+  "triggers": "Escoles sense cotxes, parcs nets"
+ },
+ {
+  "id": "c12",
+  "pid": "P6",
+  "name": "Marc",
+  "age": 41,
+  "bio": "Pare de tres, entrena l'equip de futbol del barri.",
+  "triggers": "Descans, ombra, seguretat escolar"
+ },
+ {
+  "id": "c13",
+  "pid": "P7",
+  "name": "Ramon",
+  "age": 61,
+  "bio": "Pagès de pomeres a les partides de l'Horta.",
+  "triggers": "Cotxe necessari, camins, km0"
+ },
+ {
+  "id": "c14",
+  "pid": "P7",
+  "name": "Teresa",
+  "age": 58,
+  "bio": "Ven fruita km0 al mercat del Pla.",
+  "triggers": "Aparcament dissuasiu, accés amb furgoneta"
+ },
+ {
+  "id": "c15",
+  "pid": "P8",
+  "name": "Núria",
+  "age": 45,
+  "bio": "Va en cadira de rodes i treballa a la Rambla d'Aragó.",
+  "triggers": "Accessibilitat total, zero obstacles"
+ },
+ {
+  "id": "c16",
+  "pid": "P8",
+  "name": "Albert",
+  "age": 52,
+  "bio": "És cec i es mou amb gos pigall.",
+  "triggers": "Paviment podotàctil, semàfors sonors"
+ },
+ {
+  "id": "c17",
+  "pid": "P9",
+  "name": "Tariq",
+  "age": 27,
+  "bio": "Repartidor en furgoneta per a una empresa de paqueteria.",
+  "triggers": "Places DUM, trànsit fluid"
+ },
+ {
+  "id": "c18",
+  "pid": "P9",
+  "name": "Èric",
+  "age": 30,
+  "bio": "Rider amb moto per l'Eix i l'Alta.",
+  "triggers": "Rutes segures, càrrega ràpida"
+ },
+ {
+  "id": "c19",
+  "pid": "P10",
+  "name": "Fatou",
+  "age": 34,
+  "bio": "Viu a la Mariola amb tres fills en un pis petit.",
+  "triggers": "Refugis climàtics, fonts, habitatge"
+ },
+ {
+  "id": "c20",
+  "pid": "P10",
+  "name": "Ion",
+  "age": 47,
+  "bio": "Treballa a temporades a la fruita i viu al Barri Antic.",
+  "triggers": "Habitatge, mediació, serveis socials"
+ },
+ {
+  "id": "c21",
+  "pid": "P11",
+  "name": "Pau",
+  "age": 36,
+  "bio": "Passeja el seu gos cada dia pels Camps Elisis.",
+  "triggers": "Pipicans amplis, fonts, papereres"
+ },
+ {
+  "id": "c22",
+  "pid": "P11",
+  "name": "Mireia",
+  "age": 29,
+  "bio": "Té dos gossos grans i viu a prop de la Mitjana.",
+  "triggers": "Horaris de solta, espais oberts"
+ },
+ {
+  "id": "c23",
+  "pid": "P12",
+  "name": "Clàudia",
+  "age": 24,
+  "bio": "Va amb bici a la feina per l'avinguda de Madrid.",
+  "triggers": "Carrils segregats, aparcabicis"
+ },
+ {
+  "id": "c24",
+  "pid": "P12",
+  "name": "David",
+  "age": 33,
+  "bio": "Ciclista urbà i membre d'una entitat de mobilitat.",
+  "triggers": "Calma de trànsit, Pont Vell ciclable"
+ }
+]
