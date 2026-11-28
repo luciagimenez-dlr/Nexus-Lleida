@@ -395,23 +395,33 @@ dialog::backdrop { background: var(--scrim); }
 .debate__head { padding: var(--s-lg) var(--s-lg) var(--s-md); text-align: center; }
 .debate__head p { margin: 0 0 4px; color: var(--ink-muted); font-size: 15px; }
 .debate__head h2 { font-size: 24px; }
-.debate__faces { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s-md); padding: 0 var(--s-lg) var(--s-md); }
+.debate__faces { display: flex; justify-content: space-between; gap: var(--s-md); padding: 0 var(--s-lg) var(--s-md); }
+.debate__faces--3 .face--c { order: 1; }
+.debate__faces--3 .face--b { order: 2; }
 .face { display: flex; align-items: center; gap: 12px; }
 .face--b { flex-direction: row-reverse; text-align: right; }
+.face--c { flex-direction: column; text-align: center; gap: 6px; }
 .face .avatar { width: 72px; height: 72px; box-shadow: 0 0 0 4px var(--surface); }
 .face--a .avatar { box-shadow: 0 0 0 4px var(--segre); }
 .face--b .avatar { box-shadow: 0 0 0 4px var(--terracota); }
+.face--c .avatar { box-shadow: 0 0 0 4px var(--ink-muted); }
 .face b { display: block; font-family: var(--font-game); font-weight: 600; font-size: 20px; line-height: 1.2; }
 .face span { font-size: 14px; color: var(--ink-muted); }
 .face .delta { display: inline-block; margin-top: 4px; }
-.debate__vs { font-family: var(--font-game); font-weight: 700; font-size: 15px; color: var(--ink-muted); }
 .debate__lines { display: flex; flex-direction: column; gap: 12px; padding: var(--s-md) var(--s-lg); background: var(--paper-deep); }
-.line { margin: 0; max-width: 78%; padding: 12px 16px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-piece); animation: bubble-in 420ms var(--ease-out) both; }
-.line--a { align-self: flex-start; border-bottom-left-radius: var(--r-sm); }
-.line--b { align-self: flex-end; border-bottom-right-radius: var(--r-sm); }
+.line { display: flex; align-items: flex-end; gap: 10px; max-width: 80%; animation: bubble-in 420ms var(--ease-out) both; }
+.line .avatar { width: 40px; height: 40px; }
+.line p { margin: 0; padding: 12px 16px; border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-piece); }
+.line--a { align-self: flex-start; }
+.line--a p { border-bottom-left-radius: var(--r-sm); }
+.line--b { align-self: flex-end; flex-direction: row-reverse; }
+.line--b p { border-bottom-right-radius: var(--r-sm); }
+.line--c { align-self: center; }
+.line--c p { border-bottom-left-radius: var(--r-sm); }
 .line b { display: block; font-family: var(--font-game); font-weight: 600; font-size: 14px; margin-bottom: 2px; }
 .line--a b { color: var(--segre-deep); }
 .line--b b { color: var(--terracota-deep); }
+.line--c b { color: var(--ink-muted); }
 .debate__foot { display: flex; justify-content: center; padding: var(--s-md) var(--s-lg) var(--s-lg); }
 .debate__foot .btn-primary { width: auto; }
 
@@ -534,6 +544,6 @@ dialog::backdrop { background: var(--scrim); }
 .debate__opt:hover:not(:disabled) { border-color: var(--segre); transform: translateY(-2px); }
 .debate__opt:disabled { cursor: default; opacity: .55; }
 .debate__opt.is-picked { opacity: 1; border-color: var(--segre-deep); }
-.line--verdict { outline: 2px dashed var(--paper-deep); }
+.line--verdict p { outline: 2px dashed var(--paper-deep); }
 .line--verdict .delta { margin-left: 6px; font-size: 13px; }
 .debate [hidden] { display: none; }

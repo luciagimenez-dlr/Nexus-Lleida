@@ -68,7 +68,6 @@ export function renderDecisionPanel(el, props) {
       if (blocked) card.setAttribute('aria-disabled', 'true');
       const tags = [
         `<span class="tier-tag">${d.tier}</span>`,
-        d.kind === 'debat' ? '<span class="kind-tag">Debat</span>' : '',
         d.param ? `<span class="kind-tag">${esc(paramInfo(d.param).label)}</span>` : '',
       ].join('');
       card.innerHTML = `<span class="decision__meta">${tags}</span>

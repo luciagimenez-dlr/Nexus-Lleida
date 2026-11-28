@@ -1,7 +1,7 @@
 import './style.css';
 import { model, zonesGeojson, zonesProvisional, citizensPool, fallbackPhrases } from './data.js';
 import { createState } from './engine/state.js';
-import { playTurn, requestDebate } from './ai/reactions.js';
+import { playTurn } from './ai/reactions.js';
 import { createMap } from './ui/map.js';
 import { renderBars } from './ui/bars.js';
 import { renderDecisionPanel } from './ui/decisionPanel.js';
@@ -9,7 +9,8 @@ import { bubblesHtml } from './ui/reactions.js';
 import { renderXp, celebrateUnlock } from './ui/hud.js';
 import { showStamp } from './ui/stamp.js';
 import { showDebate } from './ui/debate.js';
-import { resolveDebate } from './ai/debate.js';
+import { requestDebate, resolveDebate } from './ai/debate.js';
+import { debateDue } from './engine/debate.js';
 import { showStart } from './ui/start.js';
 import { preloadAvatars } from './ui/avatars.js';
 import { renderDecisionView, renderBell, toastUpdated } from './ui/decisionView.js';
@@ -83,8 +84,9 @@ async function decide() {
   }
   maybeRound();
 
-  const debateReq = state.lastResult.polarization.polarized
-    ? requestDebate({ model, state, phrases: fallbackPhrases, offline }) : null;
+  // Debates are events: polarization (or every N turns), never a menu action.
+  const debateReq = debateDue(state)
+    ? requestDebate({ model, state, pool: citizensPool, phrases: fallbackPhrases, offline }) : null;
   for (const t of state.lastResult.newlyUnlocked) await celebrateUnlock(stage, model, t);
   if (debateReq) {
     const debate = await debateReq;
@@ -92,7 +94,7 @@ async function decide() {
       showDebate({
         model, state, debate,
         onChoose: async (choice) => {
-          const res = await resolveDebate({ model, state, choice, offline });
+          const res = await resolveDebate({ model, state, debate, choice, phrases: fallbackPhrases, offline });
           if (state.turn === playedTurn) { state = res.state; render(); }
           return res.reaction;
         },
