@@ -39,7 +39,7 @@ export async function playTurn({ model, state, decisionId, zoneId, pool, phrases
   const reactions = affected.map((c) => {
     const s = samples.find((x) => x.pid === c.pid);
     const ai = c.id in texts;
-    const txt = ai ? texts[c.id] : fallbackPhrase(phrases, s.tag, { nom: c.name, landmark: zone.landmark, zona: zone.name }, rng);
+    const txt = ai ? texts[c.id] : fallbackPhrase(phrases, s.tag, { nom: c.name, landmark: zone.landmark, zona: zone.name }, rng, c.pid);
     return { citizen: c, pid: c.pid, tag: s.tag, delta: s.delta, txt, source: ai ? 'ai' : 'fallback' };
   });
   const voices = reactions.map((r) => ({ pid: r.pid, b: samples.find((x) => x.pid === r.pid).branch, tag: r.tag, txt: r.txt, name: r.citizen.name }));
@@ -65,6 +65,6 @@ export async function requestDebate({ model, state, phrases, offline = false, po
   const vars = { landmark: zone.landmark, zona: zone.name };
   return {
     source: 'fallback',
-    lines: [a, b, a, b].map((s) => ({ pid: s.pid, txt: fallbackPhrase(phrases, s.tag, vars, rng) })),
+    lines: [a, b, a, b].map((s) => ({ pid: s.pid, txt: fallbackPhrase(phrases, s.tag, vars, rng, s.pid) })),
   };
 }

@@ -22,7 +22,9 @@ export function drawCitizens(model, zoneId, pool, rng, n = 3) {
       if (u < 0) { idx = i; break; }
     }
     const { p } = candidates.splice(idx, 1)[0];
-    const persons = pool.filter((c) => c.pid === p.id);
+    const all = pool.filter((c) => c.pid === p.id);
+    const local = all.filter((c) => c.zone === zoneId);
+    const persons = local.length ? local : all;
     out.push(persons.length ? persons[Math.floor(rng.next() * persons.length)] : genericCitizen(p));
   }
   return out;
@@ -50,9 +52,25 @@ export function mostAffected(model, decision, citizens, k = 2) {
     .map((x) => x.c);
 }
 
-// Picks a phrase for a tag and fills {nom}, {landmark}, {zona}.
-export function fallbackPhrase(phrases, tag, vars, rng) {
-  const list = phrases[tag]?.length ? phrases[tag] : phrases.default ?? ['...'];
+// Curve tags -> the 9 tags used by data/fallback_phrases.json.
+export const PHRASE_TAG = {
+  molt_molest: 'molt_molest', molest: 'molest',
+  una_mica_molest: 'recel', lleu_molest: 'recel', lleu_molestia: 'recel',
+  neutre: 'neutral', indiferent: 'neutral',
+  lleu_positiu: 'conforme', poc_positiu: 'conforme', positiu_suau: 'conforme',
+  positiu: 'content', molt_positiu: 'molt_content',
+  sorpresa_positiva: 'sorpresa_positiva', rebuig_rar: 'rebuig_rar',
+};
+
+// Picks a phrase for a tag (per profile when the file is keyed by P1..P12) and
+// fills {nom}, {landmark}, {zona}.
+export function fallbackPhrase(phrases, tag, vars, rng, pid) {
+  const own = pid && phrases[pid];
+  const list = own?.[tag]?.length ? own[tag]
+    : own?.[PHRASE_TAG[tag]]?.length ? own[PHRASE_TAG[tag]]
+    : phrases[tag]?.length ? phrases[tag]
+    : phrases[PHRASE_TAG[tag]]?.length ? phrases[PHRASE_TAG[tag]]
+    : phrases.default ?? own?.neutral ?? ['...'];
   const tpl = list[Math.floor(rng.next() * list.length)];
   return tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 }

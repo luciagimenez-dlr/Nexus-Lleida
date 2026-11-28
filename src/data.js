@@ -1,6 +1,6 @@
 // Single place that knows the data file paths.
 import sim from '../data/lleida_sim_ai_probabilistic_v3 (1).json';
-import zonesFile from '../data/lleida_zones_map_companion_v1.json';
+import zonesFile from '../data/lleida_zones_map_companion.json';
 import { buildModel } from './engine/model.js';
 
 export const model = buildModel(sim, zonesFile);
@@ -11,10 +11,21 @@ import zonesMock from './mocks/zones.mock.geojson?raw';
 
 const rawZones = import.meta.glob('../data/zones.geojson', { query: '?raw', import: 'default', eager: true });
 
+// The drawn file tags each feature with a key like {"Z3": 3} (sometimes plus a
+// stray "" key) instead of {id}: normalize to {id, name} from the zones file.
+export function normalizeZoneFeature(f, zonesById = {}) {
+  const props = f?.properties ?? {};
+  const id = props.id ?? Object.keys(props).find((k) => /^Z\d+$/.test(k));
+  if (!id) return null;
+  return { ...f, properties: { id, name: props.name ?? zonesById[id]?.name ?? id } };
+}
+
 function parseFeatures(text) {
   try {
     const gj = JSON.parse(text);
-    return Array.isArray(gj?.features) && gj.features.length ? gj : null;
+    const features = (Array.isArray(gj?.features) ? gj.features : [])
+      .map((f) => normalizeZoneFeature(f, model.zonesById)).filter(Boolean);
+    return features.length ? { ...gj, features } : null;
   } catch {
     return null;
   }
@@ -32,14 +43,24 @@ const rawData = import.meta.glob(['../data/citizens_pool.json', '../data/fallbac
   query: '?raw', import: 'default', eager: true,
 });
 
-function parseOr(path, mock, ok) {
+function parseOr(path, mock, ok, map = (v) => v) {
   try {
     const v = JSON.parse(rawData[path] ?? '');
-    return ok(v) ? v : mock;
+    return ok(v) ? map(v) : mock;
   } catch {
     return mock;
   }
 }
 
-export const citizensPool = parseOr('../data/citizens_pool.json', poolMock, (v) => Array.isArray(v) && v.length > 0);
+// Pool comes as { P1: [{id, nom, edat, zona, bio}], ... }; the engine wants a flat
+// [{id, pid, name, age, zone, bio}] list (the mock already has that shape).
+export function normalizePool(raw) {
+  if (Array.isArray(raw)) return raw;
+  if (!raw || typeof raw !== 'object') return [];
+  return Object.entries(raw).flatMap(([pid, list]) => (Array.isArray(list) ? list : []).map((c) => ({
+    id: c.id, pid, name: c.nom ?? c.name, age: c.edat ?? c.age ?? null, zone: c.zona ?? c.zone ?? null, bio: c.bio ?? '',
+  })));
+}
+
+export const citizensPool = parseOr('../data/citizens_pool.json', poolMock, (v) => normalizePool(v).length > 0, normalizePool);
 export const fallbackPhrases = parseOr('../data/fallback_phrases.json', phrasesMock, (v) => v && typeof v === 'object' && Object.keys(v).length > 0);

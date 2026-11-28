@@ -7,7 +7,7 @@ describe('model', () => {
     expect(model.decisions).toHaveLength(150);
     expect(model.profiles.map((p) => p.id)).toEqual(
       ['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10', 'P11', 'P12']);
-    expect(model.zones).toHaveLength(8);
+    expect(model.zones).toHaveLength(9);
     expect(model.tierOrder).toEqual(['C1', 'C2', 'G3', 'G4']);
   });
   it('curve branch probabilities sum to 1', () => {
