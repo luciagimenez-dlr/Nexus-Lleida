@@ -5,6 +5,7 @@ import { clamp, sampleDecision } from './sample.js';
 import { computeZoneImpact } from './zones.js';
 import { influenceGain, unlockedTiers, currentTier } from './influence.js';
 import { polarization } from './polarization.js';
+import { newLogEntry } from './opinion.js';
 
 export const MEMORY_SIZE = 5;
 
@@ -30,6 +31,7 @@ export function createState(model, seed = 42) {
     profiles: startSat(),
     zones,
     used: [],
+    log: [],
     lastResult: null,
   };
 }
@@ -75,6 +77,17 @@ export function applyDecision(state, model, decisionId, zoneId, overrides = {}) 
   const unlocked = unlockedTiers(model, influence);
   const newlyUnlocked = unlocked.filter((t) => !state.unlocked.includes(t));
 
+  const lastResult = {
+    decisionId: decision.id,
+    zoneId,
+    samples,
+    zoneImpact: impact.zones,
+    cityDelta: impact.city,
+    influenceGain: gain,
+    newlyUnlocked,
+    polarization: polarization(samples),
+  };
+
   return {
     ...state,
     turn,
@@ -85,15 +98,7 @@ export function applyDecision(state, model, decisionId, zoneId, overrides = {}) 
     profiles,
     zones,
     used: [...state.used, decision.id],
-    lastResult: {
-      decisionId: decision.id,
-      zoneId,
-      samples,
-      zoneImpact: impact.zones,
-      cityDelta: impact.city,
-      influenceGain: gain,
-      newlyUnlocked,
-      polarization: polarization(samples),
-    },
+    log: [...(state.log ?? []), newLogEntry(turn, lastResult)],
+    lastResult,
   };
 }

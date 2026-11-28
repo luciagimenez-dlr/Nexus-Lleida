@@ -7,3 +7,5 @@ export * from './polarization.js';
 export * from './state.js';
 export * from './offer.js';
 export * from './citizens.js';
+export * from './opinion.js';
+export * from './explain.js';
