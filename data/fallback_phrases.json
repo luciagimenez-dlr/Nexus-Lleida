@@ -1,0 +1,566 @@
+{
+  "P1": {
+    "molt_molest": [
+      "Això ens deixa tirats del tot, a peu no hi ha qui s'ho pugui fer.",
+      "Amb la meva edat, aquest canvi només em porta entrebancs i maldecaps.",
+      "No s'han pensat gens en la gent gran que anem a poc a poc."
+    ],
+    "molest": [
+      "Això em complica el dia a dia més del que ja el tenia.",
+      "Per anar a fer recados ara m'ho posen força més difícil.",
+      "Ja es veia venir que ens deixarien a l'últim lloc."
+    ],
+    "recel": [
+      "No sé pas com acabarà això, de moment em fa desconfiança.",
+      "A veure si de veritat funciona o només queda en paraules boniques.",
+      "Tinc els meus dubtes que això ens ajudi gaire."
+    ],
+    "neutral": [
+      "De moment ni em va ni em ve, ja veurem com respira.",
+      "A mi això no em canvia gaire la rutina diària.",
+      "Esperarem a veure com s'aplica abans de dir res."
+    ],
+    "conforme": [
+      "Bé, si serveix perquè el barri funcioni millor, endavant.",
+      "M'hi puc adaptar sense gaires problemes, no està malament.",
+      "Si ajuda a ordenar les coses, ho veig raonable."
+    ],
+    "content": [
+      "Això sí que ho noto a favor, ens feia falta.",
+      "M'alegra veure un canvi que tingui sentit pràctic.",
+      "Per fi una mesura que es nota per bé."
+    ],
+    "molt_content": [
+      "Quina alegria veure-ho així, ens canvia la vida per bé!",
+      "Això és el que demanàvem des de fa temps, fantàstic!",
+      "Ens ha sortit rodó, quina tranquil·litat dona!"
+    ],
+    "sorpresa_positiva": [
+      "Doncs mira, em pensava que no ens serviria i m'ha encantat!",
+      "M'ha sorprès molt per bé, no m'ho esperava pas així.",
+      "Al final ha resultat un encert total, qui ho diria!"
+    ],
+    "rebuig_rar": [
+      "A mi personalment no em convenç gens, per molt que agradi.",
+      "No sé què dir-vos, a mi això em fa tirada enrere.",
+      "Doncs jo ho veig fora de lloc, per sort o per desgràcia."
+    ]
+  },
+  "P2": {
+    "molt_molest": [
+      "Quin rotllo monumental, ens tallen totes les ales de cop.",
+      "Això és un pas enrere brutal per als joves i estudiants.",
+      "Ens ho posen impossible per moure'ns i fer vida normal."
+    ],
+    "molest": [
+      "Toca bastant els nassos, ens complica la setmana sense necessitat.",
+      "No hi ha qui entengui aquest canvi, ens afecta molt.",
+      "Sempre acabem pagant els plats trencats de tot."
+    ],
+    "recel": [
+      "No em refio gaire del resultat, sona a pegat ràpid.",
+      "A veure quant dura això o si és només postureig.",
+      "Ho miro amb lupa, no m'acaba de fer el pes."
+    ],
+    "neutral": [
+      "Bah, ni fu ni fa, a mi no em canvia gaire el rotllo.",
+      "Mentrestant puguem fer la nostra, m'és igual.",
+      "Sense més ni més, ja veurem com tira."
+    ],
+    "conforme": [
+      "Val, ho compro, tampoc està tan malament plantejat.",
+      "Si funciona i és pràctic, per mi ja està bé.",
+      "Té sentit, almenys s'intenta fer alguna cosa."
+    ],
+    "content": [
+      "Ei, doncs molt bé, això ens facilita força les coses.",
+      "Mola veure que es mouen coses que sumen.",
+      "Un bon canvi, es nota que s'ha pensat una mica."
+    ],
+    "molt_content": [
+      " Brutal, això és just el que necessitàvem per aquí!",
+      "Ens ha encantat, per fi una decisió que suma de veritat!",
+      "De deu, així dona gust moure's per la ciutat!"
+    ],
+    "sorpresa_positiva": [
+      "Ostres, pensava que seria un pal i ha quedat superguai!",
+      "M'ha flipat per bé, no m'esperava aquest resultat.",
+      "Doncs al final ha sortit molt millor del que semblava!"
+    ],
+    "rebuig_rar": [
+      "Doncs a mi em fa un pal increïble, no ho veig clar.",
+      "Per molt que diguin, a mi aquest canvi no em tira.",
+      "Jo no ho acabo de veure, em deixa força fred."
+    ]
+  },
+  "P3": {
+    "molt_molest": [
+      "Quan plego de nit no puc ni descansar, és insuportable.",
+      "Això destrossa el son de qui treballem de matinada.",
+      "Zero empatia amb els qui fem torn de nit, fatal."
+    ],
+    "molest": [
+      "A les hores que em toca dormir, això em molesta força.",
+      "Em trenca el descans just quan més el necessito.",
+      "No es pensa mai en els horaris de torn."
+    ],
+    "recel": [
+      "A veure si a la nit això no es descontrola encara més.",
+      "De dia potser sembla bé, de nit ja ho veurem.",
+      "Em fa dubtar de com afectarà quan tothom dorm."
+    ],
+    "neutral": [
+      "Com que dormo a altres hores, a mi això ni em toca.",
+      "De moment no em canvia res del meu horari.",
+      "Ni bé ni malament, no em trastoca la feina."
+    ],
+    "conforme": [
+      "Si es respecta el descans, ho veig prou acceptable.",
+      "Bé, mentre no em talli el son, no diré res.",
+      "Pot anar bé si es fa amb seny."
+    ],
+    "content": [
+      "S'agraeix que es tingui en compte la calma i el descans.",
+      "Molt bé, això ajuda a poder dormir més tranquil.",
+      "Un bon pas per no anar sempre rebentat de son."
+    ],
+    "molt_content": [
+      "Quina glòria poder descansar sense sorolls ni embolics!",
+      "Això és or per als qui treballem de nit, mil gràcies!",
+      "Ens salva el descans, una meravella de decisió!"
+    ],
+    "sorpresa_positiva": [
+      "Doncs mira, em pensava que em molestaria i m'ha anat de perles!",
+      "M'ha sorprès molt bé, fins i tot m'ajuda a la tornada.",
+      "No m'ho esperava pas, però ha estat un encert!"
+    ],
+    "rebuig_rar": [
+      "Doncs a mi em fa nosa igual, no m'acaba de convèncer.",
+      "Per a mi no és cap solució, em deixa igual de malament.",
+      "Jo no ho veig gens clar, em genera més dubtes."
+    ]
+  },
+  "P4": {
+    "molt_molest": [
+      "Això ens enfonsa la caixa, la gent no podrà ni venir!",
+      "Ens maten el comerç de proximitat sense contemplacions.",
+      "Si segueixen així, haurem d'abaixar la persiana."
+    ],
+    "molest": [
+      "Ens complica molt el dia a dia a la botiga.",
+      "Es nota que no saben què costa tirar endavant un negoci.",
+      "Això ens resta clients o ens fa perdre temps."
+    ],
+    "recel": [
+      "A veure si porta moviment o només ens porta problemes.",
+      "De moment tinc dubtes de com repercutirà a les vendes.",
+      "Esperarem a veure si es compleix el que prometen."
+    ],
+    "neutral": [
+      "A la botiga de moment ni ens puja ni ens baixa res.",
+      "De moment no ens afecta gaire l'activitat diària.",
+      "Ja veurem amb el temps si es nota o no."
+    ],
+    "conforme": [
+      "Si ordena el carrer i no frena el client, ho accepto.",
+      "Bé, té un punt lògic si s'aplica amb cap.",
+      "No està malament del tot si ajuda a fer barri."
+    ],
+    "content": [
+      "Això pot animar el carrer i fer que passi més gent.",
+      "Molt bé, una mesura que pot beneficiar el comerç local.",
+      "Es veu amb bons ulls, dona vida a la zona."
+    ],
+    "molt_content": [
+      "Això sí que és apostar pel comerç de barri, fantàstic!",
+      "Ens dona un impuls boníssim, just el que calia!",
+      "De categoria, la gent s'anima i es nota al mostrador!"
+    ],
+    "sorpresa_positiva": [
+      "Doncs em pensava que ens faria mal i ha atret clientela!",
+      "M'ha sorprès per bé, al final ha funcionat de meravella.",
+      "No m'ho esperava, però ens ha sortit molt a compte!"
+    ],
+    "rebuig_rar": [
+      "Doncs jo a la botiga no ho veig clar, em fa recel.",
+      "A mi no em convenç gens, no hi veig el benefici.",
+      "Per molt que diguin, a mi aquest canvi no m'agrada."
+    ]
+  },
+  "P5": {
+    "molt_molest": [
+      "Això ens talla les cames del tot, és un cop duríssim.",
+      "Ens posen pals a les rodes quan més cal treballar.",
+      "Inassumible per al sector, ens deixen fora de joc."
+    ],
+    "molest": [
+      "Ens complica el servei i la feina de cada dia.",
+      "Sempre acabem amb més normes i menys facilitats.",
+      "Això ens fa anar més tensos i amb més pèrdues."
+    ],
+    "recel": [
+      "A veure com s'aplica a la pràctica, em fa desconfiança.",
+      "No sé si això portarà més feina o més entrebancs.",
+      "Ho veig amb reserves fins que no ho provem."
+    ],
+    "neutral": [
+      "De moment al local ni ens afecta gaire ni ens canvia res.",
+      "Ni fred ni calor, seguirem treballant com sempre.",
+      "Ja veurem com evoluciona la cosa."
+    ],
+    "conforme": [
+      "Si hi ha regles clares per a tothom, ens hi podem adaptar.",
+      "Bé, si ajuda a conviure sense conflictes, ho veig bé.",
+      "Raonable mentre es pugui treballar amb tranquil·litat."
+    ],
+    "content": [
+      "Això afavoreix l'ambient i pot fer venir més gent.",
+      "Molt bé, ens ajuda a fer més atractiu l'espai.",
+      "Una bona mesura que es nota de seguida."
+    ],
+    "molt_content": [
+      "Quin encert, l'ambient millora i la gent ho gaudeix molt!",
+      "Ens va de conya, just el que necessitàvem per créixer!",
+      "Espectacular, es nota l'ambient viu i ben portat!"
+    ],
+    "sorpresa_positiva": [
+      "Doncs em pensava que ens limitaria i ha funcionat super bé!",
+      "M'ha sorprès per bé, al final ens ha afavorit molt.",
+      "Qui ho diria, ha estat un canvi molt positiu!"
+    ],
+    "rebuig_rar": [
+      "Doncs a mi em fa mala espina, no m'acaba de convèncer.",
+      "No ho veig gens clar per al dia a dia del local.",
+      "Jo no m'hi acabo de sumar, em deixa fred."
+    ]
+  },
+  "P6": {
+    "molt_molest": [
+      "Amb la canalla això és un perill i un embolic enorme!",
+      "Ens ho posen fatal per anar amb nens i cotxets.",
+      "Zero pensat per a les famílies, ens indigna molt."
+    ],
+    "molest": [
+      "Amb els crios això ens complica força les sortides.",
+      "Es nota que no es pensa gaire en qui va amb nens.",
+      "Ens fa anar més pendents i amb més neguit."
+    ],
+    "recel": [
+      "A veure si és segur per als nens o si porta problemes.",
+      "De moment em fa dubtar de com anirà amb la canalla.",
+      "Esperarem a veure com funciona abans de fiar-nos-en."
+    ],
+    "neutral": [
+      "Amb els nens de moment ni ens va malament ni ens canvia res.",
+      "De moment ens deixa més o menys igual.",
+      "Ja veurem si es nota en el dia a dia familiar."
+    ],
+    "conforme": [
+      "Si és segur i pràctic per a les famílies, ho veig bé.",
+      "Bé, mentre es pugui anar tranquil·lament, m'encaixa.",
+      "Acceptable si ajuda a tenir un entorn més ordenat."
+    ],
+    "content": [
+      "Això s'agraeix molt quan vas amb la canalla amunt i avall.",
+      "Molt bé, es nota un entorn més còmode per a les famílies.",
+      "Una bona mesura que dona tranquil·litat."
+    ],
+    "molt_content": [
+      "Meravellós, per fi es pensa en les famílies i els nens!",
+      "Ens encanta, ara podem anar molt més tranquils i segurs!",
+      "Un encert total, els nens i nosaltres ho notem molt!"
+    ],
+    "sorpresa_positiva": [
+      "Doncs em pensava que ens complicaria i va de luxe amb els nens!",
+      "M'ha sorprès molt per bé, ens ha facilitat molt les coses.",
+      "No m'ho esperava pas, però ha estat un gran encert!"
+    ],
+    "rebuig_rar": [
+      "Doncs a mi amb la canalla no em convenç gens.",
+      "No ho veig clar per a les famílies, em fa nosa.",
+      "Jo no ho acabo de veure bé, em deixa dubtes."
+    ]
+  },
+  "P7": {
+    "molt_molest": [
+      "Això ens deixa a l'Horta sense poder treballar bé ni passar!",
+      "Ens passen per sobre sense fer cas de la pagesia.",
+      "És un desastre per a qui cuidem la terra cada dia."
+    ],
+    "molest": [
+      "Per anar a l'Horta i fer feina això ens destorba força.",
+      "Sembla que de l'Horta només se'n recordin per fer fotos.",
+      "Ens complica molt la feina del camp i els camins."
+    ],
+    "recel": [
+      "A veure si això respecta el camp o només ens porta entrebancs.",
+      "Tinc dubtes que s'hagi pensat bé des de l'Horta.",
+      "Ja veurem com afecta quan toca entrar i sortir de les finques."
+    ],
+    "neutral": [
+      "A la feina del camp de moment ni ens canvia gaire.",
+      "Ni bé ni malament, seguirem tirant endavant com sempre.",
+      "De moment no ens altera gaire la jornada."
+    ],
+    "conforme": [
+      "Si respecta la feina agrària i els camins, ho accepto.",
+      "Bé, mentre no ens talli el pas, ho veig raonable.",
+      "Si ajuda a ordenar-ho sense fer nosa, pot funcionar."
+    ],
+    "content": [
+      "Això sí que ajuda, es nota quan es valora la feina del camp.",
+      "Molt bé, una mesura que dona un cop de mà útil.",
+      "Es veu amb bons ulls si facilita les coses."
+    ],
+    "molt_content": [
+      "Quin gran encert per a la gent de l'Horta, per fi!",
+      "Això ens ajuda de veritat, estem molt contents!",
+      "De primera, així sí que es fa costat al territori!"
+    ],
+    "sorpresa_positiva": [
+      "Doncs em pensava que ens faria nosa i ens ha anat molt bé!",
+      "M'ha sorprès per bé, al final ha resultat força útil.",
+      "No m'ho esperava pas, però ha sortit rodó!"
+    ],
+    "rebuig_rar": [
+      "Doncs jo a l'Horta no ho veig clar, em fa recel.",
+      "A mi no m'acaba de convèncer, no hi veig el trellat.",
+      "Per molt que diguin, a mi aquest canvi no em fa el pes."
+    ]
+  },
+  "P8": {
+    "molt_molest": [
+      "Això ignora completament l'accessibilitat, és una barrera més!",
+      "Ens ho posen molt difícil per moure'ns amb autonomia.",
+      "Inacceptable que no es pensi en les persones amb discapacitat."
+    ],
+    "molest": [
+      "Em genera obstacles que es podrien haver evitat fàcilment.",
+      "Es nota que l'accessibilitat no ha estat la prioritat.",
+      "Em fa anar més incomodat i amb menys facilitats."
+    ],
+    "recel": [
+      "A veure si a la pràctica és accessible o només ho sembla.",
+      "Em fa dubtar de si s'han tingut en compte totes les limitacions.",
+      "Esperaré a veure com queda abans de donar-hi suport."
+    ],
+    "neutral": [
+      "De moment ni em facilita ni em complica gaire el pas.",
+      "Ni bé ni malament, em deixa més o menys igual.",
+      "Ja veurem com es nota un cop posat en marxa."
+    ],
+    "conforme": [
+      "Si es garanteix el pas i l'accessibilitat, ho veig bé.",
+      "Bé, és un pas acceptable si no crea barreres.",
+      "Raonable mentre es respecti l'autonomia de tothom."
+    ],
+    "content": [
+      "Molt bé, es nota quan es facilita el pas i l'autonomia.",
+      "Això ajuda a moure's amb més comoditat i seguretat.",
+      "Un bon canvi que suma inclusió de veritat."
+    ],
+    "molt_content": [
+      "Quina gran notícia, per fi una ciutat més accessible per a tothom!",
+      "Ens facilita molt la vida, estem supercontents!",
+      "Un encert enorme, així sí que es construeix una ciutat inclusiva!"
+    ],
+    "sorpresa_positiva": [
+      "Doncs em pensava que em faria nosa i m'ha resultat molt còmode!",
+      "M'ha sorprès molt bé, m'ho esperava molt més complicat.",
+      "Al final ha anat molt millor del que pensava!"
+    ],
+    "rebuig_rar": [
+      "Doncs a mi no em convenç gens, no ho veig prou clar.",
+      "Em genera recel, no m'acaba de fer sentir segur.",
+      "Jo no ho veig amb bons ulls, em deixa dubtes."
+    ]
+  },
+  "P9": {
+    "molt_molest": [
+      "Això ens rebenta els horaris i el ritme de repartiment!",
+      "Ens posen més traves quan anem a contrarellotge tot el dia.",
+      "Impossible treballar així amb tants entrebancs i multes."
+    ],
+    "molest": [
+      "Em fa perdre un temps que no tinc per fer les entregues.",
+      "Ens complica molt parar, descarregar i tirar endavant.",
+      "Sempre acabem pagant nosaltres els canvis de trànsit."
+    ],
+    "recel": [
+      "A veure si això agilita les entregues o només les retarda.",
+      "Tinc dubtes que funcioni bé a les hores punta.",
+      "Ja veurem com va quan toca fer ruta de veritat."
+    ],
+    "neutral": [
+      "A la ruta de moment ni m'afavoreix ni em retarda gaire.",
+      "De moment no em canvia gaire la feina diària.",
+      "Ni bé ni malament, seguirem fent camí."
+    ],
+    "conforme": [
+      "Si es pot parar i circular bé, ho veig acceptable.",
+      "Bé, mentre no em faci perdre el temps, m'hi adapto.",
+      "Si ajuda a ordenar-ho sense bloquejar-nos, bé està."
+    ],
+    "content": [
+      "Això pot fer la feina més àgil i menys estressant.",
+      "Molt bé, s'agraeix que es faciliti una mica el pas.",
+      "Un bon canvi si ajuda a anar més fluid."
+    ],
+    "molt_content": [
+      "De conya, ara es pot treballar molt més àgil i tranquil!",
+      "Això ens estalvia un munt de maldecaps, genial!",
+      "Un encert total per als qui repartim cada dia!"
+    ],
+    "sorpresa_positiva": [
+      "Doncs em pensava que em frenaria i m'ha fet anar més ràpid!",
+      "M'ha sorprès per bé, al final m'ha anat de meravella.",
+      "No m'ho esperava pas, però m'ha facilitat la ruta!"
+    ],
+    "rebuig_rar": [
+      "Doncs jo a la feina no ho veig clar, em fa recel.",
+      "A mi no em convenç gens, em sembla un embolic.",
+      "No m'hi acabo de veure, em deixa amb dubtes."
+    ]
+  },
+  "P10": {
+    "molt_molest": [
+      "Això ens deixa encara més desemparats, és molt injust!",
+      "Qui ja anem justos de tot ho notem doblement malament.",
+      "Ens sentim completament oblidats amb aquesta decisió."
+    ],
+    "molest": [
+      "Ens complica més la vida quan ja anem prou ajustats.",
+      "Es nota poca sensibilitat cap a qui ho tenim més cru.",
+      "Això ens genera més preocupació i menys suport."
+    ],
+    "recel": [
+      "A veure si això arriba a qui ho necessita o queda en res.",
+      "Em fa desconfiança, sovint les promeses no es compleixen.",
+      "Tinc dubtes que ens ajudi de veritat."
+    ],
+    "neutral": [
+      "De moment ni m'ajuda ni em perjudica gaire.",
+      "Ni bé ni malament, em deixa més o menys igual.",
+      "Ja veurem si es nota algun canvi real."
+    ],
+    "conforme": [
+      "Si ajuda a viure millor i sense exclusions, ho veig bé.",
+      "Bé, és un pas acceptable si es fa amb justícia.",
+      "M'hi puc conformar si es compleix el que toca."
+    ],
+    "content": [
+      "Això dona una mica d'escalf i ajuda a tirar endavant.",
+      "Molt bé, s'agraeix una mesura que pensi en la gent.",
+      "Es veu amb bons ulls si aporta suport i calma."
+    ],
+    "molt_content": [
+      "Quin alleujament i quina alegria, per fi ens sentim escoltats!",
+      "Això ens dona molta força i tranquil·litat, gràcies!",
+      "Una meravella, es nota que es cuida la gent del barri!"
+    ],
+    "sorpresa_positiva": [
+      "Doncs em pensava que no ens tocaria i m'ha anat molt bé!",
+      "M'ha sorprès per bé, no m'esperava una ajuda així.",
+      "Al final ha sortit molt millor del que temia!"
+    ],
+    "rebuig_rar": [
+      "Doncs a mi no em convenç gens, em fa desconfiança.",
+      "No ho veig gens clar, em deixa amb mal regust.",
+      "Jo no ho veig bé, em fa pensar malament."
+    ]
+  },
+  "P11": {
+    "molt_molest": [
+      "Amb el gos això ens deixa sense espai i superlimitats!",
+      "Ens tracten com si anéssim fent nosa a tot arreu.",
+      "Una exageració que ens complica molt el passeig diari."
+    ],
+    "molest": [
+      "Per sortir a passejar el gos ara ho tenim més cru.",
+      "Ens retallen espais i ens ho posen força més difícil.",
+      "Es nota que no es pensa gaire en qui té gos."
+    ],
+    "recel": [
+      "A veure si s'aplica amb seny o només per multar.",
+      "Tinc dubtes de com anirà a l'hora de passejar el gos.",
+      "Esperaré a veure com funciona abans de dir res."
+    ],
+    "neutral": [
+      "Amb el gos de moment ni ens va malament ni ens canvia res.",
+      "De moment ens deixa més o menys com estàvem.",
+      "Ja veurem si es nota a l'hora de sortir."
+    ],
+    "conforme": [
+      "Si hi ha espais clars i civisme per tothom, ho accepto.",
+      "Bé, mentre puguem passejar bé i net, m'encaixa.",
+      "Raonable si es fa amb sentit comú."
+    ],
+    "content": [
+      "Molt bé, això ajuda a conviure millor i passejar més a gust.",
+      "S'agraeix que es tingui en compte el passeig amb gossos.",
+      "Un bon canvi si es respecta l'espai de tothom."
+    ],
+    "molt_content": [
+      "Fantàstic, ara podem passejar el gos amb tota la tranquil·litat!",
+      "Ens encanta, per fi una mesura que ens ho posa fàcil!",
+      "De meravella, el gos i jo ho notem un munt!"
+    ],
+    "sorpresa_positiva": [
+      "Doncs em pensava que ens limitaria i va de conya!",
+      "M'ha sorprès per bé, al final ens ha anat molt millor.",
+      "No m'ho esperava pas, però ens ha sortit rodó!"
+    ],
+    "rebuig_rar": [
+      "Doncs amb el gos no m'acaba de convèncer, em fa recel.",
+      "No ho veig gens clar, em sembla un pèl forçat.",
+      "Jo no ho acabo de veure, em deixa fred."
+    ]
+  },
+  "P12": {
+    "molt_molest": [
+      "Ens tanquen el pas i ens fan anar per llocs insegurs!",
+      "Això és un perill per qui anem en bici o VMP.",
+      "Zero aposta per la mobilitat neta, un despropòsit total."
+    ],
+    "molest": [
+      "Em complica el trajecte de cada dia i em fa perdre temps.",
+      "No es pensa gaire en la mobilitat en bici o patinet.",
+      "Em toca fer voltes o anar més tens del compte."
+    ],
+    "recel": [
+      "A veure si el carril i el pas queden clars o és un perill.",
+      "Tinc dubtes que sigui segur per anar-hi en bici.",
+      "Ja veurem com va quan hi circuli cada dia."
+    ],
+    "neutral": [
+      "A la bici de moment ni m'afavoreix ni em fa nosa.",
+      "De moment el trajecte em queda més o menys igual.",
+      "Ni bé ni malament, ja veurem com funciona."
+    ],
+    "conforme": [
+      "Si es pot circular segur i sense conflictes, ho veig bé.",
+      "Bé, mentre no em talli el pas, m'hi puc adaptar.",
+      "Acceptable si ajuda a ordenar la circulació."
+    ],
+    "content": [
+      "Molt bé, es nota quan es facilita anar més còmode i segur.",
+      "Això ajuda a fer trajectes més fluids i agradables.",
+      "Un bon pas per moure's millor per la ciutat."
+    ],
+    "molt_content": [
+      "Quin luxe poder moure's així de bé i segur, genial!",
+      "Ens encanta, per fi una decisió que aposta per moure's bé!",
+      "Un encert total, el trajecte ara és una passada!"
+    ],
+    "sorpresa_positiva": [
+      "Doncs em pensava que em faria fer volta i va superfluid!",
+      "M'ha sorprès molt per bé, al final m'ha anat de meravella.",
+      "No m'ho esperava pas, però ha estat un encert!"
+    ],
+    "rebuig_rar": [
+      "Doncs a mi sobre rodes no em convenç gens, em fa recel.",
+      "No ho veig gens clar, em sembla poc pràctic.",
+      "Jo no ho veig gaire bé, em deixa dubtes."
+    ]
+  }
+}
