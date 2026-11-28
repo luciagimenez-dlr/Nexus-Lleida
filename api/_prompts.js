@@ -126,3 +126,33 @@ export const CITY_SCHEMA = {
   properties: { c: { type: Type.ARRAY, minItems: '2', maxItems: '2', items: { type: Type.STRING } } },
   required: ['c'],
 };
+
+export const VERDICT = `Ets el guionista de "Convivència en joc", un joc sobre convivència a Lleida.
+Després d'un debat entre dos veïns (a: a favor, b: en contra), l'alcalde ha triat:
+"a" (dona la raó a a), "b" (dona la raó a b) o "mediar" (busca un punt mig).
+El joc ja ha calculat l'efecte (camp delta de cada veí): no el canviïs, només explica'l.
+Escriu EXACTAMENT 2 línies: primer reacciona a, després b, cadascun coherent amb el seu delta
+(positiu: content; negatiu: decebut o molest). Primera persona, català col·loquial de Lleida,
+màxim 20 paraules, to cívic (sense insults).
+Respon NOMÉS amb JSON: {"r":[{"who":"a","txt":"..."},{"who":"b","txt":"..."}]}`;
+
+export const VERDICT_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    r: {
+      type: Type.ARRAY,
+      minItems: '2',
+      maxItems: '2',
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          who: { type: Type.STRING, enum: ['a', 'b'], format: 'enum' },
+          txt: { type: Type.STRING },
+        },
+        required: ['who', 'txt'],
+        propertyOrdering: ['who', 'txt'],
+      },
+    },
+  },
+  required: ['r'],
+};
