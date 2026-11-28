@@ -11,3 +11,4 @@ export * from './opinion.js';
 export * from './explain.js';
 export * from './context.js';
 export * from './config.js';
+export * from './summary.js';
