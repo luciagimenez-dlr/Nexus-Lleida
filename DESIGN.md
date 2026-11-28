@@ -22,11 +22,23 @@ colors:
   line: "#E3D7C5"
   line-strong: "#8F7D69"
 typography:
+  hero:
+    fontFamily: "Fredoka, 'Atkinson Hyperlegible Next', system-ui, sans-serif"
+    fontSize: "64px"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.02em"
   display:
     fontFamily: "Fredoka, 'Atkinson Hyperlegible Next', system-ui, sans-serif"
     fontSize: "28px"
     fontWeight: 600
     lineHeight: 1.15
+    letterSpacing: "0em"
+  headline:
+    fontFamily: "Fredoka, 'Atkinson Hyperlegible Next', system-ui, sans-serif"
+    fontSize: "24px"
+    fontWeight: 600
+    lineHeight: 1.2
     letterSpacing: "0em"
   title:
     fontFamily: "Fredoka, 'Atkinson Hyperlegible Next', system-ui, sans-serif"
@@ -51,6 +63,12 @@ typography:
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.45
+    letterSpacing: "0em"
+  caption:
+    fontFamily: "'Atkinson Hyperlegible Next', system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.3
     letterSpacing: "0em"
   number:
     fontFamily: "'Atkinson Hyperlegible Next', system-ui, sans-serif"
@@ -176,7 +194,7 @@ Body text: `ink` on `paper` 13.4:1, `ink-muted` on `paper` 5.6:1. White on `segr
 - **Fredoka** (rounded, friendly) for display, titles, labels, buttons, numbers in chips. It carries the board-game warmth.
 - **Atkinson Hyperlegible Next** for all reading text: decision titles, citizen voices, explanations. Chosen for legibility across ages and low vision.
 - Load both from Google Fonts with the `latin-ext` subset (Catalan needs `à è é í ï ò ó ú ü ç ŀ`). Write *l·l* with the middle dot `·`.
-- Body text minimum 16px; nothing below 14px (`small`). Numbers use `font-variant-numeric: tabular-nums` so counters don't jitter.
+- Body text minimum 16px. Reading text never below 14px (`small`); `caption` (13px) is only for short labels: tier tags, counters, chart labels, map attribution. `hero` (64px) is the start-screen title only; `headline` (24px) titles sheets and dialogs. Numbers use `font-variant-numeric: tabular-nums` so counters don't jitter.
 - Sentence case everywhere, in Catalan. No all-caps blocks; short uppercase is allowed only in tier codes (C1, C2, G3, G4).
 
 **The Two-Voice Rule.** Fredoka speaks for the game; Atkinson speaks for the citizens and the facts. Never set a paragraph in Fredoka.
