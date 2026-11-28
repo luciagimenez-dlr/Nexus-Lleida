@@ -2,7 +2,6 @@ import './style.css';
 import { model, zonesGeojson, zonesProvisional, citizensPool, fallbackPhrases } from './data.js';
 import { createState } from './engine/state.js';
 import { playTurn, requestDebate } from './ai/reactions.js';
-import { offerDecisions } from './engine/offer.js';
 import { createMap } from './ui/map.js';
 import { renderBars } from './ui/bars.js';
 import { renderDecisionPanel } from './ui/decisionPanel.js';
@@ -21,8 +20,8 @@ const seed = Number(params.get('seed') ?? 42);
 const offline = params.get('offline') === '1';
 
 let state = createState(model, seed);
-let offer = offerDecisions(model, state);
 let selectedDecision = null;
+let paramValue = null;
 let selectedZone = null;
 let busy = false;
 let openTurn = null; // decision view
@@ -66,12 +65,12 @@ async function decide() {
   const stamp = showStamp(stage, { title: d.title, tier: d.tier, zone: `${z.id} · ${z.name}` });
   const turn = await playTurn({
     model, state, decisionId: selectedDecision, zoneId: selectedZone,
-    pool: citizensPool, phrases: fallbackPhrases, offline,
+    pool: citizensPool, phrases: fallbackPhrases, offline, paramValue,
   });
   await stamp.done();
   state = turn.state;
-  offer = offerDecisions(model, state);
   selectedDecision = null;
+  paramValue = null;
   busy = false;
   render();
   const playedTurn = state.turn;
@@ -145,8 +144,9 @@ function render() {
   });
   map.setPins(state.log, openDecision);
   renderDecisionPanel(left, {
-    model, state, offer, selectedDecision, selectedZone, busy,
-    onPick: (id) => { selectedDecision = id; render(); },
+    model, state, selectedDecision, selectedZone, paramValue, busy,
+    onPick: (id) => { selectedDecision = id; paramValue = model.decisionsById[id].param?.default ?? null; render(); },
+    onParam: (v) => { paramValue = v; },
     onDecide: decide,
   });
   renderBars(right, model, state);

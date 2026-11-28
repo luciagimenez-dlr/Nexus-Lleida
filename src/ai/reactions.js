@@ -24,7 +24,7 @@ export function parseAiReactions(ai, citizens) {
   return { overrides, texts };
 }
 
-export async function playTurn({ model, state, decisionId, zoneId, pool, phrases, offline = false, post = postJson }) {
+export async function playTurn({ model, state, decisionId, zoneId, pool, phrases, offline = false, post = postJson, paramValue }) {
   const decision = model.decisionsById[decisionId];
   const zone = model.zonesById[zoneId];
   const rng = turnRng(state, zoneId);
@@ -34,7 +34,7 @@ export async function playTurn({ model, state, decisionId, zoneId, pool, phrases
   const ai = offline ? null : await post('/api/react', buildReactionPayload(model, state, decision, zoneId, affected));
   const { overrides, texts } = parseAiReactions(ai, affected);
 
-  const next = applyDecision(state, model, decisionId, zoneId, overrides);
+  const next = applyDecision(state, model, decisionId, zoneId, overrides, { paramValue });
   const samples = next.lastResult.samples;
   const reactions = affected.map((c) => {
     const s = samples.find((x) => x.pid === c.pid);
