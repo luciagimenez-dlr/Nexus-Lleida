@@ -3,6 +3,14 @@ import { GoogleGenAI } from '@google/genai';
 
 export const TIMEOUT_MS = 4000;
 
+// Defaults picked for the free-tier quotas; override in .env.
+// Fast: 15 RPM / 500 RPD (one call per turn). Smart: 5 RPM / 20 RPD (debate only on polarization).
+export const DEFAULT_MODEL_FAST = 'gemini-3.5-flash-lite';
+export const DEFAULT_MODEL_SMART = 'gemini-3.8-flash';
+// The debate is requested after reactions are on screen, so it can wait longer.
+// Stays under the 10 s default limit of serverless functions.
+export const DEBATE_TIMEOUT_MS = 9000;
+
 let client;
 function getClient() {
   if (!process.env.GEMINI_API_KEY) throw new Error('missing GEMINI_API_KEY');
@@ -11,7 +19,7 @@ function getClient() {
 }
 
 // Structured-output call with a hard timeout. Returns parsed JSON.
-export async function generateJson({ model, systemInstruction, payload, schema, timeoutMs = TIMEOUT_MS }) {
+export async function generateJson({ model, systemInstruction, payload, schema, timeoutMs = TIMEOUT_MS, thinkingLevel }) {
   if (!model) throw new Error('missing model env var');
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -24,6 +32,7 @@ export async function generateJson({ model, systemInstruction, payload, schema, 
         responseMimeType: 'application/json',
         responseSchema: schema,
         abortSignal: ctrl.signal,
+        ...(thinkingLevel && { thinkingConfig: { thinkingLevel } }),
       },
     });
     return JSON.parse(res.text);

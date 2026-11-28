@@ -3,7 +3,7 @@
 import { applyDecision } from '../engine/state.js';
 import { turnRng, drawCitizens, mostAffected, fallbackPhrase } from '../engine/citizens.js';
 import { buildReactionPayload, buildDebatePayload } from './payload.js';
-import { postJson } from './client.js';
+import { postJson, DEBATE_TIMEOUT_MS } from './client.js';
 
 const MAX_WORDS = 20;
 const trimWords = (t) => String(t).trim().split(/\s+/).slice(0, MAX_WORDS).join(' ');
@@ -53,7 +53,7 @@ export async function requestDebate({ model, state, phrases, offline = false, po
   const b = samples.find((s) => s.pid === polarization.minProfile);
   const bySide = { a, b };
 
-  const ai = offline ? null : await post('/api/debate', buildDebatePayload(model, decision, zoneId, a, b));
+  const ai = offline ? null : await post('/api/debate', buildDebatePayload(model, decision, zoneId, a, b), { timeoutMs: DEBATE_TIMEOUT_MS });
   const lines = Array.isArray(ai?.d) ? ai.d.filter((l) => bySide[l?.who] && typeof l.txt === 'string' && l.txt.trim()) : [];
   if (lines.length === 4) {
     return { source: 'ai', lines: lines.map((l) => ({ pid: bySide[l.who].pid, txt: trimWords(l.txt) })) };
