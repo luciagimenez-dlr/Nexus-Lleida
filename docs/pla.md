@@ -32,5 +32,20 @@ api/        gemini.js elevenlabs.js
 4. **UI**: panell de decisions filtrades per tiers desbloquejats, 12 barres de perfil, HUD influència/tier, targetes de reacció dels ciutadans, modal de debat si polarització.
 5. **Demo**: seed fixa + guió de 5 decisions (C1→C2 desbloqueig, una polarització), mode `?offline=1` que força fallback, comprovació a 1280 px.
 
+## Vista d'una decisió
+Cada decisió presa queda a `state.log` (motor) i es dibuixa com un **pin** al mapa sobre la zona on s'ha col·locat (numerat pel torn).
+En clicar-lo s'obre un panell amb:
+- **Gràfic de 12 barres ±**: delta final per perfil (original + ajust d'opinió), amb una marca al **valor esperat** `Σ prob·mid·S·vol` (clamp ±S).
+- **Mapa de calor per zona**: delta overall de cada zona (Z1–Z8 a `grid_xy`, color divergent).
+- **Explicació pas a pas** generada per codi (`engine/explain.js`): S del tier, branca i `m` de cada perfil, boost de sector i proximitat, delta de zona, ciutat, influència i ajustos.
+- **Veus rebudes**: les del torn i les de les rondes d'opinió.
+- Botó **«Què es diu a la ciutat»**: crida `/api/city` (`GEMINI_MODEL_SMART`, fallback FAST i després text local) només en obrir-lo; la resposta es guarda en cache per decisió fins que arribi feedback nou (`feedbackVersion`).
+
+### Rondes d'opinió
+- Cada **3 torns o 60 s** (el que passi primer, mai dues alhora): **una sola crida** `/api/opinion` (FAST) amb totes les decisions pendents (hi ha hagut decisions posteriors des de l'última ronda i < 3 rondes), més la cronologia de decisions posteriors.
+- La IA retorna 1–2 veus noves per decisió: `{pid, b, txt}`. La IA només tria branca + text.
+- El motor calcula l'ajust: `(delta_branca − delta_original) × 0.15`, i el **límit acumulat és el 30% de |delta original|** per perfil (`engine/opinion.js`, testejat). L'ajust s'aplica a perfils i zones (mateix factor zona) i no toca la influència.
+- Notificació: **globus** amb el nombre de veus noves al pin i **comptador a la campana**; obrir la decisió les marca com a llegides.
+
 ## Verificació
 `npm test` (vitest: distribució de branques, clamps, influència, sorteig ponderat, fallback); `npm run dev` i jugar el guió amb i sense `.env`.
