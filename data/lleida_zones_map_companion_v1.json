@@ -1,0 +1,611 @@
+{
+  "meta": {
+    "schema": "lleida_map_demographics_companion_v1",
+    "complements_schema": "lleida_convivencia_ai_v3_probabilistic",
+    "total_simulated_population": 150000,
+    "coordinate_system": "Normalized 0..100 schematic grid of Lleida (x: West=0..East=100, y: South=0..North=100; Segre River runs roughly SW-NE around y=42..56)",
+    "ai_integration_rules": [
+      "1. Companion Usage: Load this JSON alongside lleida_sim_ai_probabilistic_v3.json. Keep P1..P12 indices aligned in exact order: P1(Gran), P2(Jove), P3(Nit), P4(Com.), P5(Host.), P6(Fam.), P7(Hort.), P8(Disc.), P9(Rep.), P10(Vuln.), P11(Gos), P12(Bici).",
+      "2. Zone Satisfaction Initialization: Each zone z in zones can track per-profile satisfaction (starting at 500, range 0..1000) or derive zone satisfaction from the rolled profile deltas weighted by zone.sector_boosts[decision.sector] (default 1.0).",
+      "3. Zone Impact Formula: For zone z and profile i with rolled delta_i from v3, zone_delta(z, i) = clamp(round(delta_i * zone.sector_boosts.get(decision.sector, 1.0)), -100, +100). Zone overall delta = sum_i(zone_delta(z, i) * z.profiles_P1_to_P12[P_i].share).",
+      "4. Citywide Weighted Delta: City population-weighted delta = sum_z(zone_overall_delta(z) * z.share).",
+      "5. Spatial & Narrative Reporting: When reporting outcomes to the user, highlight the zones with the strongest positive or negative shift, name local Lleida places/landmarks from zone.landmark, and surface local friction (e.g., Z8 Horta on S1/S8, Z5 Cappont on S2/S3, Z1/Z6 on S5/S10, Z2 on S7)."
+    ]
+  },
+  "citywide_profile_totals": {
+    "P1": {
+      "count": 18270,
+      "city_share": 0.1218
+    },
+    "P2": {
+      "count": 17745,
+      "city_share": 0.1183
+    },
+    "P3": {
+      "count": 11550,
+      "city_share": 0.077
+    },
+    "P4": {
+      "count": 10200,
+      "city_share": 0.068
+    },
+    "P5": {
+      "count": 10410,
+      "city_share": 0.0694
+    },
+    "P6": {
+      "count": 23925,
+      "city_share": 0.1595
+    },
+    "P7": {
+      "count": 7845,
+      "city_share": 0.0523
+    },
+    "P8": {
+      "count": 10065,
+      "city_share": 0.0671
+    },
+    "P9": {
+      "count": 9600,
+      "city_share": 0.064
+    },
+    "P10": {
+      "count": 12465,
+      "city_share": 0.0831
+    },
+    "P11": {
+      "count": 9735,
+      "city_share": 0.0649
+    },
+    "P12": {
+      "count": 8190,
+      "city_share": 0.0546
+    }
+  },
+  "zones": [
+    {
+      "id": "Z1",
+      "name": "Centre Històric & Barri Antic",
+      "pop": 13500,
+      "share": 0.09,
+      "grid_xy": [
+        52,
+        46
+      ],
+      "landmark": "Catedral Nova / Plaça del Dipòsit / Call Jueu",
+      "profile": "Nucli antic amb carrers estrets, edificis antics, forta presència de gent gran i bosses de vulnerabilitat socioeconòmica, amb alta sensibilitat a l'accessibilitat, l'habitatge i la mediació.",
+      "sector_boosts": {
+        "S5": 1.35,
+        "S10": 1.35,
+        "S2": 1.2,
+        "S6": 1.15
+      },
+      "profiles_P1_to_P12": {
+        "P1": {
+          "share": 0.14,
+          "count": 1890
+        },
+        "P2": {
+          "share": 0.09,
+          "count": 1215
+        },
+        "P3": {
+          "share": 0.07,
+          "count": 945
+        },
+        "P4": {
+          "share": 0.07,
+          "count": 945
+        },
+        "P5": {
+          "share": 0.07,
+          "count": 945
+        },
+        "P6": {
+          "share": 0.1,
+          "count": 1350
+        },
+        "P7": {
+          "share": 0.02,
+          "count": 270
+        },
+        "P8": {
+          "share": 0.08,
+          "count": 1080
+        },
+        "P9": {
+          "share": 0.06,
+          "count": 810
+        },
+        "P10": {
+          "share": 0.18,
+          "count": 2430
+        },
+        "P11": {
+          "share": 0.06,
+          "count": 810
+        },
+        "P12": {
+          "share": 0.06,
+          "count": 810
+        }
+      }
+    },
+    {
+      "id": "Z2",
+      "name": "Eix Comercial & Rambla Ferran / Av. Blondel",
+      "pop": 12000,
+      "share": 0.08,
+      "grid_xy": [
+        50,
+        56
+      ],
+      "landmark": "Carrer Major / Plaça Ricard Viñes (sud) / Rambla Ferran",
+      "profile": "Cor comercial i d'eix cèntric amb comerç de proximitat, terrasses, repartiment DUM, flux elevat de vianants i tensió entre vianantització, càrrega/descàrrega i mobilitat.",
+      "sector_boosts": {
+        "S7": 1.45,
+        "S1": 1.25,
+        "S2": 1.2,
+        "S8": 1.15
+      },
+      "profiles_P1_to_P12": {
+        "P1": {
+          "share": 0.12,
+          "count": 1440
+        },
+        "P2": {
+          "share": 0.08,
+          "count": 960
+        },
+        "P3": {
+          "share": 0.07,
+          "count": 840
+        },
+        "P4": {
+          "share": 0.15,
+          "count": 1800
+        },
+        "P5": {
+          "share": 0.1,
+          "count": 1200
+        },
+        "P6": {
+          "share": 0.09,
+          "count": 1080
+        },
+        "P7": {
+          "share": 0.01,
+          "count": 120
+        },
+        "P8": {
+          "share": 0.07,
+          "count": 840
+        },
+        "P9": {
+          "share": 0.11,
+          "count": 1320
+        },
+        "P10": {
+          "share": 0.06,
+          "count": 720
+        },
+        "P11": {
+          "share": 0.05,
+          "count": 600
+        },
+        "P12": {
+          "share": 0.09,
+          "count": 1080
+        }
+      }
+    },
+    {
+      "id": "Z3",
+      "name": "Zona Alta & Ricard Viñes",
+      "pop": 21000,
+      "share": 0.14,
+      "grid_xy": [
+        46,
+        72
+      ],
+      "landmark": "Plaça Ricard Viñes / Av. Catalunya / entorn Hospital Arnau",
+      "profile": "Zona residencial i de serveis amb densitat notable d'hostaleria i terrasses, oci nocturn, treballadors de torn i famílies, molt sensible al soroll nocturn, l'enllumenat i el trànsit.",
+      "sector_boosts": {
+        "S3": 1.4,
+        "S6": 1.25,
+        "S5": 1.15,
+        "S1": 1.15
+      },
+      "profiles_P1_to_P12": {
+        "P1": {
+          "share": 0.13,
+          "count": 2730
+        },
+        "P2": {
+          "share": 0.11,
+          "count": 2310
+        },
+        "P3": {
+          "share": 0.11,
+          "count": 2310
+        },
+        "P4": {
+          "share": 0.08,
+          "count": 1680
+        },
+        "P5": {
+          "share": 0.13,
+          "count": 2730
+        },
+        "P6": {
+          "share": 0.15,
+          "count": 3150
+        },
+        "P7": {
+          "share": 0.02,
+          "count": 420
+        },
+        "P8": {
+          "share": 0.07,
+          "count": 1470
+        },
+        "P9": {
+          "share": 0.06,
+          "count": 1260
+        },
+        "P10": {
+          "share": 0.04,
+          "count": 840
+        },
+        "P11": {
+          "share": 0.06,
+          "count": 1260
+        },
+        "P12": {
+          "share": 0.04,
+          "count": 840
+        }
+      }
+    },
+    {
+      "id": "Z4",
+      "name": "Pardinyes & Balàfia",
+      "pop": 31500,
+      "share": 0.21,
+      "grid_xy": [
+        66,
+        68
+      ],
+      "landmark": "Parc de les Basses / Rambla de Pardinyes / Escoles i instituts",
+      "profile": "El pol residencial i familiar més poblat de la ciutat, amb forta demanda d'entorns escolars segurs, parcs, àrees d'esbarjo, transport públic i calma residencial.",
+      "sector_boosts": {
+        "S4": 1.3,
+        "S1": 1.2,
+        "S2": 1.15,
+        "S9": 1.15
+      },
+      "profiles_P1_to_P12": {
+        "P1": {
+          "share": 0.14,
+          "count": 4410
+        },
+        "P2": {
+          "share": 0.08,
+          "count": 2520
+        },
+        "P3": {
+          "share": 0.07,
+          "count": 2205
+        },
+        "P4": {
+          "share": 0.07,
+          "count": 2205
+        },
+        "P5": {
+          "share": 0.05,
+          "count": 1575
+        },
+        "P6": {
+          "share": 0.23,
+          "count": 7245
+        },
+        "P7": {
+          "share": 0.03,
+          "count": 945
+        },
+        "P8": {
+          "share": 0.07,
+          "count": 2205
+        },
+        "P9": {
+          "share": 0.06,
+          "count": 1890
+        },
+        "P10": {
+          "share": 0.07,
+          "count": 2205
+        },
+        "P11": {
+          "share": 0.07,
+          "count": 2205
+        },
+        "P12": {
+          "share": 0.06,
+          "count": 1890
+        }
+      }
+    },
+    {
+      "id": "Z5",
+      "name": "Cappont & Campus UdL",
+      "pop": 21000,
+      "share": 0.14,
+      "grid_xy": [
+        64,
+        42
+      ],
+      "landmark": "Campus de Cappont (UdL) / Ribera del Segre / Passarel·la",
+      "profile": "Barri universitari i jove a l'altra riba del Segre, amb alt ús de bici, VMP i bus nocturn, vida cultural i esportiva, i sensibilitat a l'oci nocturn i la mobilitat activa.",
+      "sector_boosts": {
+        "S3": 1.3,
+        "S1": 1.25,
+        "S4": 1.2,
+        "S8": 1.15
+      },
+      "profiles_P1_to_P12": {
+        "P1": {
+          "share": 0.07,
+          "count": 1470
+        },
+        "P2": {
+          "share": 0.28,
+          "count": 5880
+        },
+        "P3": {
+          "share": 0.09,
+          "count": 1890
+        },
+        "P4": {
+          "share": 0.05,
+          "count": 1050
+        },
+        "P5": {
+          "share": 0.07,
+          "count": 1470
+        },
+        "P6": {
+          "share": 0.14,
+          "count": 2940
+        },
+        "P7": {
+          "share": 0.02,
+          "count": 420
+        },
+        "P8": {
+          "share": 0.05,
+          "count": 1050
+        },
+        "P9": {
+          "share": 0.06,
+          "count": 1260
+        },
+        "P10": {
+          "share": 0.05,
+          "count": 1050
+        },
+        "P11": {
+          "share": 0.06,
+          "count": 1260
+        },
+        "P12": {
+          "share": 0.06,
+          "count": 1260
+        }
+      }
+    },
+    {
+      "id": "Z6",
+      "name": "La Mariola & Secà de Sant Pere",
+      "pop": 18000,
+      "share": 0.12,
+      "grid_xy": [
+        34,
+        62
+      ],
+      "landmark": "Turó de Gardeny / Carrer Júpiter / Equipaments comunitaris",
+      "profile": "Entorn urbà amb majors necessitats de cohesió social, habitatge assequible, espai públic de proximitat, refugis climàtics i acompanyament socioeducatiu.",
+      "sector_boosts": {
+        "S10": 1.4,
+        "S5": 1.3,
+        "S4": 1.25,
+        "S8": 1.2
+      },
+      "profiles_P1_to_P12": {
+        "P1": {
+          "share": 0.12,
+          "count": 2160
+        },
+        "P2": {
+          "share": 0.1,
+          "count": 1800
+        },
+        "P3": {
+          "share": 0.07,
+          "count": 1260
+        },
+        "P4": {
+          "share": 0.05,
+          "count": 900
+        },
+        "P5": {
+          "share": 0.04,
+          "count": 720
+        },
+        "P6": {
+          "share": 0.16,
+          "count": 2880
+        },
+        "P7": {
+          "share": 0.03,
+          "count": 540
+        },
+        "P8": {
+          "share": 0.08,
+          "count": 1440
+        },
+        "P9": {
+          "share": 0.07,
+          "count": 1260
+        },
+        "P10": {
+          "share": 0.19,
+          "count": 3420
+        },
+        "P11": {
+          "share": 0.05,
+          "count": 900
+        },
+        "P12": {
+          "share": 0.04,
+          "count": 720
+        }
+      }
+    },
+    {
+      "id": "Z7",
+      "name": "Camps Elisis, La Mitjana & Av. Madrid",
+      "pop": 15000,
+      "share": 0.1,
+      "grid_xy": [
+        44,
+        38
+      ],
+      "landmark": "Parc dels Camps Elisis / Parc de la Mitjana / Pont Vell",
+      "profile": "Eix d'entrada des del pont i grans espais verds i naturals de la ciutat, clau per a passejos amb gos, esdeveniments, biodiversitat, calor estival i flux de bici/vianants.",
+      "sector_boosts": {
+        "S9": 1.45,
+        "S8": 1.35,
+        "S3": 1.2,
+        "S1": 1.15
+      },
+      "profiles_P1_to_P12": {
+        "P1": {
+          "share": 0.11,
+          "count": 1650
+        },
+        "P2": {
+          "share": 0.12,
+          "count": 1800
+        },
+        "P3": {
+          "share": 0.08,
+          "count": 1200
+        },
+        "P4": {
+          "share": 0.06,
+          "count": 900
+        },
+        "P5": {
+          "share": 0.07,
+          "count": 1050
+        },
+        "P6": {
+          "share": 0.16,
+          "count": 2400
+        },
+        "P7": {
+          "share": 0.03,
+          "count": 450
+        },
+        "P8": {
+          "share": 0.06,
+          "count": 900
+        },
+        "P9": {
+          "share": 0.06,
+          "count": 900
+        },
+        "P10": {
+          "share": 0.06,
+          "count": 900
+        },
+        "P11": {
+          "share": 0.12,
+          "count": 1800
+        },
+        "P12": {
+          "share": 0.07,
+          "count": 1050
+        }
+      }
+    },
+    {
+      "id": "Z8",
+      "name": "L'Horta de Lleida & Partides",
+      "pop": 18000,
+      "share": 0.12,
+      "grid_xy": [
+        22,
+        46
+      ],
+      "landmark": "Partides de l'Horta / Camins rurals / Canal d'Urgell & Aragó i Catalunya",
+      "profile": "Entorn agrari i disseminat que envolta la ciutat, amb forta dependència del vehicle privat, protecció del sòl agrari, venda de km0 i sensibilitat a ZBE o restriccions d'accés.",
+      "sector_boosts": {
+        "S8": 1.45,
+        "S1": 1.35,
+        "S7": 1.25,
+        "S10": 1.15
+      },
+      "profiles_P1_to_P12": {
+        "P1": {
+          "share": 0.14,
+          "count": 2520
+        },
+        "P2": {
+          "share": 0.07,
+          "count": 1260
+        },
+        "P3": {
+          "share": 0.05,
+          "count": 900
+        },
+        "P4": {
+          "share": 0.04,
+          "count": 720
+        },
+        "P5": {
+          "share": 0.04,
+          "count": 720
+        },
+        "P6": {
+          "share": 0.16,
+          "count": 2880
+        },
+        "P7": {
+          "share": 0.26,
+          "count": 4680
+        },
+        "P8": {
+          "share": 0.06,
+          "count": 1080
+        },
+        "P9": {
+          "share": 0.05,
+          "count": 900
+        },
+        "P10": {
+          "share": 0.05,
+          "count": 900
+        },
+        "P11": {
+          "share": 0.05,
+          "count": 900
+        },
+        "P12": {
+          "share": 0.03,
+          "count": 540
+        }
+      }
+    }
+  ]
+}
