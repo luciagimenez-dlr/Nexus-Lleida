@@ -15,10 +15,10 @@ export function createMap(el, { geojson, provisional, model, onSelect }) {
   const layers = {};
 
   const style = (id) => ({
-    color: id === selected ? '#111' : '#333',
-    weight: id === selected ? 4 : 1.5,
+    color: id === selected ? '#1d6a85' : '#fffbf5',
+    weight: id === selected ? 4 : 2,
     fillColor: satColor(overall[id] ?? 500),
-    fillOpacity: id === selected ? 0.55 : 0.35,
+    fillOpacity: id === selected ? 0.6 : 0.45,
   });
 
   const zonesLayer = L.geoJSON(geojson, {
@@ -27,14 +27,25 @@ export function createMap(el, { geojson, provisional, model, onSelect }) {
       layers[id] = layer;
       const z = model.zonesById[id];
       const name = feature.properties.name ?? z?.name ?? id;
-      layer.bindTooltip(`<b>${id} · ${name}</b>${z ? `<br>${z.landmark}` : ''}`, { sticky: true });
+      layer.bindTooltip(`<b>${id} · ${name}</b>${z ? `<br>${z.landmark}` : ''}`, { sticky: true, className: 'zone-tip' });
       layer.on('click', () => onSelect(id));
+      // Keyboard: zones are focusable SVG paths (Enter/Space selects).
+      layer.on('add', () => {
+        const path = layer.getElement?.();
+        if (!path) return;
+        path.setAttribute('tabindex', '0');
+        path.setAttribute('role', 'button');
+        path.setAttribute('aria-label', `Zona ${id} · ${name}`);
+        path.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(id); }
+        });
+      });
     },
   }).addTo(map);
   map.fitBounds(zonesLayer.getBounds(), { padding: [20, 20] });
 
   if (provisional) {
-    const note = L.control({ position: 'topright' });
+    const note = L.control({ position: 'bottomleft' });
     note.onAdd = () => {
       const d = L.DomUtil.create('div', 'map-note');
       d.textContent = 'Zones provisionals';
@@ -58,8 +69,8 @@ export function createMap(el, { geojson, provisional, model, onSelect }) {
       const icon = L.divIcon({
         className: 'pin',
         html: `<div class="pin__head${e.unread ? ' pin__head--new' : ''}"><span>${e.turn}</span></div>${badge}`,
-        iconSize: [24, 30],
-        iconAnchor: [12, 30],
+        iconSize: [32, 32],
+        iconAnchor: [16, 16],
       });
       L.marker(map.layerPointToLatLng(pt), { icon, title: model.decisionsById[e.decisionId]?.title ?? e.decisionId })
         .on('click', () => onOpen(e.turn))
@@ -71,7 +82,34 @@ export function createMap(el, { geojson, provisional, model, onSelect }) {
 
   const restyle = () => Object.entries(layers).forEach(([id, l]) => l.setStyle(style(id)));
 
+  // Speech bubbles stacked above the zone (below it when the zone is near the top).
+  let bubbles = null;
+  function showBubbles(zoneId, html, { onOpen, onClose } = {}) {
+    hideBubbles();
+    const center = layers[zoneId]?.getBounds().getCenter();
+    if (!center) return;
+    const up = map.latLngToContainerPoint(center).y > map.getSize().y * 0.55;
+    const icon = L.divIcon({
+      className: 'bubbles-marker',
+      html: `<div class="bubbles bubbles--${up ? 'up' : 'down'}" role="region" aria-label="Reaccions del veïnat">${html}</div>`,
+      iconSize: [0, 0],
+      iconAnchor: [0, up ? 18 : -18],
+    });
+    bubbles = L.marker(center, { icon, interactive: true, keyboard: false, zIndexOffset: 1000 }).addTo(map);
+    const el = bubbles.getElement();
+    L.DomEvent.disableClickPropagation(el);
+    L.DomEvent.disableScrollPropagation(el);
+    el.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => onOpen?.()));
+    el.querySelector('[data-close]')?.addEventListener('click', () => { hideBubbles(); onClose?.(); });
+  }
+  function hideBubbles() {
+    bubbles?.remove();
+    bubbles = null;
+  }
+
   return {
+    showBubbles,
+    hideBubbles,
     update(state, selectedZone) {
       selected = selectedZone;
       overall = Object.fromEntries(Object.entries(state.zones).map(([id, z]) => [id, z.overall]));

@@ -1,19 +1,21 @@
-// Minimal reaction cards + debate lines under the bars (full UI comes in phase 4).
-const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// Citizen reactions as speech bubbles anchored on the played zone.
+import { avatarHtml } from './avatars.js';
+import { ICON } from './icons.js';
 
-export function renderReactions(el, model, reactions, debate) {
-  if (!reactions.length) return;
-  const box = document.createElement('section');
-  box.className = 'reactions';
-  box.innerHTML = '<h2>Veus del carrer</h2>' + reactions.map((r) => `
-    <div class="reaction">
-      <div class="reaction__who">${esc(r.citizen.name)}${r.citizen.age ? ` (${r.citizen.age})` : ''} · ${r.pid} · ${r.delta > 0 ? '+' : ''}${r.delta}</div>
-      <div class="reaction__txt">«${esc(r.txt)}»</div>
-    </div>`).join('');
-  if (debate) {
-    const name = (pid) => model.profiles.find((p) => p.id === pid)?.persona ?? pid;
-    box.innerHTML += '<h2>Debat</h2>' + debate.lines.map((l) => `
-      <div class="reaction"><div class="reaction__who">${esc(name(l.pid))}</div><div class="reaction__txt">${esc(l.txt)}</div></div>`).join('');
-  }
-  el.append(box);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const sign = (n) => (n > 0 ? `+${n}` : `${n}`);
+const deltaCls = (n) => (n > 0 ? 'delta--pos' : n < 0 ? 'delta--neg' : 'delta--zero');
+
+export function bubblesHtml(state, reactions) {
+  const items = reactions.map((r, k) => `
+    <button class="bubble" data-open style="animation-delay:${k * 180}ms" aria-label="${esc(r.citizen.name)}: ${esc(r.txt)}">
+      ${avatarHtml(r.pid, state.profiles[r.pid])}
+      <span>
+        <span class="bubble__who"><span><b>${esc(r.citizen.name)}</b>${r.citizen.age ? `, ${r.citizen.age}` : ''}</span>
+          <span class="delta ${deltaCls(r.delta)}">${sign(r.delta)}</span></span>
+        <span class="bubble__txt">«${esc(r.txt)}»</span>
+      </span>
+    </button>`).join('');
+  const close = `<button class="bubbles__close" data-close style="animation-delay:${reactions.length * 180}ms">${ICON.close}Amagar</button>`;
+  return close + items;
 }

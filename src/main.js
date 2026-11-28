@@ -6,7 +6,12 @@ import { offerDecisions } from './engine/offer.js';
 import { createMap } from './ui/map.js';
 import { renderBars } from './ui/bars.js';
 import { renderDecisionPanel } from './ui/decisionPanel.js';
-import { renderReactions } from './ui/reactions.js';
+import { bubblesHtml } from './ui/reactions.js';
+import { renderXp, celebrateUnlock } from './ui/hud.js';
+import { showStamp } from './ui/stamp.js';
+import { showDebate } from './ui/debate.js';
+import { showStart } from './ui/start.js';
+import { preloadAvatars } from './ui/avatars.js';
 import { renderDecisionView, renderBell } from './ui/decisionView.js';
 import { runOpinionRound, cityTalk } from './ai/opinion.js';
 import { pendingEntries, shouldRunRound, markRead, unreadTotal } from './engine/opinion.js';
@@ -19,8 +24,6 @@ let state = createState(model, seed);
 let offer = offerDecisions(model, state);
 let selectedDecision = null;
 let selectedZone = null;
-let reactions = [];
-let debate = null;
 let busy = false;
 let openTurn = null; // decision view
 let city = null; // { turn, version, lines, loading }
@@ -31,14 +34,16 @@ document.querySelector('#app').innerHTML = `
   <aside class="panel panel--left"></aside>
   <main class="stage">
     <div id="map"></div>
-    <button class="bell" aria-label="Notificacions"></button>
-    <section class="dview" hidden></section>
+    <div class="hud-top"><div class="xp"></div><button class="bell" aria-label="Notificacions"></button></div>
+    <section class="dview" hidden aria-label="Detall de la decisió"></section>
   </main>
   <aside class="panel panel--right"></aside>`;
 const left = document.querySelector('.panel--left');
 const right = document.querySelector('.panel--right');
 const dview = document.querySelector('.dview');
 const bell = document.querySelector('.bell');
+const xp = document.querySelector('.xp');
+const stage = document.querySelector('.stage');
 
 const map = createMap(document.querySelector('#map'), {
   geojson: zonesGeojson,
@@ -54,22 +59,32 @@ const map = createMap(document.querySelector('#map'), {
 async function decide() {
   if (busy || !selectedDecision || !selectedZone) return;
   busy = true;
+  const d = model.decisionsById[selectedDecision];
+  const z = model.zonesById[selectedZone];
+  map.hideBubbles();
+  render();
+  const stamp = showStamp(stage, { title: d.title, tier: d.tier, zone: `${z.id} · ${z.name}` });
   const turn = await playTurn({
     model, state, decisionId: selectedDecision, zoneId: selectedZone,
     pool: citizensPool, phrases: fallbackPhrases, offline,
   });
+  await stamp.done();
   state = turn.state;
-  reactions = turn.reactions;
-  debate = null;
   offer = offerDecisions(model, state);
   selectedDecision = null;
   busy = false;
   render();
+  const playedTurn = state.turn;
+  const playedZone = state.lastResult.zoneId;
+  map.showBubbles(playedZone, bubblesHtml(state, turn.reactions), { onOpen: () => openDecision(playedTurn) });
   maybeRound();
-  if (state.lastResult.polarization.polarized) {
-    const shownTurn = state.turn;
-    const d = await requestDebate({ model, state, phrases: fallbackPhrases, offline });
-    if (state.turn === shownTurn) { debate = d; render(); }
+
+  const debateReq = state.lastResult.polarization.polarized
+    ? requestDebate({ model, state, phrases: fallbackPhrases, offline }) : null;
+  for (const t of state.lastResult.newlyUnlocked) await celebrateUnlock(stage, model, t);
+  if (debateReq) {
+    const debate = await debateReq;
+    if (state.turn === playedTurn && debate?.lines?.length) showDebate({ model, state, debate });
   }
 }
 
@@ -128,13 +143,15 @@ function render() {
   });
   map.setPins(state.log, openDecision);
   renderDecisionPanel(left, {
-    model, state, offer, selectedDecision, selectedZone,
+    model, state, offer, selectedDecision, selectedZone, busy,
     onPick: (id) => { selectedDecision = id; render(); },
     onDecide: decide,
   });
   renderBars(right, model, state);
-  renderReactions(right, model, reactions, debate);
+  renderXp(xp, model, state);
   map.update(state, selectedZone);
 }
 
 render();
+preloadAvatars(model.profiles.map((p) => p.id)).then(render);
+showStart(model);
