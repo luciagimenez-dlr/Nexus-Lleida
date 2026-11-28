@@ -1,11 +1,13 @@
 // Opinion rounds (one /api/opinion call for all pending decisions) and the
-// "Què es diu a la ciutat" summary (/api/city, cached per feedbackVersion).
+// 2-sentence "Què ha passat" explanation (/api/city, cached per feedbackVersion).
 import { pendingEntries, applyOpinion, closeRound, MAX_VOICES_PER_ROUND, finalDelta } from '../engine/opinion.js';
+import { priorities } from '../engine/summary.js';
 import { decisionInfo, zoneInfo } from './payload.js';
 import { postJson, DEBATE_TIMEOUT_MS } from './client.js';
 
 const MAX_WORDS = 20;
-const trimWords = (t) => String(t).trim().split(/\s+/).slice(0, MAX_WORDS).join(' ');
+const CITY_MAX_WORDS = 24;
+const trimWords = (t, n = MAX_WORDS) => String(t).trim().split(/\s+/).slice(0, n).join(' ');
 const OPINION_TIMEOUT_MS = 8000;
 
 const topProfiles = (model, entry, k = 4) =>
@@ -68,38 +70,42 @@ export async function runOpinionRound({ model, state, offline = false, post = po
 
 const cityCache = new Map(); // turn -> { version, data }
 
+const shortOf = (model, pid) => model.profiles.find((p) => p.id === pid).short;
+
+// Prioritized/forgotten groups come from code; the AI only explains them.
 export function buildCityPayload(model, state, entry) {
   const later = state.log.filter((e) => e.turn > entry.turn).map((e) => model.decisionsById[e.decisionId].title);
+  const pr = priorities(model, state.log, entry.turn);
   return {
     decisio: decisionInfo(model, model.decisionsById[entry.decisionId]),
     zona: zoneInfo(model, entry.zoneId),
     ciutat: Math.round(entry.cityDelta),
     afectats: topProfiles(model, entry, 6),
-    veus: entry.voices.map((v) => `${v.pid}: ${v.txt}`),
+    prioritzats: pr.prioritized.map((p) => shortOf(model, p)),
+    oblidats: pr.forgotten.map((p) => shortOf(model, p)),
+    veus: entry.voices.slice(-6).map((v) => `${v.pid}: ${v.txt}`),
     posteriors: later,
   };
 }
 
-function localCity(model, entry) {
+function localCity(model, state, entry) {
   const zone = model.zonesById[entry.zoneId];
-  const [pos, neg] = [
-    [...entry.samples].sort((a, b) => b.delta - a.delta)[0],
-    [...entry.samples].sort((a, b) => a.delta - b.delta)[0],
-  ].map((s) => model.profiles.find((p) => p.id === s.pid).short);
+  const pr = priorities(model, state.log, entry.turn);
+  const names = (ids) => ids.map((p) => shortOf(model, p)).join(' i ');
   return [
     `Al voltant de ${zone.landmark} encara se'n parla.`,
-    `Els perfils ${pos} n'estan més contents; els ${neg}, menys.`,
-    `${entry.voices.length} veus recollides fins ara.`,
+    pr.forgotten.length ? `Fins ara afavoreixes ${names(pr.prioritized) || 'pocs grups'} i deixes enrere ${names(pr.forgotten)}.`
+      : `De moment no deixes enrere cap grup.`,
   ];
 }
 
-// Called only when the user opens the panel. Cached until the decision gets new feedback.
+// Called when the decision view opens. Cached per decision until it gets new feedback.
 export async function cityTalk({ model, state, entry, offline = false, post = postJson }) {
   const hit = cityCache.get(entry.turn);
   if (hit && hit.version === entry.feedbackVersion) return hit.data;
   const ai = offline ? null : await post('/api/city', buildCityPayload(model, state, entry), { timeoutMs: DEBATE_TIMEOUT_MS });
-  const lines = Array.isArray(ai?.c) ? ai.c.filter((t) => typeof t === 'string' && t.trim()).slice(0, 4).map((t) => trimWords(t)) : [];
-  const data = lines.length ? { source: 'ai', lines } : { source: 'fallback', lines: localCity(model, entry) };
-  if (data.source === 'ai') cityCache.set(entry.turn, { version: entry.feedbackVersion, data });
+  const lines = Array.isArray(ai?.c) ? ai.c.filter((t) => typeof t === 'string' && t.trim()).slice(0, 2).map((t) => trimWords(t, CITY_MAX_WORDS)) : [];
+  const data = lines.length ? { source: 'ai', lines } : { source: 'fallback', lines: localCity(model, state, entry) };
+  if (data.source === 'ai' || offline) cityCache.set(entry.turn, { version: entry.feedbackVersion, data });
   return data;
 }

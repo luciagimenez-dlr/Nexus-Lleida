@@ -46,7 +46,7 @@ describe('runOpinionRound', () => {
 describe('cityTalk', () => {
   it('caches AI text until new feedback', async () => {
     let calls = 0;
-    const post = async () => { calls++; return { c: ['u', 'd', 't'] }; };
+    const post = async () => { calls++; return { c: ['u', 'd'] }; };
     const st = played();
     const entry = { ...st.log[0], turn: 101 };
     await cityTalk({ model, state: st, entry, post });
