@@ -20,7 +20,7 @@ A playful city game about *convivència* in Lleida. The player places municipal 
 
 ## Positioning
 
-Real Lleida, real trade-offs: real zones (Z1–Z8 with landmarks), 12 grounded profiles (Montserrat, 78, Centre Històric; Tariq, 27, repartidor; Fatou, 34, Mariola…) each backed by a cited study, and 150 real-world decisions. A deterministic, tested engine computes every number; the LLM only picks a branch and writes the citizen's words, so reactions feel alive but outcomes stay explainable.
+Real Lleida, real trade-offs: real zones (Z1–Z9 with landmarks), 12 grounded profiles (Montserrat, 78, Centre Històric; Tariq, 27, repartidor; Fatou, 34, Mariola…) each backed by a cited study, and 150 real-world decisions. A deterministic, tested engine computes every number; the LLM only picks a branch and writes the citizen's words, so reactions feel alive but outcomes stay explainable.
 
 ## Operating Context
 
@@ -33,8 +33,8 @@ Real Lleida, real trade-offs: real zones (Z1–Z8 with landmarks), 12 grounded p
 - Stack: Vite + vanilla JS + Leaflet; serverless `api/` for Gemini (text) and ElevenLabs (voices, optional; text-only if it fails). Keys only in `.env`.
 - All arithmetic (sampling, deltas, influence, zones, opinion caps) lives in `src/engine/` and is unit-tested.
 - Game text in Catalan; code and comments in English.
-- Terminology: satisfaction 0–1000 (start 500, *crisi* <250, *eufòria* >800); tiers C1/C2/G3/G4 (unlock at 250/750/1500 influence); profiles P1–P12; zones Z1–Z8; sectors S1–S10; branch tags such as `positiu`, `sorpresa_positiva`, `rebuig_rar`.
-- `data/` and `public/` are filled by teammates; missing files use `src/mocks/` (currently `zones.geojson`, citizen pool, fallback phrases, voices are mocked/pending).
+- Terminology: satisfaction 0–1000 (start 500, *crisi* <250, *eufòria* >800); tiers C1/C2/G3/G4 (unlock at 250/750/1500 influence); profiles P1–P12; zones Z1–Z9; sectors S1–S10; branch tags such as `positiu`, `sorpresa_positiva`, `rebuig_rar`.
+- `data/` and `public/` are filled by teammates; missing files use `src/mocks/` (currently only `voices.json` is pending).
 - Every AI call has a fallback (timeout → faster model → local phrases); the game must stay playable offline.
 
 ## Brand Commitments
@@ -48,7 +48,9 @@ Real Lleida, real trade-offs: real zones (Z1–Z8 with landmarks), 12 grounded p
 ## Evidence on Hand
 
 - `data/lleida_sim_ai_probabilistic_v3 (1).json`: tiers, curves, 12 profiles with personas, home areas, needs and source citations, 10 sectors, 150 decisions.
-- `data/lleida_zones_map_companion_v1.json`: zones Z1–Z8 with share, grid position, landmark, sector boosts and profile mix.
+- `data/lleida_zones_map_companion.json`: zones Z1–Z9 with share, grid position, landmark, sector boosts and profile mix; `data/zones.geojson` draws them.
+- `data/citizens_pool.json`: 8 named citizens per profile with age, home zone and bio. `data/fallback_phrases.json`: offline phrases per profile and reaction.
+- `public/avatars/`: one SVG face per profile with sad / neutral / happy expressions.
 - No testimonials, user research, usage metrics or endorsements exist. Do not invent them.
 
 ## Product Principles

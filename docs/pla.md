@@ -1,7 +1,7 @@
 # Pla NEXUS LLEIDA
 
 ## Context
-Dades reals: `lleida_sim_ai_probabilistic_v3 (1).json` (meta, 4 tiers C1/C2/G3/G4 amb S i inf_mult, 8 corbes 0/A/B/C/X/D/E/F de 3 branques, 12 perfils amb volatilitat, 10 sectors, 150 decisions `[id,tier,sector,títol,corba12]`) i `lleida_zones_map_companion_v1.json` (Z1–Z8 amb share, grid_xy 0..100, landmark, sector_boosts, share per perfil). **Buits**: `docs/demo_requisits.md`, `citizens_pool.json`, `fallback_phrases.json`, `voices.json`, `zones.geojson` → mocks a `src/mocks/`. Fitxer amb " (1)" al nom: el carregarem via un sol `src/data.js` per poder canviar el path.
+Dades reals: `lleida_sim_ai_probabilistic_v3 (1).json` (meta, 4 tiers C1/C2/G3/G4 amb S i inf_mult, 8 corbes 0/A/B/C/X/D/E/F de 3 branques, 12 perfils amb volatilitat, 10 sectors, 150 decisions `[id,tier,sector,títol,corba12]`) i `lleida_zones_map_companion.json` (Z1–Z9 amb share, grid_xy 0..100, landmark, sector_boosts, share per perfil). **Buits**: `docs/demo_requisits.md`, `citizens_pool.json`, `fallback_phrases.json`, `voices.json`, `zones.geojson` → mocks a `src/mocks/`. Fitxer amb " (1)" al nom: el carregarem via un sol `src/data.js` per poder canviar el path.
 
 ## Estructura
 ```
@@ -36,7 +36,7 @@ api/        gemini.js elevenlabs.js
 Cada decisió presa queda a `state.log` (motor) i es dibuixa com un **pin** al mapa sobre la zona on s'ha col·locat (numerat pel torn).
 En clicar-lo s'obre un panell amb:
 - **Gràfic de 12 barres ±**: delta final per perfil (original + ajust d'opinió), amb una marca al **valor esperat** `Σ prob·mid·S·vol` (clamp ±S).
-- **Mapa de calor per zona**: delta overall de cada zona (Z1–Z8 a `grid_xy`, color divergent).
+- **Mapa de calor per zona**: delta overall de cada zona (Z1–Z9 a `grid_xy`, color divergent).
 - **Explicació pas a pas** generada per codi (`engine/explain.js`): S del tier, branca i `m` de cada perfil, boost de sector i proximitat, delta de zona, ciutat, influència i ajustos.
 - **Veus rebudes**: les del torn i les de les rondes d'opinió.
 - Botó **«Què es diu a la ciutat»**: crida `/api/city` (`GEMINI_MODEL_SMART`, fallback FAST i després text local) només en obrir-lo; la resposta es guarda en cache per decisió fins que arribi feedback nou (`feedbackVersion`).
