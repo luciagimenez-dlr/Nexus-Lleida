@@ -160,7 +160,7 @@ h3 { font-size: 16px; line-height: 1.25; font-weight: 500; }
 @keyframes bump { 40% { transform: scale(1.12); } }
 
 /* ---------- Avatars ---------- */
-.avatar { display: block; border-radius: 50%; overflow: hidden; flex: none; }
+.avatar { display: block; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 0 0 1px var(--line); }
 .avatar svg { display: block; width: 100%; height: 100%; }
 .avatar [data-mood] { display: none; }
 .avatar--crisis [data-mood='crisis'],

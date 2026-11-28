@@ -153,5 +153,8 @@ function render() {
 }
 
 render();
-preloadAvatars(model.profiles.map((p) => p.id)).then(render);
-showStart(model);
+// Local SVGs load fast; the start screen waits for them so faces match the game.
+preloadAvatars(model.profiles.map((p) => p.id)).finally(() => {
+  render();
+  showStart(model);
+});

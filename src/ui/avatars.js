@@ -1,6 +1,6 @@
-// Profile faces. Uses public/avatars/P1.svg…P12.svg when present; otherwise a
-// built-in face. Mood contract for the SVGs: elements with data-mood="crisis" |
-// "normal" | "euphoria" are shown only for that satisfaction level (CSS).
+// Profile faces from public/avatars/ (built-in face if a file is missing).
+// Each SVG has <g id="mood-sad|mood-neutral|mood-happy">; on load they become
+// data-mood="crisis|normal|euphoria" and CSS shows the one matching satisfaction.
 import { satLevel } from './satColor.js';
 
 export const PROFILE_LABEL = {
@@ -84,18 +84,36 @@ function builtIn(pid) {
   </svg>`;
 }
 
+export const AVATAR_FILE = {
+  P1: 'old', P2: 'young student', P3: 'young party', P4: 'local seller', P5: 'waiter', P6: 'families',
+  P7: 'farmer', P8: 'discapacity', P9: 'delivery', P10: 'vulnerable', P11: 'dog', P12: 'cyclist',
+};
+const MOOD_ID = { sad: 'crisis', neutral: 'normal', happy: 'euphoria' };
+
+// Inline-ready SVG: moods as data-mood (no inline display), no fixed size.
+export function prepareAvatarSvg(text) {
+  const i = text.indexOf('<svg');
+  if (i < 0) return null;
+  return text.slice(i)
+    .replace(/<g([^>]*?)\sid="mood-(sad|neutral|happy)"([^>]*)>/g, (_, a, m, b) =>
+      `<g${a} data-mood="${MOOD_ID[m]}"${b.replace(/\sstyle="display:\s*none;?"/, '')}>`)
+    .replace(/(<svg[^>]*?)\s(width|height)="[^"]*"/g, '$1')
+    .replace(/(<svg[^>]*?)\s(width|height)="[^"]*"/g, '$1')
+    .replace('<svg', '<svg aria-hidden="true" focusable="false"');
+}
+
 const external = {};
 
 // Fetch the teammates' SVGs once; missing files keep the built-in face.
 export async function preloadAvatars(pids) {
   await Promise.all(pids.map(async (pid) => {
     try {
-      const res = await fetch(`/avatars/${pid}.svg`);
+      const file = AVATAR_FILE[pid] ?? pid;
+      const res = await fetch(`/avatars/${encodeURIComponent(file)}.svg`);
       const type = res.headers.get('content-type') ?? '';
       if (!res.ok || type.includes('html')) return;
-      const text = await res.text();
-      const i = text.indexOf('<svg');
-      if (i >= 0) external[pid] = text.slice(i).replace('<svg', '<svg aria-hidden="true" focusable="false"');
+      const svg = prepareAvatarSvg(await res.text());
+      if (svg) external[pid] = svg;
     } catch { /* keep built-in */ }
   }));
 }
