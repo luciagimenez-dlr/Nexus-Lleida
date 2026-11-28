@@ -509,3 +509,22 @@ dialog::backdrop { background: var(--scrim); }
   .confetti { display: none; }
   .decision:hover, .bell:hover { transform: none; }
 }
+
+/* ---------- Debate choice ---------- */
+.debate__choose { padding: var(--s-md) var(--s-lg) var(--s-lg); text-align: center; }
+.debate__choose h3 { margin: 0 0 4px; font-family: var(--font-game); font-size: 20px; }
+.debate__how { margin: 0 auto var(--s-md); max-width: 560px; font-size: 15px; color: var(--ink-muted); }
+.debate__opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.debate__opt {
+  display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 2px solid var(--paper-deep);
+  border-radius: var(--r-lg); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
+  box-shadow: var(--shadow-piece); transition: border-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+.debate__opt b { font-family: var(--font-game); font-weight: 600; font-size: 16px; }
+.debate__opt > span { font-size: 14px; color: var(--ink-muted); }
+.debate__opt:hover:not(:disabled) { border-color: var(--segre); transform: translateY(-2px); }
+.debate__opt:disabled { cursor: default; opacity: .55; }
+.debate__opt.is-picked { opacity: 1; border-color: var(--segre-deep); }
+.line--verdict { outline: 2px dashed var(--paper-deep); }
+.line--verdict .delta { margin-left: 6px; font-size: 13px; }
+.debate [hidden] { display: none; }

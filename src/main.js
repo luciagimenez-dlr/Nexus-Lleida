@@ -9,6 +9,7 @@ import { bubblesHtml } from './ui/reactions.js';
 import { renderXp, celebrateUnlock } from './ui/hud.js';
 import { showStamp } from './ui/stamp.js';
 import { showDebate } from './ui/debate.js';
+import { resolveDebate } from './ai/debate.js';
 import { showStart } from './ui/start.js';
 import { preloadAvatars } from './ui/avatars.js';
 import { renderDecisionView, renderBell, toastUpdated } from './ui/decisionView.js';
@@ -87,7 +88,16 @@ async function decide() {
   for (const t of state.lastResult.newlyUnlocked) await celebrateUnlock(stage, model, t);
   if (debateReq) {
     const debate = await debateReq;
-    if (state.turn === playedTurn && debate?.lines?.length) showDebate({ model, state, debate });
+    if (state.turn === playedTurn && debate?.lines?.length) {
+      showDebate({
+        model, state, debate,
+        onChoose: async (choice) => {
+          const res = await resolveDebate({ model, state, choice, offline });
+          if (state.turn === playedTurn) { state = res.state; render(); }
+          return res.reaction;
+        },
+      });
+    }
   }
 }
 
