@@ -64,3 +64,8 @@ export function normalizePool(raw) {
 
 export const citizensPool = parseOr('../data/citizens_pool.json', poolMock, (v) => normalizePool(v).length > 0, normalizePool);
 export const fallbackPhrases = parseOr('../data/fallback_phrases.json', phrasesMock, (v) => v && typeof v === 'object' && Object.keys(v).length > 0);
+
+// Theme tag per decision (UI grouping only; the engine model drops it).
+export const themeById = Object.fromEntries(
+  sim.decisions.filter((d) => !Array.isArray(d) && d.theme).map((d) => [d.id, d.theme]),
+);

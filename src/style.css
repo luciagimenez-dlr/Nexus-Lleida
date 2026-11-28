@@ -115,15 +115,15 @@ h3 { font-size: 16px; line-height: 1.25; font-weight: 500; }
   padding: 3px 8px; border-radius: var(--r-pill); background: var(--fruita); color: var(--ink);
 }
 
-.tier-tabs { display: flex; gap: 6px; margin-bottom: var(--s-sm); }
-.tier-tab {
-  display: inline-flex; align-items: center; gap: 4px; flex: 1; justify-content: center;
-  height: 32px; border: 1px solid var(--line); border-radius: var(--r-pill);
-  background: var(--surface); font-family: var(--font-game); font-weight: 600; font-size: 14px; color: var(--ink); cursor: pointer;
+.tier-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--s-sm); }
+.tier-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 28px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-pill);
+  background: var(--surface); font-family: var(--font-game); font-weight: 600; font-size: 13px; color: var(--ink); cursor: pointer;
 }
-.tier-tab .icon { width: 14px; height: 14px; }
-.tier-tab--on { background: var(--segre); border-color: var(--segre); color: var(--surface); }
-.tier-tab--locked:not(.tier-tab--on) { color: var(--ink-muted); background: var(--paper-deep); }
+.tier-chip .icon { width: 12px; height: 12px; }
+.tier-chip--on { background: var(--segre); border-color: var(--segre); color: var(--surface); }
+.tier-chip--locked:not(.tier-chip--on) { color: var(--ink-muted); }
 .decisions-group {
   margin: var(--s-sm) 0 0; font-family: var(--font-game); font-size: 14px; font-weight: 600;
   color: var(--ink-muted);

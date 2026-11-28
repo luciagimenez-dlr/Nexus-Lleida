@@ -1,4 +1,4 @@
-// Builds the left-panel catalog: every decision of a tier grouped by sector,
+// Builds the left-panel catalog: every decision grouped by theme (or sector),
 // each flagged playable or blocked (with the reason) via the engine's canPlay.
 import { canPlay } from '../engine/state.js';
 
@@ -7,23 +7,35 @@ const KEEP = new Set(['Lleida']);
 export const sectorName = (model, id) => (model.sectors[id]?.n ?? id)
   .split(' ').map((w, i) => (i === 0 || KEEP.has(w) ? w : w.toLowerCase())).join(' ');
 
-export function tierCatalog(model, state, tier) {
+// "gent-gran" -> "Gent gran".
+export const themeName = (t) => {
+  const s = String(t).replace(/-/g, ' ');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
+
+// Single list across all tiers, grouped only by theme (falls back to the sector
+// name when a decision has no theme). opts.tier filters to one tier.
+export function themeCatalog(model, state, { themes = {}, tier = null } = {}) {
+  const rank = Object.fromEntries(model.tierOrder.map((t, i) => [t, i]));
   const groups = new Map();
   for (const d of model.decisions) {
-    if (d.tier !== tier) continue;
+    if (tier && d.tier !== tier) continue;
+    const name = themes[d.id] ? themeName(themes[d.id]) : sectorName(model, d.sector);
     const check = canPlay(state, d);
-    const blocked = check.ok ? null : check.reason;
-    if (!groups.has(d.sector)) groups.set(d.sector, { sector: d.sector, name: sectorName(model, d.sector), items: [] });
-    groups.get(d.sector).items.push({ decision: d, blocked });
+    if (!groups.has(name)) groups.set(name, { name, items: [] });
+    groups.get(name).items.push({ decision: d, blocked: check.ok ? null : check.reason });
   }
-  return [...groups.values()].sort((a, b) => a.sector.localeCompare(b.sector, 'en', { numeric: true }));
+  for (const g of groups.values()) {
+    g.items.sort((a, b) => rank[a.decision.tier] - rank[b.decision.tier]
+      || a.decision.id.localeCompare(b.decision.id, 'en', { numeric: true }));
+  }
+  return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name, 'ca'));
 }
 
 // Catalan text for a blocked decision.
 export function blockedText(model, state, decision, reason) {
   if (reason === 'tier_locked') {
-    const at = model.tiers[decision.tier].unlock;
-    return `Cal ${at} d'influència (et falten ${Math.max(0, at - state.influence)})`;
+    return `Es desbloqueja a ${decision.tier} · ${model.tiers[decision.tier].unlock} d'influència`;
   }
   if (reason === 'already_used') return 'Ja aplicada';
   if (reason === 'round_limit') return 'Sense accions aquesta ronda';

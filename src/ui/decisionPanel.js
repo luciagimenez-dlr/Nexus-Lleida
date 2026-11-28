@@ -1,25 +1,25 @@
-// Left panel: brand, full action catalog of a tier (grouped by sector, blocked ones
-// greyed with their unlock requirement), param slider, zone and "Decideix aquí".
+// Left panel: brand, one action list across all tiers (grouped by theme, blocked
+// ones greyed with their unlock requirement), optional tier filter chips, param
+// slider, zone and "Decideix aquí".
 import { ICON } from './icons.js';
-import { tierCatalog, blockedText, paramInfo } from './actionCatalog.js';
+import { themeCatalog, blockedText, paramInfo } from './actionCatalog.js';
+import { themeById } from '../data.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const sign = (n) => (n > 0 ? `+${n}` : `${n}`);
 
-// Tier being browsed; follows the player's tier when it changes.
-let viewTier = null;
-let seenTier = null;
+// Optional tier filter (null = all tiers).
+let filterTier = null;
 
 export function renderDecisionPanel(el, props) {
   const { model, state, selectedDecision, selectedZone, paramValue, busy, onPick, onParam, onDecide } = props;
-  if (state.tier !== seenTier) { viewTier = state.tier; seenTier = state.tier; }
   const decision = selectedDecision ? model.decisionsById[selectedDecision] : null;
   const zone = selectedZone ? model.zonesById[selectedZone] : null;
   const ready = Boolean(decision && zone && !busy);
   const hint = !decision ? 'Tria una acció de la llista.'
     : !zone ? 'Ara fes clic a una zona del mapa.' : '';
   const scroll = el.querySelector('.decisions')?.scrollTop ?? 0;
-  const groups = tierCatalog(model, state, viewTier);
+  const groups = themeCatalog(model, state, { themes: themeById, tier: filterTier });
   const total = groups.reduce((n, g) => n + g.items.length, 0);
   const open = groups.reduce((n, g) => n + g.items.filter((i) => !i.blocked).length, 0);
   const p = paramInfo(decision?.param);
@@ -27,8 +27,8 @@ export function renderDecisionPanel(el, props) {
   el.innerHTML = `
     <header class="brand"><h1>Nexus <span>Lleida</span></h1><span class="brand__turn">Torn ${state.turn}</span></header>
     <div class="decisions-head"><h2>Accions</h2><p>${open} de ${total} disponibles</p></div>
-    <div class="tier-tabs" role="tablist" aria-label="Nivell"></div>
-    <div class="decisions" role="listbox" aria-label="Accions del nivell ${esc(viewTier)}"></div>
+    <div class="tier-chips" role="group" aria-label="Filtra per nivell"></div>
+    <div class="decisions" role="listbox" aria-label="Accions"></div>
     <div class="confirm">
       ${p ? `<label class="param">
         <span class="param__head"><span>${esc(p.label)}</span><b class="param__val">${paramValue}${esc(p.unit)}</b></span>
@@ -41,17 +41,16 @@ export function renderDecisionPanel(el, props) {
       <div class="last" aria-live="polite"></div>
     </div>`;
 
-  const tabs = el.querySelector('.tier-tabs');
-  for (const t of model.tierOrder) {
-    const locked = !state.unlocked.includes(t);
-    const tab = document.createElement('button');
-    tab.className = `tier-tab${t === viewTier ? ' tier-tab--on' : ''}${locked ? ' tier-tab--locked' : ''}`;
-    tab.setAttribute('role', 'tab');
-    tab.setAttribute('aria-selected', String(t === viewTier));
-    tab.title = locked ? `Es desbloqueja amb ${model.tiers[t].unlock} d'influència` : `Nivell ${t}`;
-    tab.innerHTML = `${locked ? ICON.lock : ''}${t}`;
-    tab.addEventListener('click', () => { viewTier = t; renderDecisionPanel(el, props); });
-    tabs.append(tab);
+  const chips = el.querySelector('.tier-chips');
+  for (const t of [null, ...model.tierOrder]) {
+    const on = t === filterTier;
+    const locked = t && !state.unlocked.includes(t);
+    const chip = document.createElement('button');
+    chip.className = `tier-chip${on ? ' tier-chip--on' : ''}${locked ? ' tier-chip--locked' : ''}`;
+    chip.setAttribute('aria-pressed', String(on));
+    chip.innerHTML = t ? `${locked ? ICON.lock : ''}${t}` : 'Tots';
+    chip.addEventListener('click', () => { filterTier = on ? null : t; renderDecisionPanel(el, props); });
+    chips.append(chip);
   }
 
   const list = el.querySelector('.decisions');
