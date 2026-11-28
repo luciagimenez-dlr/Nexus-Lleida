@@ -10,6 +10,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
+    "@fontsource-variable/fredoka": "^5.3.0",
     "@google/genai": "^3.6.1",
     "leaflet": "^1.9.4"
   },
