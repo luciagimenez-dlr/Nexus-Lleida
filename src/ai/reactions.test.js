@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { model } from '../engine/testModel.js';
 import { createState } from '../engine/state.js';
-import { parseAiReactions, playTurn, requestDebate } from './reactions.js';
+import { parseAiReactions, playTurn } from './reactions.js';
 import { buildReactionPayload } from './payload.js';
 import { postJson } from './client.js';
 import pool from '../mocks/citizens_pool.json';
@@ -67,21 +67,6 @@ describe('payload', () => {
     const p = buildReactionPayload(model, state, model.decisions[0], 'Z1', []);
     expect(p.memoria.map((m) => m.delta)).toEqual([2, 3, 4]);
     expect(p.zona.landmark).toBeTruthy();
-  });
-});
-
-describe('requestDebate', () => {
-  it('returns 4 alternating lines (AI or fallback)', async () => {
-    const state0 = createState(model, 42);
-    const t = await playTurn({ model, state: state0, decisionId, zoneId: 'Z1', pool, phrases, offline: true });
-    const { maxProfile, minProfile } = t.state.lastResult.polarization;
-    const fb = await requestDebate({ model, state: t.state, phrases, offline: true });
-    expect(fb.source).toBe('fallback');
-    expect(fb.lines.map((l) => l.pid)).toEqual([maxProfile, minProfile, maxProfile, minProfile]);
-    const post = async () => ({ d: ['a', 'b', 'a', 'b'].map((who) => ({ who, txt: `línia ${who}` })) });
-    const ai = await requestDebate({ model, state: t.state, phrases, post });
-    expect(ai.source).toBe('ai');
-    expect(ai.lines[1].pid).toBe(minProfile);
   });
 });
 

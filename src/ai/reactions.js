@@ -3,8 +3,8 @@
 import { applyDecision } from '../engine/state.js';
 import { addTurnVoices } from '../engine/opinion.js';
 import { turnRng, drawCitizens, mostAffected, fallbackPhrase } from '../engine/citizens.js';
-import { buildReactionPayload, buildDebatePayload } from './payload.js';
-import { postJson, DEBATE_TIMEOUT_MS } from './client.js';
+import { buildReactionPayload } from './payload.js';
+import { postJson } from './client.js';
 
 const MAX_WORDS = 20;
 const trimWords = (t) => String(t).trim().split(/\s+/).slice(0, MAX_WORDS).join(' ');
@@ -44,27 +44,4 @@ export async function playTurn({ model, state, decisionId, zoneId, pool, phrases
   });
   const voices = reactions.map((r) => ({ pid: r.pid, b: samples.find((x) => x.pid === r.pid).branch, tag: r.tag, txt: r.txt, name: r.citizen.name }));
   return { state: addTurnVoices(next, next.turn, voices), citizens, reactions };
-}
-
-// Only called when lastResult.polarization.polarized. Returns 4 lines [{pid, txt}].
-export async function requestDebate({ model, state, phrases, offline = false, post = postJson }) {
-  const { decisionId, zoneId, samples, polarization } = state.lastResult;
-  const decision = model.decisionsById[decisionId];
-  const zone = model.zonesById[zoneId];
-  const a = samples.find((s) => s.pid === polarization.maxProfile);
-  const b = samples.find((s) => s.pid === polarization.minProfile);
-  const bySide = { a, b };
-
-  const ai = offline ? null : await post('/api/debate', buildDebatePayload(model, decision, zoneId, a, b), { timeoutMs: DEBATE_TIMEOUT_MS });
-  const lines = Array.isArray(ai?.d) ? ai.d.filter((l) => bySide[l?.who] && typeof l.txt === 'string' && l.txt.trim()) : [];
-  if (lines.length === 4) {
-    return { source: 'ai', lines: lines.map((l) => ({ pid: bySide[l.who].pid, txt: trimWords(l.txt) })) };
-  }
-
-  const rng = turnRng(state, zoneId, 1);
-  const vars = { landmark: zone.landmark, zona: zone.name };
-  return {
-    source: 'fallback',
-    lines: [a, b, a, b].map((s) => ({ pid: s.pid, txt: fallbackPhrase(phrases, s.tag, vars, rng, s.pid) })),
-  };
 }

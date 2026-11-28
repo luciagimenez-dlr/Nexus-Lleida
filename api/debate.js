@@ -1,4 +1,4 @@
-// POST /api/debate — 4-line debate between the two extreme profiles.
+// POST /api/debate — 4-6 line debate between 2-3 extreme neighbours of the zone.
 // Tries the smart model first; if it is slow or overloaded (503s are common on Flash),
 // retries with the fast model so the debate stays AI-written within DEBATE_TIMEOUT_MS.
 import { generateJson, handle, DEFAULT_MODEL_FAST, DEFAULT_MODEL_SMART } from './_gemini.js';

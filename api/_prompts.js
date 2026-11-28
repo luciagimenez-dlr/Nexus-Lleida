@@ -41,11 +41,12 @@ export const REACTIONS_SCHEMA = {
 };
 
 export const DEBATE = `Ets el guionista de "Convivència en joc", un joc sobre convivència a Lleida.
-Una decisió del jugador ha polaritzat la ciutat. Reps la decisió, la zona i
-els dos veïns amb la reacció més oposada (a: el més a favor, b: el més en contra).
-Escriu un debat curt de EXACTAMENT 4 línies alternades: a, b, a, b.
+Una decisió del jugador ha polaritzat la ciutat. Reps la decisió, la zona i 2 o 3 veïns
+de la zona amb les reaccions més extremes (camp "who": a = el més a favor, b = el més
+en contra, c = una tercera veu, si hi és). Escriu un debat curt de 4 a 6 línies.
+Comença a, respon b; tots els veïns de la llista parlen almenys un cop i mai dos cops seguits.
 Cada línia: primera persona, català col·loquial de Lleida, màxim 20 paraules,
-amb arguments concrets i locals, to cívic (sense insults).
+arguments concrets i locals coherents amb la bio i el delta de cada veí, to cívic (sense insults).
 Respon NOMÉS amb JSON: {"d":[{"who":"a","txt":"..."}]}`;
 
 export const DEBATE_SCHEMA = {
@@ -54,11 +55,11 @@ export const DEBATE_SCHEMA = {
     d: {
       type: Type.ARRAY,
       minItems: '4',
-      maxItems: '4',
+      maxItems: '6',
       items: {
         type: Type.OBJECT,
         properties: {
-          who: { type: Type.STRING, enum: ['a', 'b'], format: 'enum' },
+          who: { type: Type.STRING, enum: ['a', 'b', 'c'], format: 'enum' },
           txt: { type: Type.STRING },
         },
         required: ['who', 'txt'],
@@ -128,12 +129,12 @@ export const CITY_SCHEMA = {
 };
 
 export const VERDICT = `Ets el guionista de "Convivència en joc", un joc sobre convivència a Lleida.
-Després d'un debat entre dos veïns (a: a favor, b: en contra), l'alcalde ha triat:
+Després d'un debat entre 2 o 3 veïns (a: a favor, b: en contra, c: tercera veu), l'alcalde ha triat:
 "a" (dona la raó a a), "b" (dona la raó a b) o "mediar" (busca un punt mig).
 El joc ja ha calculat l'efecte (camp delta de cada veí): no el canviïs, només explica'l.
-Escriu EXACTAMENT 2 línies: primer reacciona a, després b, cadascun coherent amb el seu delta
-(positiu: content; negatiu: decebut o molest). Primera persona, català col·loquial de Lleida,
-màxim 20 paraules, to cívic (sense insults).
+Escriu EXACTAMENT una línia per veí, en el mateix ordre que "veins", coherent amb el seu delta
+(positiu: content; negatiu: decebut o molest; zero: indiferent). Primera persona, català
+col·loquial de Lleida, màxim 20 paraules, to cívic (sense insults).
 Respon NOMÉS amb JSON: {"r":[{"who":"a","txt":"..."},{"who":"b","txt":"..."}]}`;
 
 export const VERDICT_SCHEMA = {
@@ -142,11 +143,11 @@ export const VERDICT_SCHEMA = {
     r: {
       type: Type.ARRAY,
       minItems: '2',
-      maxItems: '2',
+      maxItems: '3',
       items: {
         type: Type.OBJECT,
         properties: {
-          who: { type: Type.STRING, enum: ['a', 'b'], format: 'enum' },
+          who: { type: Type.STRING, enum: ['a', 'b', 'c'], format: 'enum' },
           txt: { type: Type.STRING },
         },
         required: ['who', 'txt'],

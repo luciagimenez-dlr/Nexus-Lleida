@@ -41,10 +41,14 @@ export function buildReactionPayload(model, state, decision, zoneId, citizens) {
   };
 }
 
-export function buildDebatePayload(model, decision, zoneId, a, b) {
-  const side = (s) => {
-    const p = model.profiles.find((x) => x.id === s.pid);
-    return { perfil: `${p.id} ${p.short}`, persona: p.persona, triggers: p.triggers, reaccio: s.tag, delta: s.delta };
+// speakers: [{who, pid, citizen, delta}] (delta: original decision delta).
+export function buildDebatePayload(model, decision, zoneId, speakers) {
+  const vei = ({ who, pid, citizen, delta, tag }) => {
+    const p = model.profiles.find((x) => x.id === pid);
+    return {
+      who, nom: citizen.name, edat: citizen.age, bio: citizen.bio,
+      perfil: `${p.id} ${p.short}`, triggers: citizen.triggers ?? p.triggers, reaccio: tag, delta,
+    };
   };
-  return { decisio: decisionInfo(model, decision), zona: zoneInfo(model, zoneId), a: side(a), b: side(b) };
+  return { decisio: decisionInfo(model, decision), zona: zoneInfo(model, zoneId), veins: speakers.map(vei) };
 }

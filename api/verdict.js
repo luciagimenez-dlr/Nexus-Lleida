@@ -1,4 +1,4 @@
-// POST /api/verdict — two-line reaction of the debate's extremes to the player's choice.
+// POST /api/verdict — one line per debate speaker reacting to the player's choice.
 // Deltas come computed from src/engine/debate.js; Gemini only writes the text.
 import { generateJson, handle, DEFAULT_MODEL_FAST } from './_gemini.js';
 import { VERDICT, VERDICT_SCHEMA } from './_prompts.js';
