@@ -10,6 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@google/genai": "^3.6.1",
     "leaflet": "^1.9.4"
   },
   "devDependencies": {
