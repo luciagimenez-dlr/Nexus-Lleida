@@ -1,6 +1,7 @@
 // Turn orchestration: draw citizens → ask AI for branches → engine applies them → texts.
 // Any AI failure falls back to the pure engine + fallback phrases.
 import { applyDecision } from '../engine/state.js';
+import { addTurnVoices } from '../engine/opinion.js';
 import { turnRng, drawCitizens, mostAffected, fallbackPhrase } from '../engine/citizens.js';
 import { buildReactionPayload, buildDebatePayload } from './payload.js';
 import { postJson, DEBATE_TIMEOUT_MS } from './client.js';
@@ -41,7 +42,8 @@ export async function playTurn({ model, state, decisionId, zoneId, pool, phrases
     const txt = ai ? texts[c.id] : fallbackPhrase(phrases, s.tag, { nom: c.name, landmark: zone.landmark, zona: zone.name }, rng);
     return { citizen: c, pid: c.pid, tag: s.tag, delta: s.delta, txt, source: ai ? 'ai' : 'fallback' };
   });
-  return { state: next, citizens, reactions };
+  const voices = reactions.map((r) => ({ pid: r.pid, b: samples.find((x) => x.pid === r.pid).branch, tag: r.tag, txt: r.txt, name: r.citizen.name }));
+  return { state: addTurnVoices(next, next.turn, voices), citizens, reactions };
 }
 
 // Only called when lastResult.polarization.polarized. Returns 4 lines [{pid, txt}].

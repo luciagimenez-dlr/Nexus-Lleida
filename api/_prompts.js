@@ -68,3 +68,59 @@ export const DEBATE_SCHEMA = {
   },
   required: ['d'],
 };
+
+export const OPINION = `Ets el motor social de "Convivència en joc", un joc sobre convivència a Lleida.
+Reps la cronologia de decisions del jugador i una llista de decisions pendents (camp t = torn).
+Per a cada decisió pendent, escriu 1 o 2 veus NOVES de veïns de perfils diferents de la
+llista "afectats", que reaccionen ara que ja coneixen les decisions posteriors de la
+cronologia (t més gran). Per a cada veu tria UNA branca b (0, 1 o 2): l'índex de
+l'etiqueta a "br" d'aquell perfil. Pots fer canviar d'opinió algú si una decisió
+posterior ho justifica, amb un motiu creïble i local de Lleida.
+Respon NOMÉS amb JSON: {"o":[{"t":3,"v":[{"pid":"P4","b":1,"txt":"..."}]}]}
+txt: primera persona, català col·loquial de Lleida, màxim 20 paraules.`;
+
+export const OPINION_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    o: {
+      type: Type.ARRAY,
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          t: { type: Type.INTEGER },
+          v: {
+            type: Type.ARRAY,
+            minItems: '1',
+            maxItems: '2',
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                pid: { type: Type.STRING },
+                b: { type: Type.INTEGER, minimum: 0, maximum: 2 },
+                txt: { type: Type.STRING },
+              },
+              required: ['pid', 'b', 'txt'],
+              propertyOrdering: ['pid', 'b', 'txt'],
+            },
+          },
+        },
+        required: ['t', 'v'],
+        propertyOrdering: ['t', 'v'],
+      },
+    },
+  },
+  required: ['o'],
+};
+
+export const CITY = `Ets un cronista de carrer de Lleida per al joc "Convivència en joc".
+Reps una decisió del jugador, la zona, els perfils més afectats amb el seu delta,
+les veus recollides i les decisions posteriors. Resumeix en 3 frases curtes què es
+comenta a la ciutat: rumors, bars, mercat, xarxes, amb referències locals concretes.
+Català col·loquial de Lleida, màxim 20 paraules per frase, to cívic.
+Respon NOMÉS amb JSON: {"c":["...","...","..."]}`;
+
+export const CITY_SCHEMA = {
+  type: Type.OBJECT,
+  properties: { c: { type: Type.ARRAY, minItems: '3', maxItems: '3', items: { type: Type.STRING } } },
+  required: ['c'],
+};
