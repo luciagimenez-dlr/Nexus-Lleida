@@ -107,8 +107,22 @@ export function createMap(el, { geojson, provisional, model, onSelect }) {
     bubbles = null;
   }
 
+  // Floating +/- chips over a zone for 2 s after an opinion round.
+  function showChips(zoneId, chips) {
+    const center = layers[zoneId]?.getBounds().getCenter();
+    if (!center || !chips.length) return;
+    const icon = L.divIcon({
+      className: 'chips-marker',
+      html: `<div class="chips" aria-hidden="true">${chips.map((c) => `<span class="chip chip--${c.adj > 0 ? 'pos' : 'neg'}">${c.adj > 0 ? '+' : ''}${c.adj} ${c.label}</span>`).join('')}</div>`,
+      iconSize: [0, 0],
+    });
+    const m = L.marker(center, { icon, interactive: false, keyboard: false, zIndexOffset: 900 }).addTo(map);
+    setTimeout(() => m.remove(), 2000);
+  }
+
   return {
     showBubbles,
+    showChips,
     hideBubbles,
     update(state, selectedZone) {
       selected = selectedZone;

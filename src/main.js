@@ -11,9 +11,11 @@ import { showStamp } from './ui/stamp.js';
 import { showDebate } from './ui/debate.js';
 import { showStart } from './ui/start.js';
 import { preloadAvatars } from './ui/avatars.js';
-import { renderDecisionView, renderBell } from './ui/decisionView.js';
+import { renderDecisionView, renderBell, toastUpdated } from './ui/decisionView.js';
+import { PROFILE_LABEL } from './ui/avatars.js';
 import { runOpinionRound, cityTalk } from './ai/opinion.js';
 import { pendingEntries, shouldRunRound, markRead, unreadTotal } from './engine/opinion.js';
+import { roundChanges } from './engine/summary.js';
 
 const params = new URLSearchParams(location.search);
 const seed = Number(params.get('seed') ?? 42);
@@ -98,14 +100,22 @@ async function maybeRound() {
   });
   if (!go) return;
   roundBusy = true;
+  const before = state;
   const r = await runOpinionRound({ model, state, offline });
   lastRound = { turn: r.state.turn, at: Date.now() };
   // Merge only the log/satisfaction changes onto any state produced meanwhile.
   if (r.state.turn === state.turn) state = r.state;
   roundBusy = false;
-  if (r.added) {
+  if (r.added && state === r.state) {
+    const changes = roundChanges(before, state);
+    const byZone = {};
+    for (const c of changes) (byZone[c.zoneId] ??= []).push({ adj: c.adj, label: PROFILE_LABEL[c.pid] ?? c.pid });
+    for (const [z, chips] of Object.entries(byZone)) map.showChips(z, chips);
+    const turns = [...new Set(changes.map((c) => c.turn))];
+    if (turns.length) toastUpdated(stage, turns);
     if (openTurn != null) state = markRead(state, openTurn);
     render();
+    if (openTurn != null && turns.includes(openTurn)) loadCity();
   }
 }
 setInterval(maybeRound, 5000);
@@ -115,12 +125,13 @@ function openDecision(turn) {
   state = markRead(state, turn);
   if (city?.turn !== turn) city = null;
   render();
+  if (!city) loadCity();
 }
 
 async function loadCity() {
   const entry = state.log.find((e) => e.turn === openTurn);
   if (!entry) return;
-  city = { turn: entry.turn, version: entry.feedbackVersion, loading: true, lines: [] };
+  city = { turn: entry.turn, version: entry.feedbackVersion, loading: true, lines: city?.turn === entry.turn ? city.lines : [] };
   render();
   const data = await cityTalk({ model, state, entry, offline });
   if (openTurn === entry.turn) {
@@ -131,14 +142,12 @@ async function loadCity() {
 
 function render() {
   const entry = state.log.find((e) => e.turn === openTurn) ?? null;
-  // New feedback invalidates the shown summary: the button reappears.
-  if (city && (!entry || city.version !== entry.feedbackVersion) && !city.loading) city = null;
+  if (city && !entry) city = null;
   renderDecisionView(dview, {
-    model, entry, city: city?.turn === openTurn ? city : null,
+    model, state, entry, city: city?.turn === openTurn ? city : null,
     onClose: () => { openTurn = null; render(); bell.focus(); },
-    onCity: loadCity,
   });
-  renderBell(bell, unreadTotal(state), () => {
+  renderBell(bell, { unread: unreadTotal(state), pending: pendingEntries(state).length }, () => {
     const next = [...state.log].reverse().find((e) => e.unread) ?? state.log[state.log.length - 1];
     if (next) openDecision(next.turn);
   });
