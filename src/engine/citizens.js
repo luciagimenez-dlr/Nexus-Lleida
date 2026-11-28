@@ -22,12 +22,17 @@ export function drawCitizens(model, zoneId, pool, rng, n = 3) {
       if (u < 0) { idx = i; break; }
     }
     const { p } = candidates.splice(idx, 1)[0];
-    const all = pool.filter((c) => c.pid === p.id);
-    const local = all.filter((c) => c.zone === zoneId);
-    const persons = local.length ? local : all;
-    out.push(persons.length ? persons[Math.floor(rng.next() * persons.length)] : genericCitizen(p));
+    out.push(citizenOf(model, zoneId, pool, p.id, rng));
   }
   return out;
+}
+
+// One persona of a profile, preferring neighbours of the zone (generic one if none).
+export function citizenOf(model, zoneId, pool, pid, rng) {
+  const all = pool.filter((c) => c.pid === pid);
+  const local = all.filter((c) => c.zone === zoneId);
+  const persons = local.length ? local : all;
+  return persons.length ? persons[Math.floor(rng.next() * persons.length)] : genericCitizen(model.profiles.find((p) => p.id === pid));
 }
 
 function genericCitizen(p) {

@@ -10,4 +10,6 @@ export const GAME_CONFIG = {
   winTier: 'G4', // null disables the tier victory
   winCityAbove: null, // e.g. 650: G4 only wins with a happy enough city
   loseCityBelow: null, // e.g. 250: city overall below this loses
+  // Debates fire on polarization; also every N turns when set (e.g. 4). null: polarization only.
+  debateEveryNTurns: null,
 };
