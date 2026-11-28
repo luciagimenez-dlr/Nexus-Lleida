@@ -12,3 +12,4 @@ export * from './explain.js';
 export * from './context.js';
 export * from './config.js';
 export * from './summary.js';
+export * from './debate.js';
