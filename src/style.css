@@ -48,3 +48,8 @@ h3 { margin: 16px 0 4px; font-size: 14px; }
   background: #fff3cd; color: #7a5b00; border: 1px solid #e8d48a;
   padding: 4px 8px; border-radius: 4px; font-size: 12px;
 }
+
+.reactions { margin-top: 16px; }
+.reaction { margin: 8px 0; font-size: 13px; }
+.reaction__who { font-weight: 600; opacity: 0.8; }
+.reaction__txt { font-style: italic; }
