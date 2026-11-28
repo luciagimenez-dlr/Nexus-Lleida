@@ -35,7 +35,7 @@ document.querySelector('#app').innerHTML = `
   <main class="stage">
     <div id="map"></div>
     <div class="hud-top"><div class="xp"></div><button class="bell" aria-label="Notificacions"></button></div>
-    <section class="dview" hidden aria-label="Detall de la decisió"></section>
+    <section class="dview" hidden role="dialog" aria-labelledby="dv-title"></section>
   </main>
   <aside class="panel panel--right"></aside>`;
 const left = document.querySelector('.panel--left');
@@ -76,7 +76,9 @@ async function decide() {
   render();
   const playedTurn = state.turn;
   const playedZone = state.lastResult.zoneId;
-  map.showBubbles(playedZone, bubblesHtml(state, turn.reactions), { onOpen: () => openDecision(playedTurn) });
+  if (turn.reactions.length) {
+    map.showBubbles(playedZone, bubblesHtml(state, turn.reactions), { onOpen: () => openDecision(playedTurn) });
+  }
   maybeRound();
 
   const debateReq = state.lastResult.polarization.polarized
@@ -134,7 +136,7 @@ function render() {
   if (city && (!entry || city.version !== entry.feedbackVersion) && !city.loading) city = null;
   renderDecisionView(dview, {
     model, entry, city: city?.turn === openTurn ? city : null,
-    onClose: () => { openTurn = null; render(); },
+    onClose: () => { openTurn = null; render(); bell.focus(); },
     onCity: loadCity,
   });
   renderBell(bell, unreadTotal(state), () => {

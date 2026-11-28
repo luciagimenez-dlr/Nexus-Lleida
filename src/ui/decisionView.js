@@ -3,6 +3,8 @@
 import { expectedDelta, zoneHeat } from '../engine/opinion.js';
 import { explainDecision } from '../engine/explain.js';
 import { ICON } from './icons.js';
+import { personaOf, PROFILE_LABEL } from './avatars.js';
+import { zonesGeojson } from '../data.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const sign = (n) => (n > 0 ? `+${n}` : `${n}`);
@@ -12,47 +14,63 @@ const NEG = '#a9502b';
 function barsSvg(model, entry) {
   const d = model.decisionsById[entry.decisionId];
   const S = model.tiers[d.tier].S;
-  const W = 440, label = 120, mid = label + (W - label - 40) / 2, half = (W - label - 40) / 2, row = 20;
+  const W = 560, label = 190, val = 44, row = 24;
+  const half = (W - label - val) / 2, mid = label + half;
   const x = (v) => mid + (v / S) * half;
   const rows = entry.samples.map((s, i) => {
     const p = model.profiles[i];
-    const y = 10 + i * row;
+    const y = 8 + i * row;
     const adj = entry.adjust[s.pid];
     const fin = s.delta + adj;
     const exp = expectedDelta(model, d, s.pid);
-    const bar = (a, b, cls, color) => `<rect class="${cls}" x="${Math.min(x(a), x(b))}" y="${y}" width="${Math.max(1, Math.abs(x(b) - x(a)))}" height="12" fill="${color}"/>`;
+    const bar = (a, b, cls, color) => `<rect class="${cls}" x="${Math.min(x(a), x(b))}" y="${y}" width="${Math.max(1, Math.abs(x(b) - x(a)))}" height="14" rx="3" fill="${color}"/>`;
     return `
-      <text x="${label - 6}" y="${y + 10}" text-anchor="end" class="dv-l">${p.id} ${esc(p.short)}</text>
+      <text x="${label - 10}" y="${y + 11}" text-anchor="end" class="dv-l">${esc(personaOf(p).name)} · ${esc(PROFILE_LABEL[p.id] ?? p.short)}</text>
       ${bar(0, s.delta, 'dv-b', s.delta >= 0 ? POS : NEG)}
       ${adj ? bar(s.delta, fin, 'dv-a', adj >= 0 ? POS : NEG) : ''}
-      <line x1="${x(exp)}" x2="${x(exp)}" y1="${y - 2}" y2="${y + 14}" class="dv-exp"><title>Esperat ${sign(exp)}</title></line>
-      <text x="${W - 2}" y="${y + 10}" text-anchor="end" class="dv-v">${sign(fin)}</text>`;
+      <line x1="${x(exp)}" x2="${x(exp)}" y1="${y - 2}" y2="${y + 16}" class="dv-exp"><title>Esperat ${sign(exp)}</title></line>
+      <text x="${W - 2}" y="${y + 11}" text-anchor="end" class="dv-v">${sign(fin)}</text>`;
   }).join('');
-  return `<svg viewBox="0 0 ${W} ${12 * row + 16}" class="dv-chart" role="img" aria-label="Delta per perfil">
-    <line x1="${mid}" x2="${mid}" y1="4" y2="${12 * row + 12}" class="dv-axis"/>
+  const h = 12 * row + 12;
+  return `<svg viewBox="0 0 ${W} ${h}" class="dv-chart" role="img" aria-label="Impacte per perfil">
+    <line x1="${mid}" x2="${mid}" y1="2" y2="${h - 2}" class="dv-axis"/>
     ${rows}</svg>
-    <p class="dv-legend"><span class="sw" style="background:${POS}"></span>delta · <span class="sw sw--adj"></span>ajust d'opinió · <span class="sw sw--exp"></span>valor esperat · escala ±${S}</p>`;
+    <p class="dv-legend"><span class="sw" style="background:${POS}"></span>a favor <span class="sw" style="background:${NEG}"></span>en contra <span class="sw sw--adj"></span>ajust d'opinió <span class="sw sw--exp"></span>valor esperat · escala ±${S}</p>`;
 }
 
+// Mini map of the drawn zones, each tinted by its delta for this decision.
 function heatSvg(model, entry) {
   const heat = zoneHeat(model, entry);
   const max = Math.max(1, ...Object.values(heat).map(Math.abs));
-  const maxPop = Math.max(...model.zones.map((z) => z.pop));
-  const dots = model.zones.map((z) => {
-    const v = heat[z.id];
-    const a = 0.15 + 0.85 * Math.abs(v) / max;
-    const r = 7 + 7 * Math.sqrt(z.pop / maxPop);
-    const cx = 10 + z.xy[0] * 1.8, cy = 10 + (100 - z.xy[1]) * 1.1;
-    const ring = z.id === entry.zoneId ? ' class="dv-target"' : '';
-    return `<g${ring}><circle cx="${cx}" cy="${cy}" r="${r}" fill="${v >= 0 ? POS : NEG}" fill-opacity="${a.toFixed(2)}" stroke="#2b2420" stroke-width="${z.id === entry.zoneId ? 2 : 0.5}">
-      <title>${z.id} · ${esc(z.name)}: ${sign(Math.round(v * 10) / 10)}</title></circle>
-      <text x="${cx}" y="${cy + r + 10}" text-anchor="middle" class="dv-l">${z.id} ${sign(Math.round(v))}</text></g>`;
+  const feats = zonesGeojson.features.filter((f) => heat[f.properties.id] != null);
+  const ring = (f) => (f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates[0][0] : f.geometry.coordinates[0]);
+  const pts = feats.flatMap(ring);
+  const lons = pts.map((p) => p[0]), lats = pts.map((p) => p[1]);
+  const [minLon, maxLon, minLat, maxLat] = [Math.min(...lons), Math.max(...lons), Math.min(...lats), Math.max(...lats)];
+  const k = Math.cos(((minLat + maxLat) / 2) * Math.PI / 180);
+  const W = 300, pad = 8;
+  const sc = (W - 2 * pad) / ((maxLon - minLon) * k);
+  const H = Math.round((maxLat - minLat) * sc + 2 * pad);
+  const px = ([lon, lat]) => [pad + (lon - minLon) * k * sc, pad + (maxLat - lat) * sc];
+  const shapes = feats.map((f) => {
+    const id = f.properties.id;
+    const v = heat[id];
+    const xy = ring(f).map(px);
+    const cx = xy.reduce((a, p) => a + p[0], 0) / xy.length, cy = xy.reduce((a, p) => a + p[1], 0) / xy.length;
+    const target = id === entry.zoneId;
+    return `<g><path d="M${xy.map((p) => p.map((n) => n.toFixed(1)).join(' ')).join('L')}Z" fill="${v >= 0 ? POS : NEG}"
+      fill-opacity="${(0.12 + 0.78 * Math.abs(v) / max).toFixed(2)}" stroke="${target ? '#2b2420' : '#fffbf5'}" stroke-width="${target ? 2.5 : 1.5}">
+      <title>${id} · ${esc(f.properties.name)}: ${sign(Math.round(v * 10) / 10)}</title></path>
+      <text x="${cx.toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="middle" class="dv-z">${sign(Math.round(v))}</text></g>`;
   }).join('');
-  return `<svg viewBox="0 0 200 135" class="dv-heat" role="img" aria-label="Delta per zona">${dots}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="dv-heat" role="img" aria-label="Impacte per zona">${shapes}</svg>`;
 }
 
 export function renderDecisionView(el, { model, entry, city, onClose, onCity }) {
-  if (!entry) { el.hidden = true; el.innerHTML = ''; return; }
+  if (!entry) {
+    el.hidden = true; el.innerHTML = ''; delete el.dataset.turn; return;
+  }
+  const opening = el.dataset.turn !== String(entry.turn);
   const d = model.decisionsById[entry.decisionId];
   const zone = model.zonesById[entry.zoneId];
   const steps = explainDecision(model, entry);
@@ -60,7 +78,7 @@ export function renderDecisionView(el, { model, entry, city, onClose, onCity }) 
   el.innerHTML = `
     <header class="dv-head">
       <div><span class="decision__meta"><span class="tier-tag">${d.tier}</span>Torn ${entry.turn} · ${esc(model.sectors[d.sector]?.n ?? d.sector)} · ${zone.id} ${esc(zone.name)}</span>
-      <h2>${esc(d.title)}</h2></div>
+      <h2 id="dv-title">${esc(d.title)}</h2></div>
       <button class="dv-close" aria-label="Tancar">${ICON.close}</button>
     </header>
     <div class="dv-grid">
@@ -73,7 +91,7 @@ export function renderDecisionView(el, { model, entry, city, onClose, onCity }) 
     </section>
     <section><h3>Veus rebudes (${entry.voices.length})</h3>
       ${entry.voices.map((v) => `<div class="reaction${v.round ? ' reaction--round' : ''}">
-        <div class="reaction__who">${v.name ? `${esc(v.name)} · ` : ''}${v.pid} · ${esc(v.tag ?? '')}${v.round ? ` · ronda ${v.round}${v.adj ? ` · ajust ${sign(v.adj)}` : ''}` : ''}</div>
+        <div class="reaction__who">${v.name ? `<b>${esc(v.name)}</b> · ` : ''}${esc(PROFILE_LABEL[v.pid] ?? v.pid)}${v.tag ? ` · ${esc(String(v.tag).replace(/_/g, ' '))}` : ''}${v.round ? ` · ronda ${v.round}${v.adj ? ` · ajust ${sign(v.adj)}` : ''}` : ''}</div>
         <div class="reaction__txt">«${esc(v.txt)}»</div></div>`).join('') || '<p class="muted">Encara cap veu.</p>'}
     </section>
     <section class="dv-city">
@@ -82,6 +100,12 @@ export function renderDecisionView(el, { model, entry, city, onClose, onCity }) 
     </section>`;
   el.querySelector('.dv-close').addEventListener('click', onClose);
   el.querySelector('.dv-city-btn')?.addEventListener('click', onCity);
+  el.onkeydown = (e) => { if (e.key === 'Escape') onClose(); };
+  if (opening) {
+    el.dataset.turn = String(entry.turn);
+    el.scrollTop = 0;
+    el.querySelector('.dv-close').focus();
+  }
 }
 
 export function renderBell(el, count, onClick) {
