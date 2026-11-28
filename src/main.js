@@ -18,6 +18,10 @@ import { PROFILE_LABEL } from './ui/avatars.js';
 import { runOpinionRound, cityTalk } from './ai/opinion.js';
 import { pendingEntries, shouldRunRound, markRead, unreadTotal } from './engine/opinion.js';
 import { roundChanges } from './engine/summary.js';
+import { chatAllowed, applyChat } from './engine/chat.js';
+import { citizenOf, turnRng } from './engine/citizens.js';
+import { citizenReply, judgeChat } from './ai/chat.js';
+import { showChat } from './ui/chat.js';
 
 const params = new URLSearchParams(location.search);
 const seed = Number(params.get('seed') ?? 42);
@@ -32,6 +36,7 @@ let openTurn = null; // decision view
 let city = null; // { turn, version, lines, loading }
 let roundBusy = false;
 let lastRound = { turn: 0, at: Date.now() };
+const chatOffers = new Map(); // decision turn -> { ready, open }
 
 document.querySelector('#app').innerHTML = `
   <aside class="panel panel--left"></aside>
@@ -91,8 +96,10 @@ async function decide() {
   if (debateReq) {
     const debate = await debateReq;
     if (state.turn === playedTurn && debate?.lines?.length) {
+      const b = debate.speakers.find((x) => x.who === 'b');
       showDebate({
         model, state, debate,
+        chatOffer: offerChat({ turn: playedTurn, zoneId: playedZone, pid: b.pid, citizen: b.citizen, delta: b.delta }),
         onChoose: async (choice) => {
           const res = await resolveDebate({ model, state, debate, choice, phrases: fallbackPhrases, offline });
           if (state.turn === playedTurn) { state = res.state; render(); }
@@ -101,6 +108,52 @@ async function decide() {
       });
     }
   }
+}
+
+// Bloc F: probes the citizen's opening line; resolves to an open() function, or
+// null when there is no AI, it takes more than 4 s, or the round already had its chat.
+async function offerChat({ turn, zoneId, pid, citizen, delta }) {
+  if (offline || !chatAllowed(state)) return null;
+  const entry = state.log.find((e) => e.turn === turn);
+  if (!entry) return null;
+  const ctx = { model, decisionId: entry.decisionId, zoneId, pid, citizen, delta };
+  const opening = await citizenReply(ctx, []);
+  if (!opening || !chatAllowed(state)) return null;
+  return () => {
+    if (!chatAllowed(state)) return;
+    showChat({
+      ctx: { citizen, pid, zoneName: model.zonesById[zoneId].name, sat: state.profiles[pid] },
+      opening,
+      reply: (history) => citizenReply(ctx, history),
+      judge: async (history) => {
+        if (!chatAllowed(state)) return { verdict: null, delta: 0 };
+        const { verdict } = await judgeChat(ctx, history);
+        if (!chatAllowed(state)) return { verdict: null, delta: 0 };
+        const res = applyChat(state, model, { pid, zoneId, verdict });
+        state = res.state;
+        render();
+        return { verdict, delta: res.delta };
+      },
+    });
+  };
+}
+
+// Decision view offer: the most upset group of that decision in its zone.
+function decisionChat(entry) {
+  if (offline || !chatAllowed(state)) return null;
+  let offer = chatOffers.get(entry.turn);
+  if (!offer) {
+    const worst = [...entry.samples].sort((x, y) => x.delta - y.delta)[0];
+    const rng = turnRng({ seed: state.seed, turn: entry.turn - 1 }, entry.zoneId, 4);
+    const citizen = citizenOf(model, entry.zoneId, citizensPool, worst.pid, rng);
+    offer = { open: null };
+    chatOffers.set(entry.turn, offer);
+    offerChat({ turn: entry.turn, zoneId: entry.zoneId, pid: worst.pid, citizen, delta: worst.delta }).then((open) => {
+      offer.open = open;
+      if (open && openTurn === entry.turn) render();
+    });
+  }
+  return offer.open ? () => { const o = offer.open; chatOffers.delete(entry.turn); o(); } : null;
 }
 
 // Opinion round every 3 turns or 60 s; a single call in flight at a time.
@@ -158,6 +211,7 @@ function render() {
   renderDecisionView(dview, {
     model, state, entry, city: city?.turn === openTurn ? city : null,
     onClose: () => { openTurn = null; render(); bell.focus(); },
+    onChat: entry ? decisionChat(entry) : null,
   });
   renderBell(bell, { unread: unreadTotal(state), pending: pendingEntries(state).length }, () => {
     const next = [...state.log].reverse().find((e) => e.unread) ?? state.log[state.log.length - 1];

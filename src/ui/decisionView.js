@@ -4,6 +4,7 @@ import { finalDelta } from '../engine/opinion.js';
 import { explainDecision } from '../engine/explain.js';
 import { groupRows, headline, priorities } from '../engine/summary.js';
 import { ICON } from './icons.js';
+import { chatButton } from './chat.js';
 import { PROFILE_LABEL } from './avatars.js';
 import { sectorName } from './actionCatalog.js';
 
@@ -45,7 +46,8 @@ const groupList = (ids) => ids.map((p) => esc(PROFILE_LABEL[p] ?? p)).join(', ')
 
 const label = (pid) => PROFILE_LABEL[pid] ?? pid;
 
-export function renderDecisionView(el, { model, state, entry, city, onClose }) {
+// onChat: set when a citizen chat is ready for this decision (button hidden otherwise).
+export function renderDecisionView(el, { model, state, entry, city, onClose, onChat }) {
   if (!entry) {
     el.hidden = true; el.innerHTML = ''; delete el.dataset.turn; return;
   }
@@ -81,6 +83,7 @@ export function renderDecisionView(el, { model, state, entry, city, onClose }) {
       ${steps.map((s, i) => `<details${(openSteps ? openSteps[i] : s.title.startsWith('5')) ? ' open' : ''}><summary>${esc(s.title)}</summary><ul>${s.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>`).join('')}
     </section>`;
   el.querySelector('.dv-close').addEventListener('click', onClose);
+  if (onChat) el.querySelector('.dv-head > div').append(chatButton(onChat));
   el.onkeydown = (e) => { if (e.key === 'Escape') onClose(); };
   if (opening) {
     el.dataset.turn = String(entry.turn);

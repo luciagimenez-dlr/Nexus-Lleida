@@ -2,6 +2,7 @@
 // then the player sides with A, with B, or mediates.
 import { avatarHtml, PROFILE_LABEL } from './avatars.js';
 import { debateDeltas } from '../engine/debate.js';
+import { chatButton } from './chat.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const sign = (n) => (n > 0 ? `+${n}` : `${n}`);
@@ -10,7 +11,8 @@ const firstName = (name) => String(name).split(' ')[0];
 
 // debate: { speakers: [{who, pid, citizen, delta}], lines: [{who, txt}] }.
 // onChoose(choice) -> Promise<{lines:[{who, txt, delta}]}>.
-export function showDebate({ model, state, debate, onChoose }) {
+// chatOffer: optional Promise<(() => void) | null>; shows "Debatre amb un ciutadà" when ready.
+export function showDebate({ model, state, debate, onChoose, chatOffer }) {
   const r = state.lastResult;
   const byWho = Object.fromEntries(debate.speakers.map((s) => [s.who, s]));
   const nameOf = (who) => firstName(byWho[who].citizen.name);
@@ -75,6 +77,11 @@ export function showDebate({ model, state, debate, onChoose }) {
     choose.hidden = true;
     foot.hidden = false;
     foot.querySelector('button').focus();
+  });
+  chatOffer?.then((open) => {
+    if (!open || !dlg.isConnected) return;
+    const btn = chatButton(() => { btn.remove(); open(); });
+    dlg.querySelector('.debate__head').append(btn);
   });
   dlg.showModal();
   return dlg;
