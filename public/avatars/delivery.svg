@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <clipPath id="clip-p9">
+      <circle cx="64" cy="64" r="60" />
+    </clipPath>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="#5E8C4A" />
+  <g clip-path="url(#clip-p9)">
+    <path d="M18 128 C18 96 36 90 64 90 C92 90 110 96 110 128 Z" fill="#C8643B" />
+    <path d="M52 90 L64 104 L76 90 Z" fill="#F4EDE4" />
+    <rect x="55" y="75" width="18" height="20" rx="9" fill="#B5754A" />
+    <circle cx="38" cy="57" r="5.5" fill="#B5754A" />
+    <circle cx="90" cy="57" r="5.5" fill="#B5754A" />
+    <rect x="38" y="31" width="52" height="52" rx="25" fill="#C68658" />
+    <path d="M38 42 C38 35 44 33 50 35 L78 35 C84 33 90 35 90 42 C84 38 74 38 64 39 C54 38 44 38 38 42 Z" fill="#3B3330" />
+    <circle cx="51" cy="56" r="3" fill="#3B3330" />
+    <circle cx="77" cy="56" r="3" fill="#3B3330" />
+    <path d="M40 34 C40 16 88 16 88 34 Z" fill="#2E6FA8" />
+    <path d="M40 34 L98 34 C102 34 102 39 97 39 L40 39 Z" fill="#2E6FA8" />
+    <rect x="74" y="96" width="38" height="32" rx="6" fill="#E8B73A" />
+    <rect x="74" y="96" width="38" height="9" rx="3" fill="#D4A22A" />
+    <rect x="88" y="105" width="10" height="8" rx="2" fill="#F4EDE4" />
+    <g id="mood-neutral" stroke="#3B3330" stroke-linecap="round" fill="none">
+      <path d="M45 48 Q51 46 57 48" stroke-width="2.5" />
+      <path d="M71 48 Q77 46 83 48" stroke-width="2.5" />
+      <path d="M58 69 Q64 72 70 69" stroke-width="2.5" />
+    </g>
+    <g id="mood-happy" style="display:none" stroke="#3B3330" stroke-linecap="round" fill="none">
+      <path d="M45 46 Q51 43 57 46" stroke-width="2.5" />
+      <path d="M71 46 Q77 43 83 46" stroke-width="2.5" />
+      <path d="M56 68 Q64 77 72 68 Z" fill="#F4EDE4" stroke-width="2.2" />
+    </g>
+    <g id="mood-sad" style="display:none" stroke="#3B3330" stroke-linecap="round" fill="none">
+      <path d="M45 49 L57 46" stroke-width="2.5" />
+      <path d="M71 46 L83 49" stroke-width="2.5" />
+      <path d="M58 72 Q64 68 70 72" stroke-width="2.5" />
+    </g>
+  </g>
+</svg>

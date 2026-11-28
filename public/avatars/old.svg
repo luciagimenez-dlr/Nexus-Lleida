@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <circle cx="64" cy="64" r="64" fill="#2E6FA8" />
+  <path d="M26 120 C28 95, 44 86, 64 86 C84 86, 100 95, 102 120 Z" fill="#C8643B" />
+  <path d="M51 86 L64 98 L77 86 Z" fill="#F4EDE4" />
+  <rect x="57" y="72" width="14" height="16" rx="6" fill="#E3B394" />
+  <path d="M36 52 C35 28, 48 16, 64 16 C80 16, 93 28, 92 52 C92 60, 87 65, 82 65 L46 65 C41 65, 36 60, 36 52 Z" fill="#F4EDE4" />
+  <rect x="38" y="42" width="52" height="36" rx="22" fill="#ECC1A4" />
+  <circle cx="38" cy="60" r="6" fill="#E3B394" />
+  <circle cx="90" cy="60" r="6" fill="#E3B394" />
+  <path d="M40 44 C42 25, 53 20, 64 20 C75 20, 86 25, 88 44 C82 35, 73 32, 64 32 C55 32, 46 35, 40 44 Z" fill="#F4EDE4" />
+  <circle cx="53" cy="57" r="3.5" fill="#3B3330" />
+  <circle cx="75" cy="57" r="3.5" fill="#3B3330" />
+  <rect x="44" y="50" width="18" height="14" rx="5" fill="none" stroke="#3B3330" stroke-width="2.5" />
+  <rect x="66" y="50" width="18" height="14" rx="5" fill="none" stroke="#3B3330" stroke-width="2.5" />
+  <line x1="62" y1="56" x2="66" y2="56" stroke="#3B3330" stroke-width="2.5" />
+  <line x1="38" y1="55" x2="44" y2="55" stroke="#3B3330" stroke-width="2.5" />
+  <line x1="84" y1="55" x2="90" y2="55" stroke="#3B3330" stroke-width="2.5" />
+  <g id="mood-sad" style="display:none">
+    <path d="M46 47 Q53 43 60 46" fill="none" stroke="#3B3330" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M68 46 Q75 43 82 47" fill="none" stroke="#3B3330" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M57 72 Q64 67 71 72" fill="none" stroke="#3B3330" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+  <g id="mood-neutral">
+    <path d="M46 45 Q53 43 60 45" fill="none" stroke="#3B3330" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M68 45 Q75 43 82 45" fill="none" stroke="#3B3330" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="58" y1="70" x2="70" y2="70" stroke="#3B3330" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+  <g id="mood-happy" style="display:none">
+    <path d="M46 44 Q53 40 60 44" fill="none" stroke="#3B3330" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M68 44 Q75 40 82 44" fill="none" stroke="#3B3330" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M56 68 Q64 76 72 68 Z" fill="#C8643B" stroke="#3B3330" stroke-width="2" stroke-linejoin="round" />
+  </g>
+</svg>

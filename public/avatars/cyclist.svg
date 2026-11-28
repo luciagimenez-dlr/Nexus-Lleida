@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <clipPath id="clip-p12">
+      <circle cx="64" cy="64" r="60" />
+    </clipPath>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="#C8643B" />
+  <g clip-path="url(#clip-p12)">
+    <path d="M20 128 C20 96 38 90 64 90 C90 90 108 96 108 128 Z" fill="#5E8C4A" />
+    <path d="M50 90 L64 106 L78 90 Z" fill="#F4EDE4" />
+    <rect x="55" y="75" width="18" height="20" rx="9" fill="#E3AD88" />
+    <circle cx="38" cy="57" r="5" fill="#E3AD88" />
+    <circle cx="90" cy="57" r="5" fill="#E3AD88" />
+    <rect x="38" y="30" width="52" height="53" rx="26" fill="#F0BE9B" />
+    <path d="M38 44 C38 36 44 34 50 36 L78 36 C84 34 90 36 90 44 C84 39 74 39 64 40 C54 39 44 39 38 44 Z" fill="#7A492E" />
+    <circle cx="51" cy="55" r="3" fill="#3B3330" />
+    <circle cx="77" cy="55" r="3" fill="#3B3330" />
+    <path d="M36 37 C36 15 92 15 92 37 Z" fill="#2E6FA8" />
+    <path d="M48 37 L54 18 L60 37 Z" fill="#F4EDE4" />
+    <path d="M68 37 L74 18 L80 37 Z" fill="#F4EDE4" />
+    <rect x="36" y="35" width="56" height="5" rx="2.5" fill="#3B3330" />
+    <g id="mood-neutral" stroke="#3B3330" stroke-linecap="round" fill="none">
+      <path d="M45 47 Q51 45 57 47" stroke-width="2.4" />
+      <path d="M71 47 Q77 45 83 47" stroke-width="2.4" />
+      <path d="M58 69 Q64 72 70 69" stroke-width="2.4" />
+    </g>
+    <g id="mood-happy" style="display:none" stroke="#3B3330" stroke-linecap="round" fill="none">
+      <path d="M45 45 Q51 42 57 45" stroke-width="2.4" />
+      <path d="M71 45 Q77 42 83 45" stroke-width="2.4" />
+      <path d="M56 68 Q64 77 72 68 Z" fill="#F4EDE4" stroke-width="2.2" />
+    </g>
+    <g id="mood-sad" style="display:none" stroke="#3B3330" stroke-linecap="round" fill="none">
+      <path d="M45 48 Q51 50 57 46" stroke-width="2.4" />
+      <path d="M71 46 Q77 50 83 48" stroke-width="2.4" />
+      <path d="M58 72 Q64 68 70 72" stroke-width="2.4" />
+    </g>
+  </g>
+</svg>

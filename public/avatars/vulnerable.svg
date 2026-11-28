@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <clipPath id="clip-p10">
+      <circle cx="64" cy="64" r="60" />
+    </clipPath>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="#E8B73A" />
+  <g clip-path="url(#clip-p10)">
+    <path d="M22 128 C22 102 38 97 64 97 C90 97 106 102 106 128 Z" fill="#2E6FA8" />
+    <path d="M52 97 L64 109 L76 97 Z" fill="#F4EDE4" />
+    <rect x="55" y="81" width="18" height="19" rx="9" fill="#E3AD88" />
+    <circle cx="38" cy="64" r="5.5" fill="#E3AD88" />
+    <circle cx="90" cy="64" r="5.5" fill="#E3AD88" />
+    <rect x="38" y="38" width="52" height="51" rx="25" fill="#F0BE9B" />
+    <path d="M38 49 C38 35 50 33 64 35 C78 33 90 35 90 49 C85 41 74 40 64 42 C54 40 43 41 38 49 Z" fill="#6E5A4F" />
+    <path d="M84 52 C84 56 81 58 81 60 C81 62 82.5 63.5 84 63.5 C85.5 63.5 87 62 87 60 C87 58 84 56 84 52 Z" fill="#2E6FA8" />
+    <circle cx="51" cy="63" r="3" fill="#3B3330" />
+    <circle cx="77" cy="63" r="3" fill="#3B3330" />
+    <path d="M14 118 L40 90 A34 34 0 0 1 57 110 Z" fill="#C8643B" />
+    <path d="M14 118 L46 97 A34 34 0 0 1 53 103 Z" fill="#F4EDE4" />
+    <path d="M14 118 L51 104 A34 34 0 0 1 57 110 Z" fill="#F4EDE4" />
+    <circle cx="14" cy="118" r="3.5" fill="#3B3330" />
+    <rect x="92" y="99" width="16" height="27" rx="6" fill="#F4EDE4" />
+    <rect x="95" y="93" width="10" height="6" rx="2" fill="#5E8C4A" />
+    <rect x="92" y="114" width="16" height="6" fill="#2E6FA8" />
+    <g id="mood-neutral" stroke="#3B3330" stroke-linecap="round" fill="none">
+      <path d="M45 56 Q51 54 57 57" stroke-width="2.4" />
+      <path d="M71 57 Q77 54 83 56" stroke-width="2.4" />
+      <path d="M58 78 Q64 76 70 78" stroke-width="2.4" />
+    </g>
+    <g id="mood-happy" style="display:none" stroke="#3B3330" stroke-linecap="round" fill="none">
+      <path d="M45 54 Q51 51 57 54" stroke-width="2.4" />
+      <path d="M71 54 Q77 51 83 54" stroke-width="2.4" />
+      <path d="M56 76 Q64 84 72 76 Z" fill="#F4EDE4" stroke-width="2.2" />
+    </g>
+    <g id="mood-sad" style="display:none" stroke="#3B3330" stroke-linecap="round" fill="none">
+      <path d="M45 57 L57 54" stroke-width="2.4" />
+      <path d="M71 54 L83 57" stroke-width="2.4" />
+      <path d="M58 80 Q64 76 70 80" stroke-width="2.4" />
+    </g>
+  </g>
+</svg>

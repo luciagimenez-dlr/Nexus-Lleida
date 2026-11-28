@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <clipPath id="clip-p5">
+      <circle cx="64" cy="64" r="60" />
+    </clipPath>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="#C8643B" />
+  <g clip-path="url(#clip-p5)">
+    <path d="M36 42 C36 22 92 22 92 42 L95 104 C95 110 88 112 82 108 L78 66 L50 66 L46 108 C40 112 33 110 33 104 Z" fill="#7A492E" />
+    <path d="M20 128 C20 96 38 90 64 90 C90 90 108 96 108 128 Z" fill="#F4EDE4" />
+    <path d="M48 90 L64 114 L80 90 Z" fill="#3B3330" />
+    <path d="M40 97 L88 97 L92 128 L36 128 Z" fill="#2E6FA8" />
+    <line x1="44" y1="91" x2="44" y2="99" stroke="#2E6FA8" stroke-width="5" stroke-linecap="round" />
+    <line x1="84" y1="91" x2="84" y2="99" stroke="#2E6FA8" stroke-width="5" stroke-linecap="round" />
+    <rect x="55" y="75" width="18" height="20" rx="9" fill="#E3AD88" />
+    <circle cx="38" cy="57" r="5" fill="#E3AD88" />
+    <circle cx="90" cy="57" r="5" fill="#E3AD88" />
+    <rect x="38" y="30" width="52" height="53" rx="26" fill="#F0BE9B" />
+    <path d="M38 43 C38 24 90 24 90 43 C84 35 73 35 64 38 C55 35 44 35 38 43 Z" fill="#7A492E" />
+    <circle cx="51" cy="55" r="3" fill="#3B3330" />
+    <circle cx="77" cy="55" r="3" fill="#3B3330" />
+    <g id="mood-neutral" stroke="#3B3330" stroke-linecap="round" fill="none">
+      <path d="M45 47 Q51 45 57 47" stroke-width="2.4" />
+      <path d="M71 47 Q77 45 83 47" stroke-width="2.4" />
+      <path d="M58 69 Q64 72 70 69" stroke-width="2.4" />
+    </g>
+    <g id="mood-happy" style="display:none" stroke="#3B3330" stroke-linecap="round" fill="none">
+      <path d="M45 45 Q51 42 57 45" stroke-width="2.4" />
+      <path d="M71 45 Q77 42 83 45" stroke-width="2.4" />
+      <path d="M56 68 Q64 77 72 68 Z" fill="#F4EDE4" stroke-width="2.2" />
+    </g>
+    <g id="mood-sad" style="display:none" stroke="#3B3330" stroke-linecap="round" fill="none">
+      <path d="M45 48 Q51 50 57 46" stroke-width="2.4" />
+      <path d="M71 46 Q77 50 83 48" stroke-width="2.4" />
+      <path d="M58 72 Q64 68 70 72" stroke-width="2.4" />
+    </g>
+  </g>
+</svg>
