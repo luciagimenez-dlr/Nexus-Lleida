@@ -23,6 +23,7 @@ export function parseVerdict(ai) {
     scoreCitizen: clamp(Math.round(sc), 0, 10),
     verdict,
     change: clamp(ch, -1, 1),
+    relevance: num(ai?.respon_necessitat) == null ? null : clamp(Math.round(ai.respon_necessitat), 0, 10),
   };
 }
 
@@ -31,7 +32,9 @@ export function parseVerdict(ai) {
 // points. If the posture barely moves but the player won on arguments, the
 // score gap still gives up to half of CHAT_MAX_DELTA. A negative change only
 // applies when the citizen did not lose on scores.
+// Plan v3: off-topic arguments (relevance < CHAT_MIN_RELEVANCE) never earn points.
 export const CHAT_SCORE_SHARE = 0.5;
+export const CHAT_MIN_RELEVANCE = 6;
 export function chatDelta(v) {
   if (num(v?.change) == null) return 0;
   const change = clamp(v.change, -1, 1);
@@ -39,6 +42,7 @@ export function chatDelta(v) {
   let d = Math.round(change * CHAT_MAX_DELTA);
   if (d < 0 && gap > 0) d = 0;
   if (d <= 0 && gap > 0) d = Math.max(d, Math.round((gap / 10) * CHAT_SCORE_SHARE * CHAT_MAX_DELTA));
+  if (v.relevance != null && v.relevance < CHAT_MIN_RELEVANCE) d = Math.min(d, 0);
   return clamp(d, -CHAT_MAX_DELTA, CHAT_MAX_DELTA) || 0;
 }
 

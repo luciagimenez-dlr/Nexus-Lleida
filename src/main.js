@@ -22,6 +22,7 @@ import { chatAllowed, applyChat } from './engine/chat.js';
 import { citizenOf, turnRng } from './engine/citizens.js';
 import { citizenReply, judgeChat } from './ai/chat.js';
 import { showChat } from './ui/chat.js';
+import { explainGroups } from './engine/why.js';
 import { SITUATIONS } from './content/situations.js';
 import { situationDue, nextSituation, markSituation, SITUATION_EVERY } from './engine/situations.js';
 import { requestSituation } from './ai/situation.js';
@@ -150,13 +151,14 @@ async function offerChat({ turn, zoneId, pid, citizen, delta }) {
   if (offline || !chatAllowed(state)) return null;
   const entry = state.log.find((e) => e.turn === turn);
   if (!entry) return null;
-  const ctx = { model, decisionId: entry.decisionId, zoneId, pid, citizen, delta };
+  const row = explainGroups(model, entry).find((r) => r.pid === pid);
+  const ctx = { model, decisionId: entry.decisionId, zoneId, pid, citizen, delta, need: row?.need, why: row?.why };
   const opening = await citizenReply(ctx, []);
   if (!opening || !chatAllowed(state)) return null;
   return () => {
     if (!chatAllowed(state)) return;
     showChat({
-      ctx: { citizen, pid, zoneName: model.zonesById[zoneId].name, sat: state.profiles[pid] },
+      ctx: { citizen, pid, zoneName: model.zonesById[zoneId].name, sat: state.profiles[pid], need: row?.need },
       opening,
       reply: (history) => citizenReply(ctx, history),
       judge: async (history) => {

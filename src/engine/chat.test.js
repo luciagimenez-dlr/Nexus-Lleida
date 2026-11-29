@@ -40,10 +40,19 @@ describe('chatDelta', () => {
   });
 });
 
+describe('chatDelta relevance', () => {
+  it('off-topic arguments never earn points, but can still lose them', () => {
+    expect(chatDelta({ ...v(9, 2, 1), relevance: 3 })).toBe(0);
+    expect(chatDelta({ ...v(1, 9, -1), relevance: 2 })).toBe(-CHAT_MAX_DELTA);
+    expect(chatDelta({ ...v(9, 2, 1), relevance: 7 })).toBe(CHAT_MAX_DELTA);
+  });
+});
+
 describe('parseVerdict', () => {
   it('validates and clamps the judge JSON', () => {
     expect(parseVerdict({ score_jugador: 12, score_ciutada: -1, veredicte: ' Bé ', canvi_postura: 3 }))
-      .toEqual({ scorePlayer: 10, scoreCitizen: 0, verdict: 'Bé', change: 1 });
+      .toEqual({ scorePlayer: 10, scoreCitizen: 0, verdict: 'Bé', change: 1, relevance: null });
+    expect(parseVerdict({ score_jugador: 5, score_ciutada: 5, veredicte: 'x', canvi_postura: 0, respon_necessitat: 14 }).relevance).toBe(10);
   });
   it('rejects incomplete answers', () => {
     expect(parseVerdict({ score_jugador: 5, score_ciutada: 5, veredicte: '' , canvi_postura: 0 })).toBeNull();

@@ -11,7 +11,7 @@ const firstName = (name) => String(name).split(' ')[0];
 
 // debate: { speakers: [{who, pid, citizen, delta}], lines: [{who, txt}] }.
 // onChoose(choice) -> Promise<{lines:[{who, txt, delta}]}>.
-// chatOffer: optional Promise<(() => void) | null>; shows "Debatre amb un ciutadà" when ready.
+// chatOffer: optional Promise<(() => void) | null>; shows "Pregunta-li per què" when ready.
 export function showDebate({ model, state, debate, onChoose, chatOffer }) {
   const r = state.lastResult;
   const byWho = Object.fromEntries(debate.speakers.map((s) => [s.who, s]));

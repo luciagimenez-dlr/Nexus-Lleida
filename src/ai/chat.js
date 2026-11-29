@@ -3,20 +3,23 @@
 // bounded delta. No AI or > AI_TIMEOUT_MS on the opening line -> no chat offered.
 import { parseVerdict, chatDelta, CHAT_MAX_EXCHANGES } from '../engine/chat.js';
 import { decisionInfo, zoneInfo } from './payload.js';
+import { needsOf } from '../engine/why.js';
 import { postJson, AI_TIMEOUT_MS, DEBATE_TIMEOUT_MS } from './client.js';
 
 const MAX_WORDS = 25;
 export const PLAYER_MAX_CHARS = 200;
 const trimWords = (t) => String(t).trim().split(/\s+/).slice(0, MAX_WORDS).join(' ');
 
-// ctx: { model, decisionId, zoneId, pid, citizen, delta }
-export function chatPayload({ model, decisionId, zoneId, pid, citizen, delta }, history) {
+// ctx: { model, decisionId, zoneId, pid, citizen, delta, need?, why? }
+export function chatPayload({ model, decisionId, zoneId, pid, citizen, delta, need, why }, history) {
   const p = model.profiles.find((x) => x.id === pid);
   return {
     ciutada: {
       nom: citizen.name, edat: citizen.age, bio: citizen.bio,
-      perfil: `${p.id} ${p.short}`, preocupacions: citizen.triggers ?? p.triggers,
+      perfil: `${p.id} ${p.short}`, necessitats: needsOf(p),
     },
+    necessitat: need || null,
+    motiu: why || null,
     zona: zoneInfo(model, zoneId),
     decisio: { ...decisionInfo(model, model.decisionsById[decisionId]), delta },
     historial: history.map((h) => ({ qui: h.who === 'player' ? 'alcalde' : 'ciutada', txt: h.txt })),

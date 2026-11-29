@@ -1,4 +1,4 @@
-// "Debatre amb un ciutadà": modal chat with one citizen, max 3 exchanges,
+// "Pregunta-li per què": modal chat with one citizen, max 3 exchanges,
 // then the judge's verdict and the +/- applied to that group.
 import { avatarHtml, PROFILE_LABEL } from './avatars.js';
 import { CHAT_MAX_EXCHANGES, CHAT_MAX_DELTA } from '../engine/chat.js';
@@ -13,7 +13,7 @@ export function chatButton(onClick) {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'chat-btn';
-  b.textContent = 'Debatre amb un ciutadà';
+  b.textContent = 'Pregunta-li per què';
   b.addEventListener('click', onClick);
   return b;
 }
@@ -35,7 +35,7 @@ export function showChat({ ctx, opening, reply, judge, onDone }) {
       <p>${esc(PROFILE_LABEL[pid] ?? pid)} · ${esc(ctx.zoneName)}</p>
       ${citizen.bio ? `<p class="chat__bio">${esc(citizen.bio)}</p>` : ''}</div>
     </header>
-    <p class="chat__rules">Tens ${CHAT_MAX_EXCHANGES} torns per convèncer ${esc(name)}. Un àrbitre puntuarà el debat: com a molt ±${CHAT_MAX_DELTA} punts per a aquest grup.</p>
+    <p class="chat__rules">Pregunta-li per què ho viu així${ctx.need ? ` (li importa: <b>${esc(ctx.need)}</b>)` : ''} i respon-li amb arguments del tema. Tens ${CHAT_MAX_EXCHANGES} torns. Un àrbitre puntuarà si respons a la seva necessitat: com a molt ±${CHAT_MAX_DELTA} punts per a aquest grup; parlar d'altres coses no suma.</p>
     <div class="chat__log" aria-live="polite"></div>
     <form class="chat__form">
       <input type="text" maxlength="${PLAYER_MAX_CHARS}" placeholder="El teu argument…" aria-label="El teu argument" required>
@@ -75,7 +75,7 @@ export function showChat({ ctx, opening, reply, judge, onDone }) {
     const res = await judge(history);
     log.lastElementChild.remove();
     add('judge', res.verdict
-      ? `<p><b>Veredicte</b> · tu ${res.verdict.scorePlayer}/10, ${esc(name)} ${res.verdict.scoreCitizen}/10</p>
+      ? `<p><b>Veredicte</b> · tu ${res.verdict.scorePlayer}/10, ${esc(name)} ${res.verdict.scoreCitizen}/10${res.verdict.relevance != null ? ` · respons a la seva necessitat: ${res.verdict.relevance}/10` : ''}</p>
          <p>${esc(res.verdict.verdict)}</p>
          <p><span class="delta ${deltaCls(res.delta)}">${sign(res.delta)}</span> ${esc(PROFILE_LABEL[pid] ?? pid)} a ${esc(ctx.zoneName)} i a la ciutat</p>`
       : '<p>L\'àrbitre no ha arribat a temps. El debat no canvia res.</p>');
