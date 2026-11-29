@@ -6,7 +6,7 @@ import { createState, applyDecision } from './state.js';
 
 const mem = (n, sector = 'S1', target = 'Z1') => Array.from({ length: n }, (_, i) => ({ turn: i + 1, sector, target }));
 
-describe('zone moment (plan points 7 and 10)', () => {
+describe('zone moment', () => {
   it('is neutral for a fresh zone', () => {
     expect(zoneMoment({ overall: 500, memory: [] }, 'Z1', 'S1').factor).toBe(1);
   });

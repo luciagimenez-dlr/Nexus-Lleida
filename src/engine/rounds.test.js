@@ -5,7 +5,7 @@ import { GAME_CONFIG } from './config.js';
 
 const c1 = model.decisions.filter((d) => d.tier === 'C1').map((d) => d.id);
 
-describe('rounds and end of game (plan points 10 and 11)', () => {
+describe('rounds and end of game', () => {
   it('uses the default config and starts at round 1', () => {
     const st = createState(model, 1);
     expect(st.config).toEqual(GAME_CONFIG);
