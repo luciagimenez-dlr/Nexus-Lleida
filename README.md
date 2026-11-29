@@ -26,7 +26,7 @@ Comences com un veí més. Al mapa de Lleida apareixen situacions reals de convi
 
 ## Com es juga
 
-1. **Situació.** Surt una escena: 2-3 veïns discuteixen en un lloc concret de Lleida. Tens 3 opcions (algunes amb un control lliscant, p. ex. «sonòmetres a partir de X dB»).
+1. **Situació.** Surt una escena: 2-3 veïns discuteixen en un lloc concret de Lleida. Tens 3 opcions (algunes amb un control lliscant, p. ex. «sonòmetres a partir de X dB»). En surt una cada 3 accions, sempre entre una acció i la següent: mai mentre llegeixes un informe. Si la deixes per «Més tard», torna després de la propera acció.
 2. **Reacció.** Els grups afectats reaccionen al mapa amb bafarades. Els que no hi tenen res a veure no diuen res.
 3. **Per què?** La fitxa «Com ho viu cada grup» explica, grup per grup: veredicte (satisfet, parcialment, perjudicat…), la necessitat que toca, el motiu i els factors del càlcul (exposició, zona, cansament, crisi).
 4. **Pregunta-li.** Pots parlar 1:1 amb el grup més perjudicat. Si respons a *la seva* necessitat amb arguments concrets, canvia d'opinió; si canvies de tema, no.
@@ -41,7 +41,7 @@ A més: rondes d'opinió que afegeixen veus noves amb el temps (campana), debats
 | Requisit | On es veu |
 |---|---|
 | Situacions de convivència a l'espai públic | 10 situacions a [`src/content/situations.js`](src/content/situations.js), cadascuna en una zona i un lloc reals |
-| ≥ 3 perspectives | Cada situació enfronta 3 grups; en total n'hi ha 12 (Gent gran, Jovent, Dones de nit, Comerç, Mobilitat reduïda…) |
+| ≥ 3 perspectives | Cada situació enfronta 3 grups; en total n'hi ha 12 (Gent gran, Jovent, Dona, Comerç, Mobilitat reduïda…) |
 | Decisions amb conseqüències | 3 opcions per situació + 150 accions del catàleg, amb efectes que es queden al mapa |
 | Efecte diferent per perfil | Veredicte i motiu per grup; indicadors (Convivència, Seguretat de nit, Descans, Vida econòmica, Espai públic) |
 | Ús real de la IA | Reaccions + per què, escenes de situació, debats, xat amb àrbitre, resum «Què ha passat» |

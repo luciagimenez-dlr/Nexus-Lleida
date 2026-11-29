@@ -1,7 +1,7 @@
 // Situation event scene: context, 2-3 neighbours arguing, then the
 // player picks one of the options for their role (neighbour or government), with
 // its slider if it has one. Reuses the debate dialog styles.
-// onChoose(decisionId, paramValue, { label, role }); onLater().
+// onChoose(decisionId, paramValue, { label, role }); onLater() when dismissed.
 import { avatarHtml, PROFILE_LABEL } from './avatars.js';
 import { paramInfo } from './actionCatalog.js';
 import { needsOf } from '../engine/why.js';

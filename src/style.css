@@ -624,16 +624,6 @@ dialog::backdrop { background: var(--scrim); }
 .bubble__name { font-weight: 400; color: var(--ink-muted); font-size: 13px; }
 
 /* ---------- Situation events ---------- */
-.sit-btn {
-  flex: none; height: 48px; padding: 0 16px; border: 0; border-radius: var(--r-pill); cursor: pointer;
-  background: var(--segre); color: var(--surface); font-family: var(--font-game); font-weight: 600; font-size: 15px;
-  box-shadow: var(--shadow-lift); white-space: nowrap; animation: sit-pulse 2400ms var(--ease-out) infinite;
-}
-.sit-btn:hover { background: var(--segre-deep); }
-.sit-btn[hidden] { display: none; }
-.sit-btn:disabled { opacity: .7; cursor: progress; }
-@keyframes sit-pulse { 0%, 100% { box-shadow: var(--shadow-lift); } 50% { box-shadow: var(--shadow-lift), 0 0 0 6px var(--segre-soft); } }
-@media (prefers-reduced-motion: reduce) { .sit-btn { animation: none; } }
 .sit { width: 900px; }
 .sit__context { margin: var(--s-sm) auto 0; max-width: 640px; font-size: 16px; color: var(--ink); text-wrap: pretty; }
 .face__needs { font-size: 13px; }

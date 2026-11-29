@@ -23,7 +23,7 @@ import { citizenReply, judgeChat } from './ai/chat.js';
 import { showChat } from './ui/chat.js';
 import { explainGroups } from './engine/why.js';
 import { SITUATIONS } from './content/situations.js';
-import { situationDue, nextSituation, markSituation, SITUATION_EVERY } from './engine/situations.js';
+import { situationDue, nextSituation, markSituation } from './engine/situations.js';
 import { requestSituation } from './ai/situation.js';
 import { showSituation } from './ui/situation.js';
 import { roleOf } from './engine/role.js';
@@ -45,13 +45,13 @@ let lastRound = { turn: 0, at: Date.now() };
 const chatOffers = new Map(); // decision turn -> { ready, open }
 let lens = null; // pid whose satisfaction the map shows, or null for the zone overall
 let sitOpen = false;
-let sitSnooze = 0; // "Ara no": no auto-open until this turn (the HUD button stays)
+let sitSnooze = 0; // "Més tard": the situation comes back after the next action
 
 document.querySelector('#app').innerHTML = `
   <aside class="panel panel--left"></aside>
   <main class="stage">
     <div id="map"></div>
-    <div class="hud-top"><div class="xp"></div><button class="sit-btn" hidden>Situació nova</button><button class="bell" aria-label="Notificacions"></button></div>
+    <div class="hud-top"><div class="xp"></div><button class="bell" aria-label="Notificacions"></button></div>
     <section class="dview" hidden role="dialog" aria-labelledby="dv-title"></section>
     <div class="lens-banner" hidden role="status"></div>
   </main>
@@ -60,7 +60,6 @@ const left = document.querySelector('.panel--left');
 const right = document.querySelector('.panel--right');
 const dview = document.querySelector('.dview');
 const bell = document.querySelector('.bell');
-const sitBtn = document.querySelector('.sit-btn');
 const lensBanner = document.querySelector('.lens-banner');
 const xp = document.querySelector('.xp');
 const stage = document.querySelector('.stage');
@@ -112,7 +111,7 @@ async function runTurn({ decisionId, zoneId, paramValue: pv, situation = null, l
   // A situation answer opens its explanation straight away.
   if (situation) { openDecision(playedTurn); return; }
   // Situations take priority over the polarization debate.
-  if (situationDue(SITUATIONS, state) && state.turn >= sitSnooze) { openSituation(); return; }
+  if (maybeSituation()) return;
 
   // Debates are events: polarization (or every N turns), never a menu action.
   const debateReq = debateDue(state)
@@ -134,20 +133,27 @@ async function runTurn({ decisionId, zoneId, paramValue: pv, situation = null, l
   }
 }
 
+// Situations only appear between actions: never during a turn, never over an
+// open decision report (closing the report checks again). Returns true if one opens.
+function maybeSituation() {
+  if (busy || sitOpen || openTurn != null || state.turn < sitSnooze || !situationDue(SITUATIONS, state)) return false;
+  openSituation();
+  return true;
+}
+
 async function openSituation() {
   const situation = nextSituation(SITUATIONS, state);
-  if (!situation || sitOpen || busy) return;
+  if (!situation) return;
   sitOpen = true;
-  sitBtn.disabled = true;
   const scene = await requestSituation({ model, state, situation, pool: citizensPool, offline });
-  sitBtn.disabled = false;
+  // The player opened a report or played while the scene was loading: retry later.
+  if (busy || openTurn != null) { sitOpen = false; return; }
   showSituation({
     model, state, situation, scene,
     onChoose: (decisionId, pv, { label, role }) => { sitOpen = false; runTurn({ decisionId, zoneId: situation.zoneId, paramValue: pv, situation, label, role }); },
-    onLater: () => { sitOpen = false; sitSnooze = state.turn + SITUATION_EVERY; render(); },
+    onLater: () => { sitOpen = false; sitSnooze = state.turn + 1; },
   });
 }
-sitBtn.addEventListener('click', openSituation);
 
 // Probes the citizen's opening line; resolves to an open() function, or
 // null when there is no AI, it takes more than 4 s, or the round already had its chat.
@@ -250,7 +256,7 @@ function render() {
   if (city && !entry) city = null;
   renderDecisionView(dview, {
     model, state, entry, city: city?.turn === openTurn ? city : null,
-    onClose: () => { openTurn = null; render(); bell.focus(); },
+    onClose: () => { openTurn = null; render(); bell.focus(); maybeSituation(); },
     onChat: entry ? decisionChat(entry) : null,
   });
   renderBell(bell, { unread: unreadTotal(state), pending: pendingEntries(state).length }, () => {
@@ -271,7 +277,6 @@ function render() {
     lensBanner.querySelector('button').onclick = () => { lens = null; render(); };
   }
   renderXp(xp, model, state);
-  sitBtn.hidden = busy || !situationDue(SITUATIONS, state);
   map.update(state, selectedZone, lens ? { pid: lens, label: PROFILE_LABEL[lens] } : null);
 }
 
@@ -279,5 +284,5 @@ render();
 // Local SVGs load fast; the start screen waits for them so faces match the game.
 preloadAvatars(model.profiles.map((p) => p.id)).finally(() => {
   render();
-  showStart(model, openSituation);
+  showStart(model, maybeSituation);
 });
