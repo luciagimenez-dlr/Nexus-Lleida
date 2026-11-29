@@ -5,9 +5,8 @@ import { ICON } from './icons.js';
 import { themeCatalog, blockedText, paramInfo } from './actionCatalog.js';
 import { themeById } from '../data.js';
 import { titleOf } from '../engine/role.js';
+import { esc, sign } from './format.js';
 
-const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const sign = (n) => (n > 0 ? `+${n}` : `${n}`);
 
 // Optional tier filter (null = all tiers).
 let filterTier = null;
@@ -38,7 +37,7 @@ export function renderDecisionPanel(el, props) {
       </label>` : ''}
       <p class="zone-pick${zone ? '' : ' zone-pick--empty'}">${ICON.pin}${zone ? `<span><b>${esc(zone.id)} · ${esc(zone.name)}</b></span>` : `<span>${hint || 'Tria una zona al mapa.'}</span>`}</p>
       <button class="btn-primary decide" ${ready ? '' : 'disabled'}>${ICON.stamp}Decideix aquí</button>
-      <p class="confirm__note">${ready ? '&nbsp;' : busy ? 'Escoltant el veïnat…' : '&nbsp;'}</p>
+      <p class="confirm__note">${busy ? 'Escoltant el veïnat…' : state.end ? 'Partida acabada' : '&nbsp;'}</p>
       <div class="last" aria-live="polite"></div>
     </div>`;
 

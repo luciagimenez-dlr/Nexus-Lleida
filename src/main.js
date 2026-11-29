@@ -27,6 +27,7 @@ import { situationDue, nextSituation, markSituation, SITUATION_EVERY } from './e
 import { requestSituation } from './ai/situation.js';
 import { showSituation } from './ui/situation.js';
 import { roleOf } from './engine/role.js';
+import { showEnd } from './ui/end.js';
 
 const params = new URLSearchParams(location.search);
 const seed = Number(params.get('seed') ?? 42);
@@ -107,6 +108,7 @@ async function runTurn({ decisionId, zoneId, paramValue: pv, situation = null, l
   }
   maybeRound();
   for (const t of state.lastResult.newlyUnlocked) await celebrateUnlock(stage, model, t);
+  if (state.end) { showEnd(stage, model, state); return; }
   // A situation answer opens its explanation straight away.
   if (situation) { openDecision(playedTurn); return; }
   // Situations take priority over the polarization debate.
