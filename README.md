@@ -151,7 +151,7 @@ npm run dev            # http://localhost:5173
 
 - Sense clau, el joc usa el fallback local i funciona igual.
 - `?seed=42` fixa la partida; `?offline=1` força el mode sense IA.
-- Variables opcionals: `GEMINI_MODEL_FAST` (per defecte `gemini-3.5-flash-lite`) i `GEMINI_MODEL_SMART` (cap per defecte; si hi és, es prova primer a situacions, debats i «Què ha passat»).
+- Variables opcionals: `GEMINI_MODELS_FAST` (llista separada per comes; per defecte `gemini-3.5-flash-lite,gemini-3.1-flash-lite`) i `GEMINI_MODELS_SMART` (cap per defecte; si hi és, se'n prova un primer a situacions, debats i «Què ha passat»). Les crides van rotant entre els models de la llista, i un model que respon 429 o 503 queda apartat una estona. `GEMINI_MODEL_FAST` i `GEMINI_MODEL_SMART` (un sol model) continuen funcionant.
 - En desenvolupament, Vite serveix `api/*.js` a `/api/*`; en producció són funcions serverless (format compatible amb Vercel).
 
 ## Tests

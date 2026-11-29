@@ -1,9 +1,14 @@
 // Shared Gemini helpers for the serverless functions (files starting with _ are not routes).
 import { GoogleGenAI } from '@google/genai';
 
-// Default model for every call: in tests it answers the reactions call in 2-4 s,
-// while the bigger Flash models were often overloaded (503) or took > 15 s.
-export const DEFAULT_MODEL_FAST = 'gemini-3.5-flash-lite';
+// Calls rotate over a pool of models so one overloaded model (503) or one
+// per-model quota (429) does not take the AI down. Lite models answer the chat
+// in 1-4 s; the bigger Flash models (3.7, 3.8) took 6-9 s or answered 503 in
+// tests, so none is used by default. When set, one is tried first for
+// situation, debate and city.
+// Override with comma lists in .env: GEMINI_MODELS_FAST, GEMINI_MODELS_SMART.
+export const DEFAULT_MODELS_FAST = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+export const DEFAULT_MODELS_SMART = [];
 
 // Server-side time budgets per endpoint (ms). Each stays under the 10 s default
 // limit of serverless functions and under the client timeout in src/ai/.
@@ -15,11 +20,13 @@ export const BUDGET = {
   long: 9000, // situation, debate, city, judge
 };
 
-// Optional bigger model for situation, debate and city (GEMINI_MODEL_SMART in .env):
-// tried first for at most SMART_MS, the fast model gets the rest of the budget.
+// Smart models are tried first for at most SMART_MS; the fast pool gets the rest.
 const SMART_MS = 5000;
 const MIN_TRY_MS = 1500;
 const HEDGE_MAX_MS = 4000;
+const MAX_TRIES = 3; // requests per call, each on a different model when possible
+// A model that answered 429 / 503 is skipped for a while.
+const COOLDOWN_MS = { quota: 60000, overload: 15000 };
 
 let client;
 function getClient() {
@@ -28,45 +35,79 @@ function getClient() {
   return client;
 }
 
-const fastModel = () => process.env.GEMINI_MODEL_FAST || DEFAULT_MODEL_FAST;
-// Overload and per-minute quota errors are worth a second try.
-const isTransient = (err) => /\b(429|500|503)\b|RESOURCE_EXHAUSTED|UNAVAILABLE|overloaded|high demand/i.test(String(err?.message ?? err));
+const list = (v) => String(v ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+// GEMINI_MODEL_FAST / GEMINI_MODEL_SMART (single model) still work and go first.
+const fastModels = () => [...new Set([...list(process.env.GEMINI_MODEL_FAST), ...(list(process.env.GEMINI_MODELS_FAST).length ? list(process.env.GEMINI_MODELS_FAST) : DEFAULT_MODELS_FAST)])];
+const smartModels = () => [...new Set([...list(process.env.GEMINI_MODEL_SMART), ...(list(process.env.GEMINI_MODELS_SMART).length ? list(process.env.GEMINI_MODELS_SMART) : DEFAULT_MODELS_SMART)])];
+
+const errText = (err) => String(err?.message ?? err);
+// Overload, quota, server errors and unknown models are worth a try on another model.
+const isTransient = (err) => /\b(404|429|500|503)\b|RESOURCE_EXHAUSTED|UNAVAILABLE|NOT_FOUND|overloaded|high demand/i.test(errText(err));
+
+const coolUntil = new Map(); // model -> timestamp
+let turn = 0; // round-robin start, so consecutive calls start on different models
+
+function cool(model, err) {
+  const msg = errText(err);
+  const ms = /\b429\b|RESOURCE_EXHAUSTED|quota/i.test(msg) ? COOLDOWN_MS.quota
+    : /\b(404|503)\b|UNAVAILABLE|NOT_FOUND|overloaded|high demand/i.test(msg) ? COOLDOWN_MS.overload : 0;
+  if (ms) coolUntil.set(model, Date.now() + ms);
+}
+
+// Next model of the pool not tried yet in this call: rested models first, in
+// round-robin order; if all are cooling down, the one that rests soonest.
+export function pickModel(pool, tried = new Set(), now = Date.now()) {
+  const start = turn++ % pool.length;
+  const order = pool.map((_, i) => pool[(start + i) % pool.length]).filter((m) => !tried.has(m));
+  if (!order.length) return null;
+  return order.find((m) => (coolUntil.get(m) ?? 0) <= now)
+    ?? order.reduce((a, b) => ((coolUntil.get(a) ?? 0) <= (coolUntil.get(b) ?? 0) ? a : b));
+}
 
 // Structured-output call within one time budget. Returns parsed JSON.
-// opts.smart: try GEMINI_MODEL_SMART first when set; the fast model gets the rest.
+// opts.smart: try one smart model first; the fast pool gets the rest.
 export async function generateJson({ budgetMs, smart = false, ...opts }) {
   const deadline = Date.now() + budgetMs;
   const left = () => deadline - Date.now();
-  const smartModel = process.env.GEMINI_MODEL_SMART;
-  if (smart && smartModel && smartModel !== fastModel() && left() > SMART_MS + MIN_TRY_MS) {
-    try {
-      return await generateOnce({ ...opts, model: smartModel, timeoutMs: SMART_MS, thinkingLevel: 'LOW' });
-    } catch { /* fall through to the fast model */ }
+  const pool = fastModels();
+  if (smart && left() > SMART_MS + MIN_TRY_MS) {
+    const smartPool = smartModels().filter((m) => !pool.includes(m));
+    const model = smartPool.length ? pickModel(smartPool) : null;
+    if (model && (coolUntil.get(model) ?? 0) <= Date.now()) {
+      try {
+        return await generateOnce({ ...opts, model, timeoutMs: SMART_MS, thinkingLevel: 'LOW' });
+      } catch (err) { cool(model, err); /* fall through to the fast pool */ }
+    }
   }
-  return raceFast(opts, left, Math.min(HEDGE_MAX_MS, budgetMs / 2));
+  return raceFast(opts, pool, left, Math.min(HEDGE_MAX_MS, budgetMs / 2));
 }
 
 // Some requests hang until the timeout while an identical one answers in 2-3 s.
 // So: if the first request has not answered after hedgeMs, or fails with a
-// transient error, a second one is sent; the first answer wins and the other is
-// cancelled. At most 2 requests per call.
-function raceFast(opts, left, hedgeMs) {
+// transient error, another one is sent on a different model; the first answer
+// wins and the others are cancelled. At most MAX_TRIES requests per call.
+function raceFast(opts, pool, left, hedgeMs) {
   const cancel = new AbortController();
   return new Promise((resolve, reject) => {
     let running = 0;
     let tries = 0;
     let lastErr = new Error('no time left');
     let hedge = null;
+    const tried = new Set();
     const finish = (fn, v) => { clearTimeout(hedge); cancel.abort(); fn(v); };
     const launch = () => {
-      if (tries >= 2 || left() < MIN_TRY_MS) return false;
+      if (tries >= MAX_TRIES || left() < MIN_TRY_MS) return false;
+      // Once every model was tried, a retry may reuse one.
+      const model = pickModel(pool, tried.size >= pool.length ? new Set() : tried);
+      tried.add(model);
       tries++;
       running++;
-      generateOnce({ ...opts, model: fastModel(), timeoutMs: left(), cancel: cancel.signal }).then(
+      generateOnce({ ...opts, model, timeoutMs: left(), cancel: cancel.signal }).then(
         (v) => finish(resolve, v),
         (err) => {
           running--;
           lastErr = err;
+          cool(model, err);
           if (isTransient(err) && launch()) return;
           if (!running) finish(reject, lastErr);
         },
