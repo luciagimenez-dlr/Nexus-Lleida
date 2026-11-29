@@ -30,7 +30,7 @@ const weighted = (weights, value) => {
 // profiles: { pid: satisfaction } -> [{ id, name, value }] (0..1000, rounded).
 export function indicatorValues(profiles) {
   return [
-    { id: 'convivencia', name: 'Convivència', value: convivencia(profiles), hint: 'Baixa quan uns grups hi surten guanyant i d\'altres hi perden. No mira si estan contents, sinó si estan igualats.' },
+    { id: 'convivencia', name: 'Convivència', value: convivencia(profiles), hint: 'Com d\'igualats estan els grups, més enllà de si estan contents.' },
     ...INDICATORS.map((i) => ({ id: i.id, name: i.name, value: Math.round(weighted(i.weights, (p) => profiles[p] ?? 0)) })),
   ];
 }

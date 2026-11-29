@@ -6,7 +6,6 @@ import { avatarHtml, PROFILE_LABEL } from './avatars.js';
 import { paramInfo } from './actionCatalog.js';
 import { needsOf } from '../engine/why.js';
 import { situationOptions } from '../engine/situations.js';
-import { TIER_NAME } from './hud.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const firstName = (name) => String(name).split(' ')[0];
@@ -56,8 +55,7 @@ export function showSituation({ model, state, situation, scene, onChoose, onLate
     <div class="debate__lines" aria-live="polite">${scene.lines.map(bubble).join('')}
 </div>
     <section class="debate__choose" aria-labelledby="sit-q">
-      <h3 id="sit-q">${role === 'govern' ? `Des de la ${esc(TIER_NAME[state.tier] ?? 'Paeria')}, què decideixes?` : 'Hi vius a prop. Què hi fas?'}</h3>
-      <p class="debate__how">${role === 'govern' ? 'Cap opció deixarà tothom content.' : 'No tens cap càrrec, però el que facis també compta. Cap opció deixarà tothom content.'}</p>
+      <h3 id="sit-q">${role === 'govern' ? 'Què decideixes?' : 'Què hi fas?'}</h3>
       <div class="debate__opts">${opts.map(option).join('')}</div>
       <button class="sit__later" type="button">Més tard</button>
     </section>`;

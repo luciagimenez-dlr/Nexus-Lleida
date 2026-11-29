@@ -14,7 +14,7 @@ export function renderBars(el, model, state, { lens = null, onLens } = {}) {
         <span class="profile__track" role="meter" aria-valuemin="0" aria-valuemax="${SAT_MAX}" aria-valuenow="${i.value}" aria-label="${i.name}">
           <span class="profile__fill" style="display:block;width:${(i.value / SAT_MAX) * 100}%;background:${satColor(i.value)}"></span></span></li>`).join('')}
     </ul>
-    <div class="profiles-head profiles-head--stack"><h2>El veïnat</h2><p>Clica un grup per veure el mapa amb els seus ulls.</p></div>
+    <div class="profiles-head profiles-head--stack"><h2>El veïnat</h2><p>Clica un grup per veure'l al mapa.</p></div>
     <ul class="profiles" role="list"></ul>`;
   const list = el.querySelector('.profiles');
   for (const p of model.profiles) {

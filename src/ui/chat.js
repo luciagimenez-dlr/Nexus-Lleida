@@ -1,7 +1,7 @@
 // "Pregunta-li per què": modal chat with one citizen, max 3 exchanges,
 // then the judge's verdict and the +/- applied to that group.
 import { avatarHtml, PROFILE_LABEL } from './avatars.js';
-import { CHAT_MAX_EXCHANGES, CHAT_MAX_DELTA } from '../engine/chat.js';
+import { CHAT_MAX_EXCHANGES } from '../engine/chat.js';
 import { PLAYER_MAX_CHARS, exchanges, chatFull } from '../ai/chat.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -35,10 +35,10 @@ export function showChat({ ctx, opening, reply, judge, onDone }) {
       <p>${esc(PROFILE_LABEL[pid] ?? pid)} · ${esc(ctx.zoneName)}</p>
       ${citizen.bio ? `<p class="chat__bio">${esc(citizen.bio)}</p>` : ''}</div>
     </header>
-    <p class="chat__rules">Tens ${CHAT_MAX_EXCHANGES} torns per parlar amb ${esc(name)}${ctx.need ? ` sobre el que li preocupa (<b>${esc(ctx.need)}</b>)` : ''}. Si l'escoltes i li proposes coses concretes, ho veurà millor; si li treus importància, pitjor (fins a ±${CHAT_MAX_DELTA}). Parlar d'una altra cosa no canvia res.</p>
+    <p class="chat__rules">${ctx.need ? `Li preocupa <b>${esc(ctx.need)}</b>. ` : ''}Tens ${CHAT_MAX_EXCHANGES} torns.</p>
     <div class="chat__log" aria-live="polite"></div>
     <form class="chat__form">
-      <input type="text" maxlength="${PLAYER_MAX_CHARS}" placeholder="El teu argument…" aria-label="El teu argument" required>
+      <input type="text" maxlength="${PLAYER_MAX_CHARS}" placeholder="Què li dius?" aria-label="El teu missatge" required>
       <button class="btn-primary" type="submit">Envia</button>
     </form>
     <footer class="chat__foot">
@@ -75,10 +75,10 @@ export function showChat({ ctx, opening, reply, judge, onDone }) {
     const res = await judge(history);
     log.lastElementChild.remove();
     add('judge', res.verdict
-      ? `<p><b>Com ha anat</b> · tu ${res.verdict.scorePlayer}/10, ${esc(name)} ${res.verdict.scoreCitizen}/10${res.verdict.relevance != null ? ` · has parlat del que li importa: ${res.verdict.relevance}/10` : ''}</p>
+      ? `<p class="chat__score">Tu ${res.verdict.scorePlayer}/10 · ${esc(name)} ${res.verdict.scoreCitizen}/10</p>
          <p>${esc(res.verdict.verdict)}</p>
-         <p><span class="delta ${deltaCls(res.delta)}">${sign(res.delta)}</span> ${esc(name)} ${res.delta > 0 ? 'ho veu millor' : res.delta < 0 ? 'ho veu pitjor' : 'continua pensant el mateix'}${ctx.need ? ` (${esc(ctx.need)})` : ''}${res.delta ? `. Ho nota tot el grup ${esc(PROFILE_LABEL[pid] ?? pid)}, a ${esc(ctx.zoneName)} i a la ciutat.` : '.'}</p>`
-      : '<p>No s\'ha pogut valorar la conversa. No canvia res.</p>');
+         <p><span class="delta ${deltaCls(res.delta)}">${sign(res.delta)}</span> ${esc(name)} ${res.delta > 0 ? 'ho veu millor' : res.delta < 0 ? 'ho veu pitjor' : 'continua pensant el mateix'}${res.delta ? `. El grup ${esc((PROFILE_LABEL[pid] ?? pid).toLowerCase())} també ho nota.` : '.'}</p>`
+      : '<p>No s\'ha pogut valorar la conversa.</p>');
     form.hidden = true;
     end.textContent = 'Tornar';
     end.disabled = false;

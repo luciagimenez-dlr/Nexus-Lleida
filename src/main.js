@@ -267,7 +267,7 @@ function render() {
   renderBars(right, model, state, { lens, onLens: (pid) => { lens = pid; render(); } });
   lensBanner.hidden = !lens;
   if (lens) {
-    lensBanner.innerHTML = `Mires la ciutat amb els ulls de: <b>${PROFILE_LABEL[lens]}</b> <span class="lens-banner__note">blau: més satisfet · teula: menys</span> <button type="button">Treure</button>`;
+    lensBanner.innerHTML = `Mapa de <b>${PROFILE_LABEL[lens]}</b> <span class="lens-banner__note">blau, més content · teula, menys</span> <button type="button">Tancar</button>`;
     lensBanner.querySelector('button').onclick = () => { lens = null; render(); };
   }
   renderXp(xp, model, state);

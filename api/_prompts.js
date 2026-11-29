@@ -4,7 +4,9 @@ import { Type } from '@google/genai';
 // Shared style rule so generated lines read like real people, not a chatbot.
 const STYLE = `Estil: escriu com parla la gent de veritat, frases curtes i senzilles. Res de fórmules
 ni frases fetes ("cal tenir en compte", "en definitiva", "sens dubte", "és important"), res de
-guions llargs, emojis ni cometes decoratives, i no repeteixis el nom de la mesura sencer.`;
+guions llargs, emojis ni cometes decoratives, i no repeteixis el nom de la mesura sencer.
+No expliquis el que és obvi, no sermonegis ni facis moralines ("cap opció agradarà a tothom",
+"tot suma"). Digues una cosa concreta i prou.`;
 
 export const REACTIONS = `Ets el motor social de "Convivència en joc", un joc sobre convivència
 a Lleida. Reps una decisió del jugador (qui_decideix diu si és un veí o el govern), la zona on passa, la memòria recent de la zona

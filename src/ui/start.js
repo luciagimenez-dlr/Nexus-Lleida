@@ -39,7 +39,7 @@ export function showStart(model, onStart) {
     <main class="start__inner">
       <div class="start__faces">${faces}</div>
       <h1>Nexus <span>Lleida</span></h1>
-      <p class="start__lead">Als carrers i places de Lleida hi convivim gent molt diferent. Comences com un veí més: el que facis afecta els altres. Si et guanyes la confiança del barri, acabaràs decidint des de la Paeria.</p>
+      <p class="start__lead">Comences com un veí més de Lleida. Si el barri et fa confiança, acabaràs decidint des de la Paeria.</p>
       <button class="btn-primary">Començar</button>
       <p class="start__credits">HackEPS 2026 · Repte de La Paeria</p>
     </main>`;

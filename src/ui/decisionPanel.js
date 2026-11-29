@@ -18,7 +18,7 @@ export function renderDecisionPanel(el, props) {
   const zone = selectedZone ? model.zonesById[selectedZone] : null;
   const ready = Boolean(decision && zone && !busy);
   const hint = !decision ? 'Tria una acció de la llista.'
-    : !zone ? 'Ara fes clic a una zona del mapa.' : '';
+    : !zone ? 'Ara tria una zona al mapa.' : '';
   const scroll = el.querySelector('.decisions')?.scrollTop ?? 0;
   const groups = themeCatalog(model, state, { themes: themeById, tier: filterTier });
   const total = groups.reduce((n, g) => n + g.items.length, 0);
@@ -36,7 +36,7 @@ export function renderDecisionPanel(el, props) {
         <input type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${paramValue}" ${busy ? 'disabled' : ''}>
         <span class="param__ends"><span>${p.min}${esc(p.unit)}</span><span>${p.max}${esc(p.unit)}</span></span>
       </label>` : ''}
-      <p class="zone-pick${zone ? '' : ' zone-pick--empty'}">${ICON.pin}${zone ? `<span><b>${esc(zone.id)} · ${esc(zone.name)}</b></span>` : `<span>${hint || 'Fes clic a una zona del mapa.'}</span>`}</p>
+      <p class="zone-pick${zone ? '' : ' zone-pick--empty'}">${ICON.pin}${zone ? `<span><b>${esc(zone.id)} · ${esc(zone.name)}</b></span>` : `<span>${hint || 'Tria una zona al mapa.'}</span>`}</p>
       <button class="btn-primary decide" ${ready ? '' : 'disabled'}>${ICON.stamp}Decideix aquí</button>
       <p class="confirm__note">${ready ? '&nbsp;' : busy ? 'Escoltant el veïnat…' : '&nbsp;'}</p>
       <div class="last" aria-live="polite"></div>

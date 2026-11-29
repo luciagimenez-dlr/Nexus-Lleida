@@ -106,7 +106,7 @@ export function renderDecisionView(el, { model, state, entry, city, onClose, onC
     <section><h3>Què en diu la gent (${entry.voices.length})</h3>
       ${entry.voices.map((v) => `<div class="reaction${v.round ? ' reaction--round' : ''}">
         <div class="reaction__who">${esc(label(v.pid))}${v.tag ? ` · ${esc(String(v.tag).replace(/_/g, ' '))}` : ''}${v.round ? ` · ronda ${v.round}` : ''}${v.adj ? ` ${chip(v.adj)}` : ''}</div>
-        <div class="reaction__txt">«${esc(v.txt)}»</div></div>`).join('') || '<p class="muted">Encara no ha dit res ningú.</p>'}
+        <div class="reaction__txt">«${esc(v.txt)}»</div></div>`).join('') || '<p class="muted">Encara no n\'ha parlat ningú.</p>'}
     </section>
     <details class="dv-calc"><summary>Com s'ha calculat</summary>
       <p class="dv-legend">Ciutat ${sign(Math.round(entry.cityDelta))} · Influència ${sign(entry.influenceGain)}</p>
@@ -129,8 +129,8 @@ export function renderDecisionView(el, { model, state, entry, city, onClose, onC
 // Bell: unread feedback count, and a dot while opinions are still pending.
 export function renderBell(el, { unread, pending }, onClick) {
   el.innerHTML = `${ICON.bell}${unread ? `<span class="bell__count" aria-hidden="true">${unread}</span>` : pending ? '<span class="bell__dot" aria-hidden="true"></span>' : ''}`;
-  el.title = unread ? `${unread} veus noves: la nota pot haver canviat`
-    : pending ? `${pending} decisions pendents de resposta` : 'Res de nou';
+  el.title = unread ? `${unread} opinions noves`
+    : pending ? `${pending} decisions esperant resposta` : 'Res de nou';
   el.setAttribute('aria-label', el.title);
   el.onclick = onClick;
 }

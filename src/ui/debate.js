@@ -36,7 +36,7 @@ export function showDebate({ model, state, debate, onChoose, chatOffer }) {
   const group = (who) => PROFILE_LABEL[byWho[who].pid] ?? byWho[who].pid;
   const options = debateChoices(r).filter((c) => c === 'mediate' || byWho[c]).map((choice) => ({
     choice,
-    label: choice === 'mediate' ? 'Buscar un punt mig' : `Donar suport a ${group(choice)} (${nameOf(choice)})`,
+    label: choice === 'mediate' ? 'Buscar un punt mig' : `Donar la raó a ${nameOf(choice)} (${group(choice).toLowerCase()})`,
   }));
   const optHtml = ({ choice, label }) => {
     const d = debateDeltas(r, choice);
@@ -56,7 +56,6 @@ export function showDebate({ model, state, debate, onChoose, chatOffer }) {
     <div class="debate__lines" aria-live="polite">${debate.lines.map((l, k) => bubble(l, k)).join('')}</div>
     <section class="debate__choose" aria-labelledby="debate-q">
       <h3 id="debate-q">Amb qui et poses?</h3>
-      <p class="debate__how">El que diguis també ho notaran els que pensen com ells, a ${esc(zoneName)} i a la resta de la ciutat.</p>
       <div class="debate__opts">${options.map(optHtml).join('')}</div>
     </section>
     <footer class="debate__foot" hidden><button class="btn-primary">Tornar al mapa</button></footer>`;
