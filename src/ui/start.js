@@ -39,8 +39,13 @@ export function showStart(model, onStart) {
     <main class="start__inner">
       <div class="start__faces">${faces}</div>
       <h1>Nexus <span>Lleida</span></h1>
-      <p class="start__lead">Decideix què passa a cada barri i escolta com hi reaccionen dotze veïns ben diferents.</p>
+      <p class="start__lead">Una mateixa decisió no afecta tothom igual. Resol situacions de convivència a Lleida i descobreix qui hi guanya, qui hi perd i per què.</p>
       <button class="btn-primary">Començar</button>
+      <ul class="start__ai" aria-label="Què fa la IA">
+        <li><span class="ai-tag">IA</span> Tria com reacciona cada grup dins del que és probable i explica per què, segons el que li importa.</li>
+        <li><span class="ai-tag">IA</span> Escriu la discussió de cada situació i fa de veí quan li preguntes.</li>
+        <li>Els números (satisfacció, zones, influència) els calcula el motor del joc, no la IA.</li>
+      </ul>
       <p class="start__credits">HackEPS 2026 · Repte de La Paeria</p>
     </main>`;
   document.body.append(el);

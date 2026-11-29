@@ -654,3 +654,6 @@ dialog::backdrop { background: var(--scrim); }
   margin-top: var(--s-md); border: 0; background: none; color: var(--ink-muted); font: inherit; font-size: 14px;
   text-decoration: underline; cursor: pointer;
 }
+.start__ai { list-style: none; margin: var(--s-lg) auto 0; padding: 0; max-width: 560px; text-align: left; font-size: 15px; color: var(--ink-muted); }
+.start__ai li { margin: 6px 0; }
+.start__ai .ai-tag { margin-right: 6px; }
