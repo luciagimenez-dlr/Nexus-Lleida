@@ -4,8 +4,8 @@ import { createState } from '../engine/state.js';
 import { parseAiReactions, playTurn, aiGroups, bubblePids, AI_GROUPS } from './reactions.js';
 import { buildReactionPayload } from './payload.js';
 import { postJson } from './client.js';
-import pool from '../mocks/citizens_pool.json';
-import phrases from '../mocks/fallback_phrases.json';
+import pool from '../test/fixtures/citizens_pool.json';
+import phrases from '../test/fixtures/fallback_phrases.json';
 
 const decisionId = model.decisions.find((d) => d.tier === 'C1').id;
 

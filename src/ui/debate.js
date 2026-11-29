@@ -5,9 +5,8 @@ import { debateDeltas, debateChoices } from '../engine/debate.js';
 import { chatButton } from './chat.js';
 import { titleOf } from '../engine/role.js';
 import { ICON } from './icons.js';
+import { esc, sign } from './format.js';
 
-const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const sign = (n) => (n > 0 ? `+${n}` : `${n}`);
 const deltaCls = (n) => (n > 0 ? 'delta--pos' : n < 0 ? 'delta--neg' : 'delta--zero');
 const firstName = (name) => String(name).split(' ')[0];
 

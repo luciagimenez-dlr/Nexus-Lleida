@@ -11,9 +11,8 @@ import { ICON } from './icons.js';
 import { chatButton } from './chat.js';
 import { PROFILE_LABEL } from './avatars.js';
 import { titleOf, ROLES } from '../engine/role.js';
+import { esc, sign } from './format.js';
 
-const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const sign = (n) => (n > 0 ? `+${n}` : `${n}`);
 const POS = '#1d6a85';
 const NEG = '#a9502b';
 

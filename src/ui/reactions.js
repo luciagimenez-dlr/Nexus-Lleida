@@ -1,9 +1,8 @@
 // Citizen reactions as speech bubbles anchored on the played zone.
 import { avatarHtml, PROFILE_LABEL } from './avatars.js';
 import { ICON } from './icons.js';
+import { esc, sign } from './format.js';
 
-const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const sign = (n) => (n > 0 ? `+${n}` : `${n}`);
 const deltaCls = (n) => (n > 0 ? 'delta--pos' : n < 0 ? 'delta--neg' : 'delta--zero');
 
 export function bubblesHtml(state, reactions) {

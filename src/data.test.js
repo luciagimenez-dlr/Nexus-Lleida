@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { model, citizensPool, fallbackPhrases, zonesGeojson, zonesProvisional, normalizePool, normalizeZoneFeature } from './data.js';
-import { drawCitizens, fallbackPhrase, PHRASE_TAG } from './engine/citizens.js';
+import { model, citizensPool, fallbackPhrases, zonesGeojson, normalizePool, normalizeZoneFeature } from './data.js';
+import { citizenOf, fallbackPhrase, PHRASE_TAG } from './engine/citizens.js';
 import { createRng } from './engine/rng.js';
 import { playTurn } from './ai/reactions.js';
 import { createState } from './engine/state.js';
@@ -9,7 +9,6 @@ import { readFileSync, existsSync } from 'node:fs';
 
 describe('current data files', () => {
   it('zones: companion and geojson agree on ids', () => {
-    expect(zonesProvisional).toBe(false);
     const ids = zonesGeojson.features.map((f) => f.properties.id).sort();
     expect(ids).toEqual(model.zones.map((z) => z.id).sort());
     for (const f of zonesGeojson.features) expect(f.properties.name).toBe(model.zonesById[f.properties.id].name);
@@ -34,8 +33,7 @@ describe('current data files', () => {
       { id: 'a', pid: 'P1', name: 'Fora', zone: 'Z9' },
       { id: 'b', pid: 'P1', name: 'Local', zone: 'Z1' },
     ];
-    const only = { ...model, profiles: [model.profiles[0]] };
-    for (let s = 1; s < 20; s++) expect(drawCitizens(only, 'Z1', pool, createRng(s), 1)[0].name).toBe('Local');
+    for (let s = 1; s < 20; s++) expect(citizenOf(model, 'Z1', pool, 'P1', createRng(s)).name).toBe('Local');
   });
 
   it('every curve tag finds a phrase for every profile', () => {

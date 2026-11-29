@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { requestDebate, resolveDebate, parseDebateLines } from './debate.js';
 import { createState, applyDecision } from '../engine/state.js';
 import { model } from '../engine/testModel.js';
-import pool from '../mocks/citizens_pool.json';
-import phrases from '../mocks/fallback_phrases.json';
+import pool from '../test/fixtures/citizens_pool.json';
+import phrases from '../test/fixtures/fallback_phrases.json';
 
 function polarized() {
   const s1 = applyDecision(createState(model, 42), model, model.decisions[0].id, 'Z1');

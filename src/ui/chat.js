@@ -3,9 +3,8 @@
 import { avatarHtml, PROFILE_LABEL } from './avatars.js';
 import { CHAT_MAX_EXCHANGES } from '../engine/chat.js';
 import { PLAYER_MAX_CHARS, exchanges, chatFull } from '../ai/chat.js';
+import { esc, sign } from './format.js';
 
-const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const sign = (n) => (n > 0 ? `+${n}` : `${n}`);
 const deltaCls = (n) => (n > 0 ? 'delta--pos' : n < 0 ? 'delta--neg' : 'delta--zero');
 
 // Small button; hidden until the AI answers the opening line in time.

@@ -2,10 +2,11 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { satColor } from './satColor.js';
+import { esc, sign } from './format.js';
 
 export const LENS_GAIN = 5;
 
-export function createMap(el, { geojson, provisional, model, onSelect }) {
+export function createMap(el, { geojson, model, onSelect }) {
   const map = L.map(el, { zoomControl: true }).setView([41.6176, 0.62], 14);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
@@ -49,16 +50,6 @@ export function createMap(el, { geojson, provisional, model, onSelect }) {
     },
   }).addTo(map);
   map.fitBounds(zonesLayer.getBounds(), { padding: [20, 20] });
-
-  if (provisional) {
-    const note = L.control({ position: 'bottomleft' });
-    note.onAdd = () => {
-      const d = L.DomUtil.create('div', 'map-note');
-      d.textContent = 'Zones provisionals';
-      return d;
-    };
-    note.addTo(map);
-  }
 
   const pinsLayer = L.layerGroup().addTo(map);
 
@@ -119,7 +110,7 @@ export function createMap(el, { geojson, provisional, model, onSelect }) {
     if (!center || !chips.length) return;
     const icon = L.divIcon({
       className: 'chips-marker',
-      html: `<div class="chips" aria-hidden="true">${chips.map((c) => `<span class="chip chip--${c.adj > 0 ? 'pos' : 'neg'}">${c.adj > 0 ? '+' : ''}${c.adj} ${c.label}</span>`).join('')}</div>`,
+      html: `<div class="chips" aria-hidden="true">${chips.map((c) => `<span class="chip chip--${c.adj > 0 ? 'pos' : 'neg'}">${sign(c.adj)} ${esc(c.label)}</span>`).join('')}</div>`,
       iconSize: [0, 0],
     });
     const m = L.marker(center, { icon, interactive: false, keyboard: false, zIndexOffset: 900 }).addTo(map);

@@ -216,4 +216,3 @@ export const SITUATIONS = [
   },
 ];
 
-export const situationById = Object.fromEntries(SITUATIONS.map((s) => [s.id, s]));

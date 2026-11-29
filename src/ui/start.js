@@ -1,21 +1,5 @@
-// Start screen: "Començar" is the user gesture that unlocks browser audio.
+// Start screen: title, a few neighbours' faces and "Començar".
 import { avatarHtml } from './avatars.js';
-
-let audioCtx = null;
-export const getAudioContext = () => audioCtx;
-
-function unlockAudio() {
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    audioCtx = audioCtx ?? new AC();
-    audioCtx.resume?.();
-    const src = audioCtx.createBufferSource();
-    src.buffer = audioCtx.createBuffer(1, 1, 22050);
-    src.connect(audioCtx.destination);
-    src.start(0);
-  } catch { /* text-only mode */ }
-}
 
 // A soft, abstract river-and-blocks board behind the title (decorative).
 const BOARD = `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -47,7 +31,6 @@ export function showStart(model, onStart) {
   const btn = el.querySelector('button');
   btn.focus();
   btn.addEventListener('click', () => {
-    unlockAudio();
     el.classList.add('start--leaving');
     setTimeout(() => { el.remove(); onStart?.(); }, 400);
   }, { once: true });

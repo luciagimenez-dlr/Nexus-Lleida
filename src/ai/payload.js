@@ -1,4 +1,4 @@
-// Compact JSON payloads sent to /api/react and /api/debate.
+// Compact JSON payloads shared by the /api/* calls.
 import { needsOf } from '../engine/why.js';
 import { ROLES } from '../engine/role.js';
 
@@ -27,20 +27,6 @@ export function zoneMemory(model, state, zoneId) {
   return state.zones[zoneId].memory.slice(-MEMORY_IN_PROMPT).map((m) => ({
     id: m.id, titol: model.decisionsById[m.id]?.title ?? m.id, delta: m.delta,
   }));
-}
-
-export function citizenInfo(model, decision, citizen) {
-  const i = model.profiles.findIndex((p) => p.id === citizen.pid);
-  const p = model.profiles[i];
-  const branches = model.curves[decision.curve[i]];
-  return {
-    id: citizen.id,
-    perfil: `${p.id} ${p.short}`,
-    edat: citizen.age,
-    bio: citizen.bio,
-    triggers: citizen.triggers ?? p.triggers,
-    br: branches.map((b, idx) => ({ b: idx, p: b.prob, tag: b.tag })),
-  };
 }
 
 // One entry per affected group, with its needs so the AI can say which one it touches.

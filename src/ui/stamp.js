@@ -1,5 +1,5 @@
 // Irreversible-decision moment: the card gets stamped "Decidit" and stays while the city reacts.
-const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+import { esc } from './format.js';
 const MIN_MS = 1200;
 
 export function showStamp(stage, { title, tier, zone }) {

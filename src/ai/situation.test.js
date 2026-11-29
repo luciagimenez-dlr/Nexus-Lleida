@@ -3,7 +3,7 @@ import { model } from '../engine/testModel.js';
 import { createState } from '../engine/state.js';
 import { SITUATIONS } from '../content/situations.js';
 import { requestSituation } from './situation.js';
-import pool from '../mocks/citizens_pool.json';
+import pool from '../test/fixtures/citizens_pool.json';
 
 const situation = SITUATIONS[0];
 

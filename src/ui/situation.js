@@ -7,8 +7,8 @@ import { paramInfo } from './actionCatalog.js';
 import { needsOf } from '../engine/why.js';
 import { situationOptions } from '../engine/situations.js';
 import { ICON } from './icons.js';
+import { esc } from './format.js';
 
-const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const firstName = (name) => String(name).split(' ')[0];
 
 export function showSituation({ model, state, situation, scene, onChoose, onLater }) {

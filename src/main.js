@@ -1,5 +1,5 @@
 import './style.css';
-import { model, zonesGeojson, zonesProvisional, citizensPool, fallbackPhrases } from './data.js';
+import { model, zonesGeojson, citizensPool, fallbackPhrases } from './data.js';
 import { createState } from './engine/state.js';
 import { playTurn } from './ai/reactions.js';
 import { createMap } from './ui/map.js';
@@ -66,7 +66,6 @@ const stage = document.querySelector('.stage');
 
 const map = createMap(document.querySelector('#map'), {
   geojson: zonesGeojson,
-  provisional: zonesProvisional,
   model,
   onSelect: (id) => {
     if (!model.zonesById[id]) return;
