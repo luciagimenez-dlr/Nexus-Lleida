@@ -1,4 +1,6 @@
 // Compact JSON payloads sent to /api/react and /api/debate.
+import { needsOf } from '../engine/why.js';
+
 export const MEMORY_IN_PROMPT = 3;
 
 const oneLine = (text) => String(text ?? '').split(',')[0].trim();
@@ -32,12 +34,31 @@ export function citizenInfo(model, decision, citizen) {
   };
 }
 
-export function buildReactionPayload(model, state, decision, zoneId, citizens) {
+// Plan v3: one entry per affected group, with its needs so the AI can say which one it touches.
+export function groupInfo(model, decision, pid) {
+  const i = model.profiles.findIndex((p) => p.id === pid);
+  const p = model.profiles[i];
   return {
-    decisio: decisionInfo(model, decision),
-    zona: zoneInfo(model, zoneId),
+    pid,
+    perfil: p.short,
+    persona: p.persona,
+    necessitats: needsOf(p),
+    exposicio: decision.exposure ? decision.exposure[pid] : 1,
+    br: model.curves[decision.curve[i]].map((b, idx) => ({ b: idx, p: b.prob, tag: b.tag })),
+  };
+}
+
+export function buildReactionPayload(model, state, decision, zoneId, pids, paramValue = null) {
+  const z = model.zonesById[zoneId];
+  return {
+    decisio: {
+      ...decisionInfo(model, decision),
+      tipus: decision.kind,
+      ...(decision.param && { parametre: `${decision.param.label}: ${paramValue ?? decision.param.default}` }),
+    },
+    zona: { ...zoneInfo(model, zoneId), descripcio: z.description },
     memoria: zoneMemory(model, state, zoneId),
-    ciutadans: citizens.map((c) => citizenInfo(model, decision, c)),
+    grups: pids.map((pid) => groupInfo(model, decision, pid)),
   };
 }
 

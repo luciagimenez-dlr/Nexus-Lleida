@@ -68,19 +68,21 @@ export function endRound(state, model) {
   return { ...next, end: checkEnd(next, model) };
 }
 
-export function canPlay(state, decision) {
+// opts.situation: a situation event offers its own options, so tier and reuse don't block them.
+export function canPlay(state, decision, opts = {}) {
   if (!decision) return { ok: false, reason: 'unknown_decision' };
   if (state.end) return { ok: false, reason: 'game_over' };
   if (state.config && !state.config.autoEndRound && actionsLeft(state) === 0) return { ok: false, reason: 'round_limit' };
+  if (opts.situation) return { ok: true };
   if (state.used.includes(decision.id)) return { ok: false, reason: 'already_used' };
   if (!state.unlocked.includes(decision.tier)) return { ok: false, reason: 'tier_locked' };
   return { ok: true };
 }
 
-// opts.paramValue: slider value for decision.param.
+// opts.paramValue: slider value for decision.param; opts.situation: see canPlay.
 export function applyDecision(state, model, decisionId, zoneId, overrides = {}, opts = {}) {
   const decision = model.decisionsById[decisionId];
-  const check = canPlay(state, decision);
+  const check = canPlay(state, decision, opts);
   if (!check.ok) throw new Error(`Cannot play ${decisionId}: ${check.reason}`);
   if (!model.zonesById[zoneId]) throw new Error(`Unknown zone ${zoneId}`);
 
@@ -124,6 +126,7 @@ export function applyDecision(state, model, decisionId, zoneId, overrides = {}, 
     paramValue: decision.param ? (opts.paramValue ?? decision.param.default) : null,
     newlyUnlocked,
     polarization: polarization(samples),
+    situation: !!opts.situation,
   };
 
   const next = {

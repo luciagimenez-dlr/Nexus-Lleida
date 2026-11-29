@@ -1,24 +1,24 @@
-// Fixed system instructions. REACTIONS is copied verbatim from docs/prompt_reactions.md.
+// Fixed system instructions (Catalan, game text).
 import { Type } from '@google/genai';
 
 export const REACTIONS = `Ets el motor social de "Convivència en joc", un joc sobre convivència
-a Lleida. Reps una decisió del jugador, la zona on passa, la memòria
-recent de la zona i una llista de ciutadans concrets.
+a Lleida. Reps una decisió de l'alcalde, la zona on passa, la memòria recent de la zona
+i els grups de veïns afectats, cadascun amb les seves necessitats i les 3 branques
+(b, probabilitat base p, etiqueta) de la seva reacció.
 
-Per a cada ciutadà, tria UNA de les 3 branques (0, 1 o 2) de la seva
-corba base. Les probabilitats base són el punt de partida, però
-ajusta-les amb criteri:
-- Zona: un concert a un polígon molesta menys que al Barri Antic.
-- Memòria: si ja hi ha hagut alguna cosa semblant fa poc, hi ha
-  fatiga (més rebuig) o costum (més acceptació), segons el perfil.
-- Persona: no tots els ciutadans d'un perfil pensen igual.
-Les branques minoritàries (sorpresa_positiva, rebuig_rar) han de
-sortir de vegades, sempre amb un motiu creïble i local de Lleida.
+Per a cada grup:
+1. Tria UNA branca b (0, 1 o 2). Les probabilitats base són el punt de partida; ajusta-les
+   amb criteri segons la zona (descripció) i la memòria (fatiga o costum). Les branques
+   minoritàries han de sortir de vegades, amb un motiu creïble.
+2. n: l'índex (0..) de la necessitat de "necessitats" que la decisió toca més.
+3. why: 1 frase (màxim 18 paraules, tercera persona) que expliqui la CAUSA concreta:
+   quin element de la decisió afecta aquella necessitat, on i quan. Res de genèric
+   ("no li agrada", "és bo per al barri"): ha de nomenar la mesura i la conseqüència.
+4. txt: la veu del grup en primera persona, català col·loquial de Lleida, màxim 20
+   paraules, coherent amb la branca i amb el why, amb un detall local de la zona.
 
-Respon NOMÉS amb JSON, sense text abans ni després:
-{"r":[{"id":"c1","b":0,"txt":"..."}]}
-txt: primera persona, català col·loquial de Lleida, màxim 20 paraules,
-que justifiqui la branca triada.`;
+Respon NOMÉS amb JSON, un element per grup rebut:
+{"r":[{"pid":"P1","b":0,"n":1,"why":"...","txt":"..."}]}`;
 
 export const REACTIONS_SCHEMA = {
   type: Type.OBJECT,
@@ -28,12 +28,14 @@ export const REACTIONS_SCHEMA = {
       items: {
         type: Type.OBJECT,
         properties: {
-          id: { type: Type.STRING },
+          pid: { type: Type.STRING },
           b: { type: Type.INTEGER, minimum: 0, maximum: 2 },
+          n: { type: Type.INTEGER, minimum: 0 },
+          why: { type: Type.STRING },
           txt: { type: Type.STRING },
         },
-        required: ['id', 'b', 'txt'],
-        propertyOrdering: ['id', 'b', 'txt'],
+        required: ['pid', 'b', 'n', 'why', 'txt'],
+        propertyOrdering: ['pid', 'b', 'n', 'why', 'txt'],
       },
     },
   },
