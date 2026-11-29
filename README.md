@@ -32,6 +32,7 @@ Comences com un veí més. Al mapa de Lleida apareixen situacions reals de convi
 4. **Pregunta-li.** Pots parlar 1:1 amb el grup més perjudicat. Si respons a *la seva* necessitat amb arguments concrets, canvia d'opinió; si canvies de tema, no.
 5. **Catàleg.** Entre situació i situació, pots aplicar qualsevol de les 150 accions municipals a qualsevol zona.
 6. **Progrés.** Les decisions donen influència. Quan arribes al nivell G3 passes de veí a govern municipal i les opcions canvien.
+7. **Final.** La partida acaba quan arribes a G4 (Alcaldia) o després de 12 rondes de 3 accions. La pantalla final mostra la Convivència, la influència i quins grups hi han guanyat i perdut al llarg de la partida.
 
 A més: rondes d'opinió que afegeixen veus noves amb el temps (campana), debats quan la ciutat es polaritza, una «lent» per veure el mapa amb els ulls d'un sol grup i l'indicador de **Convivència**.
 
@@ -76,11 +77,11 @@ A més: rondes d'opinió que afegeixen veus noves amb el temps (campana), debats
 | [`src/content/`](src/content) | Contingut propi del joc (situacions, noms dels grups) |
 | [`api/`](api) | Funcions serverless: prompts, esquemes JSON i crida a Gemini |
 | [`data/`](data) | Dades del joc preparades per l'equip (perfils, decisions, zones, frases) |
-| [`src/mocks/`](src/mocks) | Dades d'exemple quan un fitxer de `data/` encara no hi és |
+| [`src/test/`](src/test) | Bloqueig de xarxa per als tests i dades d'exemple petites (fixtures) |
 
 **Decisions de disseny que ens han funcionat:**
 - **Estat immutable.** Cada acció retorna un estat nou (`applyDecision`, `applyOpinion`, `applyChat`). Això ens va permetre descartar respostes d'IA que arriben tard (si el torn ja ha canviat, s'ignoren) sense trencar res.
-- **Un sol punt de càrrega de dades** ([`src/data.js`](src/data.js)). Els fitxers de `data/` arribaven per parts i amb formats que anaven canviant; tot passa per un normalitzador i, si falta alguna cosa, s'usa el mock.
+- **Un sol punt de càrrega de dades** ([`src/data.js`](src/data.js)). Els fitxers de `data/` arribaven per parts i amb formats que anaven canviant; tot passa per un normalitzador, de manera que el motor sempre rep el mateix format.
 - **Sense framework.** Vite + JS vanilla: menys configuració, arrencada immediata i res a aprendre a mitja hackató.
 
 ## El motor determinista
@@ -159,7 +160,7 @@ npm run dev            # http://localhost:5173
 npm test
 ```
 
-176 tests (Vitest) sobre el motor, el parseig de les respostes de la IA i el carregador de dades. Els tests **bloquegen la xarxa** ([`src/test/noNetwork.js`](src/test/noNetwork.js)), de manera que sempre passen pel camí del fallback i són deterministes.
+169 tests (Vitest) sobre el motor, el parseig de les respostes de la IA i el carregador de dades. Els tests **bloquegen la xarxa** ([`src/test/noNetwork.js`](src/test/noNetwork.js)), de manera que sempre passen pel camí del fallback i són deterministes.
 
 > **Après:** començar pel motor i els tests abans de la interfície ens va estalviar molt de temps després. Quan vam canviar les regles (exposició, zona, moment), els tests ens deien a l'instant què havíem trencat.
 
@@ -205,8 +206,7 @@ Unes 14 hores i ~80 commits petits, tots a `main`. Aquestes van ser les iteracio
 
 ## Què faríem després
 
-- **Veus amb ElevenLabs.** Estava planificat, però vam prioritzar que s'entengués el per què; el camp de veus a `data/` encara és buit.
-- Pantalla final amb epíleg escrit per la IA.
+- Epíleg escrit per la IA a la pantalla final.
 - Calibrar les corbes amb més partides reals i tests de distribució.
 - Situacions proposades pels mateixos veïns.
 
