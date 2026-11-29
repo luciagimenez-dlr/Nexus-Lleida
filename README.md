@@ -8,22 +8,9 @@ En tots dos casos, hi ha dotze grups de veïns i cadascun reacciona a la seva ma
 
 El projecte connecta amb diversos Objectius de Desenvolupament Sostenible. Respon a l'ODS 3 (salut i benestar), perquè situacions com el soroll nocturn o els patinets a les voreres afecten el descans i la seguretat de les persones. També respon a l'ODS 5 (igualtat de gènere), ja que hem treballat amb perspectiva de gènere: un parc fosc de nit no es viu igual segons qui el travessa, i el joc ho té en compte. Encaixa amb l'ODS 10 (reducció de les desigualtats), perquè mostra que una mateixa mesura pot beneficiar uns col·lectius i perjudicar-ne d'altres. I s'alinea amb l'ODS 11 (ciutats i comunitats sostenibles) i l'ODS 16 (pau, justícia i institucions sòlides), perquè posa la convivència i la participació veïnal al centre de les decisions sobre la ciutat.
 
-> El principi que hem seguit des del començament és que els números els calcula el codi. A partir d'aquestes dades, la IA tria quina reacció és més plausible per a cada perfil i explica per què. Com que té en compte el context previ i la zona on es pren la decisió, un mateix grup pot respondre de manera diferent en cada moment de la partida. Així el joc té vida, però cada resultat es pot explicar.
----
+El principi que hem seguit des del començament és que els números els calcula el codi. A partir d'aquestes dades, la IA tria quina reacció és més plausible per a cada perfil i explica per què. Com que té en compte el context previ i la zona on es pren la decisió, un mateix grup pot respondre de manera diferent en cada moment de la partida. Així el joc té vida, però cada resultat es pot explicar.
 
-## Índex
-1. [Com es juga](#com-es-juga)
-2. [Què cobreix del repte](#què-cobreix-del-repte)
-3. [Arquitectura](#arquitectura)
-4. [El motor determinista](#el-motor-determinista)
-5. [Com fem servir la IA](#com-fem-servir-la-ia)
-6. [Dades](#dades)
-7. [Posar-ho en marxa](#posar-ho-en-marxa)
-8. [Tests](#tests)
-9. [Com hi hem arribat](#com-hi-hem-arribat)
-10. [Què faríem després](#què-faríem-després)
-
----
+**Contingut:** [Com es juga](#com-es-juga) · [Què cobreix del repte](#què-cobreix-del-repte) · [Arquitectura](#arquitectura) · [El motor determinista](#el-motor-determinista) · [Com fem servir la IA](#com-fem-servir-la-ia) · [Dades](#dades) · [Posar-ho en marxa](#posar-ho-en-marxa) · [Tests](#tests) · [Com hi hem arribat](#com-hi-hem-arribat) · [Què faríem després](#què-faríem-després)
 
 ## Com es juga
 
@@ -80,8 +67,6 @@ A més, hi ha rondes d'opinió que afegeixen veus noves amb el temps (la campana
 | [`data/`](data) | Les dades del joc preparades per l'equip (perfils, decisions, zones, frases) |
 | [`src/test/`](src/test) | El bloqueig de xarxa per als tests i dades d'exemple petites (fixtures) |
 
-
-
 ## El motor determinista
 
 Tot el motor és a [`src/engine/`](src/engine) i fa servir un RNG amb llavor ([`rng.js`](src/engine/rng.js)), de manera que amb `?seed=42` es pot reproduir exactament la mateixa partida.
@@ -123,26 +108,40 @@ Cada crida està protegida en tres nivells. Primer, demanem sortida estructurada
 
 Per nosaltres era la primera vegada que integràvem un LLM en un projecte real a través d'una API, i bona part del que ara és l'arquitectura d'aquesta secció ha sortit d'anar-ho provant.
 
-> Separar càlcul i text. Al principi vam provar de deixar que el model decidís alguns valors numèrics, i el resultat era difícil d'explicar i impossible de testejar, perquè la mateixa jugada podia donar números diferents. Quan vam limitar la IA a triar entre opcions acotades (una branca entre 0 i 2, una necessitat d'una llista, un canvi de postura entre −1 i 1) i vam deixar els números al motor, el joc va passar a ser reproduïble i alhora va mantenir la part viva que aporta el model.
+#### Separar càlcul i text
 
-> Les quotes i la latència condicionen el disseny. No havíem tingut en compte els límits de l'API fins que els vam trobar. El model «intel·ligent» té una quota gratuïta de 20 peticions al dia, i a la primera prova llarga la vam esgotar amb debats i situacions; a partir d'aquí l'àrbitre del xat fallava sempre amb un 429. Vam començar a mesurar els temps de resposta i vam veure que el model ràpid responia en 2-4 s, mentre que els grans sovint retornaven 503 o trigaven més de 15 s. D'aquí vénen les decisions actuals: tot passa pel model ràpid per defecte i el gran és opcional, cada crida té un pressupost de temps amb un reintent i hi ha un àrbitre local de reserva. També vam agrupar en una sola crida totes les veus noves de les rondes d'opinió i vam reduir el payload al mínim imprescindible. També vam consultar els mentors de MLH, que proporcionaven la clau de Gemini, per confirmar quin model convenia més a cada cas d'ús.
+Al principi vam provar de deixar que el model decidís alguns valors numèrics, i el resultat era difícil d'explicar i impossible de testejar, perquè la mateixa jugada podia donar números diferents. Quan vam limitar la IA a triar entre opcions acotades (una branca entre 0 i 2, una necessitat d'una llista, un canvi de postura entre −1 i 1) i vam deixar els números al motor, el joc va passar a ser reproduïble i alhora va mantenir la part viva que aporta el model.
 
-> Mai confiar a cegues en la resposta. Encara que demanéssim JSON, de tant en tant arribaven camps fora de rang o respostes incompletes. Fer servir `responseSchema` va reduir molt els errors, però el que realment ens va donar seguretat va ser validar camp per camp al client i tenir sempre una alternativa local. Si una part de la resposta no és vàlida, només es descarta aquella part.
+#### Les quotes i la latència condicionen el disseny
 
-> Les respostes arriben quan volen. Una crida pot tornar quan el jugador ja ha fet una altra acció. Gràcies a l'estat immutable, el codi comprova si el torn encara és el mateix i, si no ho és, ignora la resposta. És un problema que no havíem previst i que vam descobrir jugant.
+No havíem tingut en compte els límits de l'API fins que els vam trobar. El model «intel·ligent» té una quota gratuïta de 20 peticions al dia, i a la primera prova llarga la vam esgotar amb debats i situacions; a partir d'aquí l'àrbitre del xat fallava sempre amb un 429. Vam començar a mesurar els temps de resposta i vam veure que el model ràpid responia en 2-4 s, mentre que els grans sovint retornaven 503 o trigaven més de 15 s. D'aquí vénen les decisions actuals: tot passa pel model ràpid per defecte i el gran és opcional, cada crida té un pressupost de temps amb un reintent i hi ha un àrbitre local de reserva. També vam agrupar en una sola crida totes les veus noves de les rondes d'opinió i vam reduir el payload al mínim imprescindible. També vam consultar els mentors de MLH, que proporcionaven la clau de Gemini, per confirmar quin model convenia més a cada cas d'ús.
 
-> La clau es queda al servidor. Totes les crides a Gemini passen per les funcions de `api/`, i la clau només viu al `.env` del servidor. El navegador mai la veu.
+#### Mai confiar a cegues en la resposta
 
-> El prompt determina el to. Amb les primeres versions dels prompts, la IA tendia a moralitzar («cal respectar tothom…») i els textos sonaven artificials. Vam afegir instruccions explícites perquè no faci sermons i perquè esmenti sempre la mesura concreta i el lloc, i vam treure les etiquetes «IA» de la interfície. Vam comprovar que com més curt i concret és el text que demanem, més creïbles resulten els personatges.
+Encara que demanéssim JSON, de tant en tant arribaven camps fora de rang o respostes incompletes. Fer servir `responseSchema` va reduir molt els errors, però el que realment ens va donar seguretat va ser validar camp per camp al client i tenir sempre una alternativa local. Si una part de la resposta no és vàlida, només es descarta aquella part.
 
-> Dissenyar pensant en la fallada. La conclusió de tot plegat és que una integració amb IA ha de funcionar també quan la IA no respon. El mode sense xarxa va començar com una mesura de seguretat per a la demo i ha acabat sent una part central de l'arquitectura.
+#### Les respostes arriben quan volen
+
+Una crida pot tornar quan el jugador ja ha fet una altra acció. Gràcies a l'estat immutable, el codi comprova si el torn encara és el mateix i, si no ho és, ignora la resposta. És un problema que no havíem previst i que vam descobrir jugant.
+
+#### La clau es queda al servidor
+
+Totes les crides a Gemini passen per les funcions de `api/`, i la clau només viu al `.env` del servidor. El navegador mai la veu.
+
+#### El prompt determina el to
+
+Amb les primeres versions dels prompts, la IA tendia a moralitzar («cal respectar tothom…») i els textos sonaven artificials. Vam afegir instruccions explícites perquè no faci sermons i perquè esmenti sempre la mesura concreta i el lloc, i vam treure les etiquetes «IA» de la interfície. Vam comprovar que com més curt i concret és el text que demanem, més creïbles resulten els personatges.
+
+#### Dissenyar pensant en la fallada
+
+La conclusió de tot plegat és que una integració amb IA ha de funcionar també quan la IA no respon. El mode sense xarxa va començar com una mesura de seguretat per a la demo i ha acabat sent una part central de l'arquitectura.
 
 ## Dades
 
 Els fitxers de [`data/`](data) els ha preparat la part de l'equip encarregada de les dades.
 
 - `lleida_sim_ai_probabilistic_v3 (1).json` conté les regles del motor, els 4 nivells (C1 → G4), 8 corbes de reacció, els 12 perfils amb les seves necessitats i la referència als estudis, 10 sectors i les 150 decisions (amb l'exposició per grup, el tipus i el paràmetre opcional).
-- `lleida_zones_map_companion.json` conté les 9 zones amb la població, el pes de cada perfil, els punts de referència i els boosts per sector. 
+- `lleida_zones_map_companion.json` conté les 9 zones amb la població, el pes de cada perfil, els punts de referència i els boosts per sector.
 - `zones.geojson` conté els polígons de les 9 zones, dibuixats a mà. Vam consultar a persones locals de la ciutat de Lleida per confirmar que els barris decidits reflectissin la realitat de la ciutat, encara que fos amb algun petit matís.
 - `citizens_pool.json` i `fallback_phrases.json` contenen els veïns i les frases del mode sense IA.
 
@@ -158,10 +157,11 @@ cp .env.example .env   # posa-hi GEMINI_API_KEY (opcional)
 npm run dev            # http://localhost:5173
 ```
 
-- Sense clau, el joc fa servir el fallback local i funciona igual.
-- `?seed=42` fixa la partida i `?offline=1` força el mode sense IA.
-- Hi ha dues variables opcionals: `GEMINI_MODEL_FAST` (per defecte `gemini-3.5-flash-lite`) i `GEMINI_MODEL_SMART` (sense valor per defecte; si s'hi posa, es prova primer per a les situacions, els debats i el «Què ha passat»).
-- En desenvolupament, Vite serveix els fitxers `api/*.js` a `/api/*`; en producció són funcions serverless en format compatible amb Vercel.
+Sense clau, el joc fa servir el fallback local i funciona igual. `?seed=42` fixa la partida i `?offline=1` força el mode sense IA.
+
+Hi ha dues variables opcionals: `GEMINI_MODEL_FAST` (per defecte `gemini-3.5-flash-lite`) i `GEMINI_MODEL_SMART` (sense valor per defecte; si s'hi posa, es prova primer per a les situacions, els debats i el «Què ha passat»).
+
+En desenvolupament, Vite serveix els fitxers `api/*.js` a `/api/*`; en producció són funcions serverless en format compatible amb Vercel.
 
 ## Tests
 
@@ -175,9 +175,12 @@ Vam escriure el motor i els tests abans de la interfície. No teníem gaire expe
 
 ## Com hi hem arribat
 
+### v1 — dissabte a la tarda
+
 La v1 la vam fer dissabte a la tarda, amb el motor i el mapa. Vam començar pel motor amb llavor i els tests, i després vam construir el mapa, els panells i les primeres crides a Gemini. Tot funcionava, però el joc es reduïa a triar una acció d'una llista i veure com es movien 12 barres.
 
 Dissabte al vespre vam fer la primera prova jugant-hi, i en vam treure una llista de 14 problemes. Els principals eren aquests:
+
 - Un tall de llum feia queixar fins i tot els grups a qui no afectava, i per això vam afegir l'exposició per grup.
 - Les reaccions portaven noms propis i no s'entenia qui parlava, així que vam passar a mostrar el grup (Jovent, Gent gran…).
 - El debat només era informatiu, i ara s'hi pot decidir.
@@ -185,11 +188,16 @@ Dissabte al vespre vam fer la primera prova jugant-hi, i en vam treure una llist
 - Volíem decisions amb matisos, i per això hi ha paràmetres numèrics (per exemple, el % d'un impost).
 - La influència no s'entenia, i vam afegir un tooltip amb la fórmula i el desglossament.
 
+### v2 — durant la nit
+
 Durant la nit vam fer la v2, amb més regles i més IA: el catàleg únic per temes, les rondes d'opinió, els debats com a esdeveniments, el xat amb àrbitre i un mapa de calor de zona per grup. En aquell punt el joc tenia moltes funcionalitats.
 
 De matinada vam rellegir el repte i ens vam preguntar si el jugador entenia per què passaven les coses. La resposta era que no. La vista de decisió deia qui guanyava i qui perdia, però no per què. La IA tenia un paper decoratiu: cada funció afegia text, però cap ajudava a entendre el que passava. El repte parlava de situacions i conflictes concrets, i nosaltres teníem un catàleg abstracte. I els perfils de l'enunciat (la dona que torna a casa de nit, la persona gran, la persona amb mobilitat reduïda…) no es reconeixien a les nostres etiquetes.
 
+### v3 — diumenge
+
 D'aquí va sortir la v3, amb les situacions i la fitxa «Com ho viu cada grup».
+
 - Les situacions van passar a ser esdeveniments amb una escena i 3 opcions.
 - Vam crear una fitxa per grup amb el veredicte, la necessitat, el motiu i els factors, i el càlcul detallat queda plegat per a qui el vulgui consultar.
 - Vam eliminar el mapa de calor de 9 × 12 cel·les, que tenia totes les dades però no ajudava a entendre-les.
@@ -198,19 +206,21 @@ D'aquí va sortir la v3, amb les situacions i la fitxa «Com ho viu cada grup».
 - Vam afegir l'indicador de Convivència i la lent de grup al mapa.
 
 ### El que ens emportem
-- Integrar una IA en un producte no consisteix a demanar-li text, sinó a decidir amb molta cura què li deixes decidir. Limitar-la a opcions acotades i deixar els números al codi ha estat la decisió que més ha millorat el projecte.
-- Els límits de les APIs (quotes, latència, errors 503/429) s'han de tenir en compte des del principi, i val la pena mesurar-los abans de triar quin model fer servir per a cada cosa.
-- Tenir més funcionalitats no vol dir tenir un joc millor. La v2 tenia més coses que la v3, i la v3 s'entén molt més. Algunes de les millores més importants van consistir a treure coses.
-- Rellegir l'enunciat a mitja hackató ens va fer canviar el plantejament quan encara hi érem a temps.
-- La llista dels 14 problemes va sortir de jugar-hi 10 minuts. Provar el producte ens va donar més informació que qualsevol planificació prèvia.
-- Treballar en paral·lel va funcionar perquè havíem acordat bé les interfícies entre parts, amb mocks per a les dades, un sol carregador i commits petits a `main`. Era la primera vegada que ens organitzàvem així i el resultat va ser millor del que esperàvem.
+
+Integrar una IA en un producte no consisteix a demanar-li text, sinó a decidir amb molta cura què li deixes decidir. Limitar-la a opcions acotades i deixar els números al codi ha estat la decisió que més ha millorat el projecte.
+
+Els límits de les APIs (quotes, latència, errors 503/429) s'han de tenir en compte des del principi, i val la pena mesurar-los abans de triar quin model fer servir per a cada cosa.
+
+Tenir més funcionalitats no vol dir tenir un joc millor. La v2 tenia més coses que la v3, i la v3 s'entén molt més. Algunes de les millores més importants van consistir a treure coses.
+
+Rellegir l'enunciat a mitja hackató ens va fer canviar el plantejament quan encara hi érem a temps.
+
+La llista dels 14 problemes va sortir de jugar-hi 10 minuts. Provar el producte ens va donar més informació que qualsevol planificació prèvia.
+
+Treballar en paral·lel va funcionar perquè havíem acordat bé les interfícies entre parts, amb mocks per a les dades, un sol carregador i commits petits a `main`. Era la primera vegada que ens organitzàvem així i el resultat va ser millor del que esperàvem.
 
 ## Què faríem després
 
 - Afegir un mode per prendre decisions mentre camines realment pels barris de Lleida, i trobar persones que et donin feedback de manera més individual i personalitzada.
 - Ajustar millor les corbes amb més partides reals i tests de distribució.
 - Permetre que els mateixos veïns proposin situacions i valorin les teves decisions.
-
----
-
-*Fet a la HackEPS 2026 per a La Paeria de Lleida.*
