@@ -35,7 +35,7 @@ export function showDebate({ model, state, debate, onChoose, chatOffer }) {
   const group = (who) => PROFILE_LABEL[byWho[who].pid] ?? byWho[who].pid;
   const options = debateChoices(r).filter((c) => c === 'mediate' || byWho[c]).map((choice) => ({
     choice,
-    label: choice === 'mediate' ? 'Mediar entre tots' : `Donar suport a ${group(choice)} (${nameOf(choice)})`,
+    label: choice === 'mediate' ? 'Buscar un punt mig' : `Donar suport a ${group(choice)} (${nameOf(choice)})`,
   }));
   const optHtml = ({ choice, label }) => {
     const d = debateDeltas(r, choice);
@@ -54,11 +54,11 @@ export function showDebate({ model, state, debate, onChoose, chatOffer }) {
     <div class="debate__faces debate__faces--${debate.speakers.length}">${debate.speakers.map(face).join('')}</div>
     <div class="debate__lines" aria-live="polite">${debate.lines.map((l, k) => bubble(l, k)).join('')}</div>
     <section class="debate__choose" aria-labelledby="debate-q">
-      <h3 id="debate-q">A quin grup dones suport, alcalde?</h3>
-      <p class="debate__how">La teva postura canvia la satisfacció dels veïns del debat i dels grups que pensen com ells, a la ciutat i a ${esc(zoneName)}. Mai més d'un 30% del que va moure la decisió.</p>
+      <h3 id="debate-q">Amb qui et poses, alcalde?</h3>
+      <p class="debate__how">El que diguis també ho notaran els que pensen com ells, a ${esc(zoneName)} i a la resta de la ciutat.</p>
       <div class="debate__opts">${options.map(optHtml).join('')}</div>
     </section>
-    <footer class="debate__foot" hidden><button class="btn-primary">Tornar al tauler</button></footer>`;
+    <footer class="debate__foot" hidden><button class="btn-primary">Tornar al mapa</button></footer>`;
   document.body.append(dlg);
   const foot = dlg.querySelector('.debate__foot');
   const choose = dlg.querySelector('.debate__choose');

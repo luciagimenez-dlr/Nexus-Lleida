@@ -42,7 +42,7 @@ function barsSvg(model, entry) {
   return `<svg viewBox="0 0 ${W} ${h}" class="dv-chart" role="img" aria-label="Qui hi guanya i qui hi perd, per grup">
     <line x1="${mid}" x2="${mid}" y1="2" y2="${h - 2}" class="dv-axis"/>
     ${rows}</svg>
-    <p class="dv-legend"><span class="sw" style="background:${POS}"></span>hi guanya <span class="sw" style="background:${NEG}"></span>hi perd <span class="sw sw--adj"></span>canvi per feedback</p>`;
+    <p class="dv-legend"><span class="sw" style="background:${POS}"></span>hi guanya <span class="sw" style="background:${NEG}"></span>hi perd <span class="sw sw--adj"></span>canvi posterior</p>`;
 }
 
 // One card per affected group: verdict, the need it touches, why, and the engine factors.
@@ -54,7 +54,7 @@ function groupCard(r, state, chatPid) {
       <div class="gcard__top"><b class="gcard__who">${esc(label(r.pid))}</b>
         <span class="verdict verdict--${cls}">${esc(r.verdictText)} <b>${sign(r.delta)}</b></span>${r.adj ? ` ${chip(r.adj)}` : ''}</div>
       ${r.need ? `<p class="gcard__need">Li importa: <b>${esc(r.need)}</b></p>` : ''}
-      <p class="gcard__why">${esc(r.why)}${r.ai ? ' <span class="ai-tag" title="Explicació escrita per IA">IA</span>' : ''}</p>
+      <p class="gcard__why">${esc(r.why)}</p>
       <p class="gcard__factors">${r.factors.map((f) => esc(f.text)).join(' · ')}${r.surprise ? ` · <span class="gcard__surprise">${esc(r.surprise.text)}</span>` : ''}</p>
       ${r.pid === chatPid ? '<div class="gcard__chat"></div>' : ''}
     </div></article>`;
@@ -69,8 +69,6 @@ const chip = (adj) => `<span class="chip chip--${adj > 0 ? 'pos' : 'neg'}">${sig
 const groupList = (ids) => ids.map((p) => esc(PROFILE_LABEL[p] ?? p)).join(', ');
 
 const label = (pid) => PROFILE_LABEL[pid] ?? pid;
-// cityTalk marks its local fallback so the IA tag is only shown on AI text.
-const offlineLines = (city) => city?.source === 'fallback';
 
 // onChat: set when a citizen chat is ready for this decision (button hidden otherwise).
 export function renderDecisionView(el, { model, state, entry, city, onClose, onChat }) {
@@ -97,20 +95,20 @@ export function renderDecisionView(el, { model, state, entry, city, onClose, onC
       <button class="dv-close" aria-label="Tancar">${ICON.close}</button>
     </header>
     <p class="dv-ind">${indicatorDeltas(entry).map((i) => `<span class="ind ind--${i.delta > 0 ? 'pos' : i.delta < 0 ? 'neg' : 'zero'}">${esc(i.name)} <b>${sign(i.delta)}</b></span>`).join('')}</p>
-    <section class="dv-city"><h3>Què ha passat${city?.loading ? '…' : ''}${city?.lines?.length && !offlineLines(city) ? ' <span class="ai-tag">IA</span>' : ''}</h3>
+    <section class="dv-city"><h3>Què ha passat${city?.loading ? '…' : ''}</h3>
       ${(city?.lines ?? []).map((l) => `<p>${esc(l)}</p>`).join('')}</section>
     <section><h3>Com ho viu cada grup</h3>
       <div class="gcards">${aff.map((r) => groupCard(r, state, chatPid)).join('') || '<p class="muted">Cap grup no ho nota.</p>'}</div>
       ${off.length ? `<p class="dv-off-line">No els afecta: ${groupList(off.map((r) => r.pid))}.</p>` : ''}
-      <p class="dv-prio">${pr.prioritized.length ? `Fins ara prioritzes <b>${groupList(pr.prioritized)}</b>.` : 'Encara no prioritzes cap grup.'}
-      ${pr.forgotten.length ? ` Oblides <b>${groupList(pr.forgotten)}</b>.` : ' No oblides ningú.'}</p></section>
-    <section><h3>Registre de veus (${entry.voices.length})</h3>
+      <p class="dv-prio">${pr.prioritized.length ? `Fins ara has afavorit sobretot <b>${groupList(pr.prioritized)}</b>.` : 'De moment no has afavorit cap grup en concret.'}
+      ${pr.forgotten.length ? ` Et queden lluny <b>${groupList(pr.forgotten)}</b>.` : ' No has deixat ningú de banda.'}</p></section>
+    <section><h3>Què en diu la gent (${entry.voices.length})</h3>
       ${entry.voices.map((v) => `<div class="reaction${v.round ? ' reaction--round' : ''}">
         <div class="reaction__who">${esc(label(v.pid))}${v.tag ? ` · ${esc(String(v.tag).replace(/_/g, ' '))}` : ''}${v.round ? ` · ronda ${v.round}` : ''}${v.adj ? ` ${chip(v.adj)}` : ''}</div>
-        <div class="reaction__txt">«${esc(v.txt)}»</div></div>`).join('') || '<p class="muted">Encara cap veu.</p>'}
+        <div class="reaction__txt">«${esc(v.txt)}»</div></div>`).join('') || '<p class="muted">Encara no ha dit res ningú.</p>'}
     </section>
     <details class="dv-calc"><summary>Com s'ha calculat</summary>
-      <p class="dv-legend">Els números els calcula el motor del joc (no la IA). Ciutat ${sign(Math.round(entry.cityDelta))} · Influència ${sign(entry.influenceGain)}</p>
+      <p class="dv-legend">Ciutat ${sign(Math.round(entry.cityDelta))} · Influència ${sign(entry.influenceGain)}</p>
       ${barsSvg(model, entry)}
       ${stepsHtml(model, entry)}
     </details>`;
@@ -131,7 +129,7 @@ export function renderDecisionView(el, { model, state, entry, city, onClose, onC
 export function renderBell(el, { unread, pending }, onClick) {
   el.innerHTML = `${ICON.bell}${unread ? `<span class="bell__count" aria-hidden="true">${unread}</span>` : pending ? '<span class="bell__dot" aria-hidden="true"></span>' : ''}`;
   el.title = unread ? `${unread} veus noves: la nota pot haver canviat`
-    : pending ? `${pending} decisions esperant feedback` : 'Sense feedback pendent';
+    : pending ? `${pending} decisions pendents de resposta` : 'Res de nou';
   el.setAttribute('aria-label', el.title);
   el.onclick = onClick;
 }

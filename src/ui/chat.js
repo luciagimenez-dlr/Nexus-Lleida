@@ -35,7 +35,7 @@ export function showChat({ ctx, opening, reply, judge, onDone }) {
       <p>${esc(PROFILE_LABEL[pid] ?? pid)} · ${esc(ctx.zoneName)}</p>
       ${citizen.bio ? `<p class="chat__bio">${esc(citizen.bio)}</p>` : ''}</div>
     </header>
-    <p class="chat__rules">Pregunta-li per què ho viu així${ctx.need ? ` (li importa: <b>${esc(ctx.need)}</b>)` : ''} i respon-li amb arguments del tema. Tens ${CHAT_MAX_EXCHANGES} torns. Un àrbitre puntuarà si respons a la seva necessitat: com a molt ±${CHAT_MAX_DELTA} punts per a aquest grup; parlar d'altres coses no suma.</p>
+    <p class="chat__rules">Tens ${CHAT_MAX_EXCHANGES} torns per parlar amb ${esc(name)}${ctx.need ? ` sobre el que li preocupa (<b>${esc(ctx.need)}</b>)` : ''}. Si l'escoltes i li dones respostes concretes, el seu grup ho notarà (fins a ±${CHAT_MAX_DELTA}). Canviar de tema no serveix.</p>
     <div class="chat__log" aria-live="polite"></div>
     <form class="chat__form">
       <input type="text" maxlength="${PLAYER_MAX_CHARS}" placeholder="El teu argument…" aria-label="El teu argument" required>
@@ -43,7 +43,7 @@ export function showChat({ ctx, opening, reply, judge, onDone }) {
     </form>
     <footer class="chat__foot">
       <span class="chat__count"></span>
-      <button type="button" class="chat__end">Acabar el debat</button>
+      <button type="button" class="chat__end">Acabar la conversa</button>
     </footer>`;
   document.body.append(dlg);
 
@@ -71,14 +71,14 @@ export function showChat({ ctx, opening, reply, judge, onDone }) {
     if (finished) return;
     finished = true;
     sync(true);
-    add('judge', '<p class="chat__wait">L\'àrbitre delibera…</p>');
+    add('judge', '<p class="chat__wait">Valorant la conversa…</p>');
     const res = await judge(history);
     log.lastElementChild.remove();
     add('judge', res.verdict
-      ? `<p><b>Veredicte</b> · tu ${res.verdict.scorePlayer}/10, ${esc(name)} ${res.verdict.scoreCitizen}/10${res.verdict.relevance != null ? ` · respons a la seva necessitat: ${res.verdict.relevance}/10` : ''}</p>
+      ? `<p><b>Com ha anat</b> · tu ${res.verdict.scorePlayer}/10, ${esc(name)} ${res.verdict.scoreCitizen}/10${res.verdict.relevance != null ? ` · has parlat del que li importa: ${res.verdict.relevance}/10` : ''}</p>
          <p>${esc(res.verdict.verdict)}</p>
          <p><span class="delta ${deltaCls(res.delta)}">${sign(res.delta)}</span> ${esc(PROFILE_LABEL[pid] ?? pid)} a ${esc(ctx.zoneName)} i a la ciutat</p>`
-      : '<p>L\'àrbitre no ha arribat a temps. El debat no canvia res.</p>');
+      : '<p>No s\'ha pogut valorar la conversa. No canvia res.</p>');
     form.hidden = true;
     end.textContent = 'Tornar';
     end.disabled = false;

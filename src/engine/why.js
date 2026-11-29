@@ -68,7 +68,7 @@ export function factorsOf(model, entry, sample) {
 export function surpriseOf(model, sample) {
   const br = model.curves[sample.code]?.[sample.branch];
   if (!br || br.prob >= SURPRISE_PROB) return null;
-  return { prob: br.prob, text: `Reacció poc habitual: només 1 de cada ${Math.round(1 / br.prob)} ho viu així` };
+  return { prob: br.prob, text: `Poc habitual: només 1 de cada ${Math.round(1 / br.prob)} ho viu així` };
 }
 
 // Reaction tag (curve branch) -> how the group takes it, for the offline reason.
@@ -83,7 +83,7 @@ export function fallbackWhy(verdict, need, tag) {
   if (verdict === 'no_afectat') return '';
   const how = TAG_TEXT[tag] ?? (verdict.includes('satisfet') ? 'ho veu bé' : verdict === 'indiferent' ? 'ni fu ni fa' : 'ho rep malament');
   const cap = how[0].toUpperCase() + how.slice(1);
-  return need ? `${cap}: la mesura toca de prop «${need}».` : `${cap}.`;
+  return need ? `${cap}: li toca «${need}».` : `${cap}.`;
 }
 
 // Rows for every group, affected first, from most satisfied to most harmed.

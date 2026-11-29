@@ -349,7 +349,6 @@ h3 { font-size: 16px; line-height: 1.25; font-weight: 500; }
   box-shadow: inset 0 0 0 4px var(--surface), inset 0 0 0 6px var(--segre);
   animation: stamp-hit 380ms 220ms var(--ease-out) both;
 }
-.stamp small { display: block; max-width: 92px; margin: 4px auto 0; font-size: 13px; font-weight: 500; line-height: 1.15; }
 @keyframes stamp-hit {
   0% { opacity: 0; transform: rotate(-4deg) scale(2.2); }
   70% { opacity: 1; transform: rotate(-12deg) scale(0.94); }
@@ -625,10 +624,6 @@ dialog::backdrop { background: var(--scrim); }
 .dv-off-line { margin: var(--s-sm) 0 0; font-size: 14px; color: var(--ink-muted); }
 .dv-calc { margin-top: var(--s-lg); }
 .dv-step { margin: 10px 0 0; font-size: 14px; }
-.ai-tag {
-  display: inline-block; padding: 0 6px; border-radius: var(--r-pill); background: var(--fruita-soft); color: var(--fruita-text);
-  font-family: var(--font-game); font-weight: 600; font-size: 11px; letter-spacing: 0.04em; vertical-align: 2px;
-}
 .bubble__name { font-weight: 400; color: var(--ink-muted); font-size: 13px; }
 
 /* ---------- Plan v3: situation events ---------- */
@@ -644,7 +639,6 @@ dialog::backdrop { background: var(--scrim); }
 .sit { width: 900px; }
 .sit__context { margin: var(--s-sm) auto 0; max-width: 640px; font-size: 16px; color: var(--ink); text-wrap: pretty; }
 .face__needs { font-size: 13px; }
-.sit__ai { margin: 0; font-size: 13px; color: var(--ink-muted); text-align: center; }
 .sit .debate__opts { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); text-align: left; }
 .sit__opt { cursor: default; justify-content: space-between; }
 .sit__opt:hover { transform: none; }
@@ -654,9 +648,6 @@ dialog::backdrop { background: var(--scrim); }
   margin-top: var(--s-md); border: 0; background: none; color: var(--ink-muted); font: inherit; font-size: 14px;
   text-decoration: underline; cursor: pointer;
 }
-.start__ai { list-style: none; margin: var(--s-lg) auto 0; padding: 0; max-width: 560px; text-align: left; font-size: 15px; color: var(--ink-muted); }
-.start__ai li { margin: 6px 0; }
-.start__ai .ai-tag { margin-right: 6px; }
 
 /* ---------- Plan v3 phase D: indicators and group lens ---------- */
 .indicators { list-style: none; margin: 0 0 var(--s-md); padding: 0 0 var(--s-sm) var(--s-sm); display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; border-bottom: 1px solid var(--line); }

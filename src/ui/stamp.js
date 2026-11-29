@@ -12,7 +12,7 @@ export function showStamp(stage, { title, tier, zone }) {
       <h2>${esc(title)}</h2>
       <p>${esc(zone)}</p>
       <p class="stamp-card__wait"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>El veïnat ho està comentant…</p>
-      <div class="stamp" aria-label="Decidit. No es pot desfer.">Decidit<small>sense marxa enrere</small></div>
+      <div class="stamp">Decidit</div>
     </div>`;
   stage.append(ov);
   return {

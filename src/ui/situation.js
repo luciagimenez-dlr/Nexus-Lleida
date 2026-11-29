@@ -34,7 +34,7 @@ export function showSituation({ model, state, situation, scene, onChoose, onLate
       <b>${esc(d.title)}</b>
       ${p ? `<label class="param"><span class="param__head"><span>${esc(p.label)}</span><b class="param__val">${p.default}${esc(p.unit)}</b></span>
         <input type="range" data-param="${id}" min="${p.min}" max="${p.max}" step="${p.step}" value="${p.default}"></label>` : ''}
-      <button class="btn-primary sit__pick" data-pick="${id}">Decidir això</button></div>`;
+      <button class="btn-primary sit__pick" data-pick="${id}">Triar aquesta</button></div>`;
   };
 
   const dlg = document.createElement('dialog');
@@ -48,12 +48,12 @@ export function showSituation({ model, state, situation, scene, onChoose, onLate
     </header>
     <div class="debate__faces debate__faces--${scene.speakers.length}">${scene.speakers.map(face).join('')}</div>
     <div class="debate__lines" aria-live="polite">${scene.lines.map(bubble).join('')}
-      ${scene.source === 'ai' ? '<p class="sit__ai"><span class="ai-tag">IA</span> Discussió escrita per IA a partir de les necessitats de cada grup.</p>' : ''}</div>
+</div>
     <section class="debate__choose" aria-labelledby="sit-q">
       <h3 id="sit-q">Què fas, alcalde?</h3>
-      <p class="debate__how">Cada opció afecta diferent cada grup. Després veuràs qui hi guanya, qui hi perd i per què.</p>
+      <p class="debate__how">Cap opció deixarà tothom content.</p>
       <div class="debate__opts">${situation.options.map(option).join('')}</div>
-      <button class="sit__later" type="button">Ara no, més tard</button>
+      <button class="sit__later" type="button">Més tard</button>
     </section>`;
   document.body.append(dlg);
 

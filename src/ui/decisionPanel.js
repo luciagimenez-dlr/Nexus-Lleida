@@ -37,7 +37,7 @@ export function renderDecisionPanel(el, props) {
       </label>` : ''}
       <p class="zone-pick${zone ? '' : ' zone-pick--empty'}">${ICON.pin}${zone ? `<span><b>${esc(zone.id)} · ${esc(zone.name)}</b></span>` : `<span>${hint || 'Fes clic a una zona del mapa.'}</span>`}</p>
       <button class="btn-primary decide" ${ready ? '' : 'disabled'}>${ICON.stamp}Decideix aquí</button>
-      <p class="confirm__note">${ready ? 'Un cop decidit, no es pot desfer.' : busy ? 'Escoltant el veïnat…' : '&nbsp;'}</p>
+      <p class="confirm__note">${ready ? '&nbsp;' : busy ? 'Escoltant el veïnat…' : '&nbsp;'}</p>
       <div class="last" aria-live="polite"></div>
     </div>`;
 

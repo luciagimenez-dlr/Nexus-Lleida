@@ -54,7 +54,7 @@ export function celebrateUnlock(stage, model, tier) {
         <div class="celebrate__card">
           <span class="celebrate__tier">${tier}</span>
           <h2 id="cel-t">Nou nivell: ${TIER_NAME[tier] ?? tier}</h2>
-          <p>Ja pots prendre decisions ${tier} (fins a ±${model.tiers[tier].S} per perfil).</p>
+          <p>Ara tens a mà decisions de més pes.</p>
           <button class="btn-primary celebrate__btn">Som-hi</button>
         </div>
       </div>`;
