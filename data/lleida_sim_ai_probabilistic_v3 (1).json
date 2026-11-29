@@ -136,7 +136,7 @@
       "ref": ["Arnstein1969", "Sampson1997_Science", "CocolaGant2018"]
     }
   },
-  "decisions_format": "{id, tier, sector, title, curves, kind, exposure, param?}",
+  "decisions_format": "{id, tier, sector, title, curves, kind, exposure, param?, theme}",
   "decisions": [
     {
       "id": "S1.01",
@@ -145,7 +145,8 @@
       "title": "Debatre la tolerància amb la doble fila comercial a l'Av. Prat de la Riba",
       "curves": "B00D0BEAA00A",
       "kind": "debat",
-      "exposure": { "P1": 0.4, "P4": 0.85, "P6": 0.5, "P7": 0.6, "P8": 0.8, "P9": 1.0, "P12": 0.9 }
+      "exposure": { "P4": 0.85, "P6": 0.5, "P7": 0.6, "P8": 0.8, "P9": 1.0, "P12": 0.9 },
+      "theme": "mobilitat"
     },
     {
       "id": "S1.02",
@@ -154,7 +155,8 @@
       "title": "Debatre la convivència i velocitat dels patinets elèctrics a les voreres",
       "curves": "AE0BCA0A00BE",
       "kind": "debat",
-      "exposure": { "P1": 1.0, "P2": 0.9, "P4": 0.5, "P5": 0.4, "P6": 0.85, "P8": 1.0, "P11": 0.6, "P12": 0.75 }
+      "exposure": { "P1": 1.0, "P2": 0.9, "P4": 0.5, "P6": 0.85, "P8": 1.0, "P11": 0.6, "P12": 0.75 },
+      "theme": "mobilitat"
     },
     {
       "id": "S1.03",
@@ -163,16 +165,18 @@
       "title": "Campanya de conducció cívica: respectar passos de vianants i límit 30 km/h",
       "curves": "FDED0FCFBEEE",
       "kind": "acció",
-      "exposure": { "P1": 0.9, "P2": 0.6, "P3": 0.5, "P4": 0.4, "P6": 0.95, "P7": 0.6, "P8": 1.0, "P9": 0.75, "P10": 0.6, "P11": 0.7, "P12": 0.9 }
+      "exposure": { "P1": 0.9, "P2": 0.6, "P3": 0.5, "P6": 0.95, "P7": 0.6, "P8": 1.0, "P9": 0.75, "P10": 0.6, "P11": 0.7, "P12": 0.9 },
+      "theme": "mobilitat"
     },
     {
       "id": "S1.04",
       "tier": "C1",
       "sector": "S1",
-      "title": "Assenyalar i reubicar bicicletes lligades a semàfors que obstrueixen rampes",
+      "title": "Retirar bicicletes lligades a semàfors i instal·lar aparcabicis als encreuaments",
       "curves": "BD0C0B0A000D",
       "kind": "acció",
-      "exposure": { "P1": 0.7, "P2": 0.6, "P4": 0.4, "P6": 0.65, "P8": 1.0, "P12": 0.85 }
+      "exposure": { "P1": 0.7, "P2": 0.6, "P6": 0.65, "P8": 1.0, "P12": 0.85 },
+      "theme": "mobilitat"
     },
     {
       "id": "S1.05",
@@ -181,26 +185,29 @@
       "title": "Organitzar un «Bicibús» escolar setmanal a Pardinyes i Balàfia",
       "curves": "DD0D0FCDCE0F",
       "kind": "acció",
-      "exposure": { "P1": 0.5, "P2": 0.4, "P4": 0.4, "P6": 1.0, "P7": 0.35, "P8": 0.4, "P9": 0.45, "P10": 0.5, "P12": 0.95 },
-      "param": { "label": "Dies/setmana", "min": 1, "max": 5, "step": 1, "default": 2 }
+      "exposure": { "P1": 0.5, "P6": 1.0, "P10": 0.5, "P12": 0.95 },
+      "param": { "label": "Dies/setmana", "min": 1, "max": 5, "step": 1, "default": 2 },
+      "theme": "mobilitat"
     },
     {
       "id": "S1.06",
       "tier": "C2",
       "sector": "S1",
-      "title": "Convocar una «Massa Crítica» ciclista reivindicativa a l'Av. Madrid",
+      "title": "Tallar l'Av. Madrid un diumenge al mes per a una bicicletada popular",
       "curves": "CE0CCDACA00F",
       "kind": "acció",
-      "exposure": { "P1": 0.4, "P2": 0.75, "P4": 0.6, "P5": 0.35, "P6": 0.5, "P7": 0.7, "P8": 0.4, "P9": 0.85, "P12": 1.0 }
+      "exposure": { "P2": 0.75, "P4": 0.6, "P6": 0.5, "P7": 0.7, "P9": 0.85, "P12": 1.0 },
+      "theme": "mobilitat"
     },
     {
       "id": "S1.07",
       "tier": "C2",
       "sector": "S1",
-      "title": "Xarxa veïnal de cotxe compartit per baixar de l'Horta al centre",
+      "title": "Llançar una plataforma municipal de cotxe compartit entre l'Horta i el centre",
       "curves": "EDDD0DFDDE0D",
       "kind": "acció",
-      "exposure": { "P1": 0.5, "P2": 0.65, "P3": 0.4, "P4": 0.45, "P6": 0.5, "P7": 1.0, "P8": 0.4, "P9": 0.4, "P10": 0.5, "P12": 0.4 }
+      "exposure": { "P1": 0.5, "P2": 0.65, "P6": 0.5, "P7": 1.0, "P10": 0.5 },
+      "theme": "mobilitat"
     },
     {
       "id": "S1.08",
@@ -209,7 +216,8 @@
       "title": "Instal·lar noves parades d'autobús al carril de circulació (plataforma)",
       "curves": "FEEEDEBFBFDC",
       "kind": "acció",
-      "exposure": { "P1": 0.95, "P2": 0.7, "P3": 0.6, "P4": 0.5, "P5": 0.4, "P6": 0.75, "P7": 0.65, "P8": 1.0, "P9": 0.85, "P10": 0.8, "P11": 0.4, "P12": 0.5 }
+      "exposure": { "P1": 0.95, "P2": 0.7, "P3": 0.6, "P4": 0.5, "P6": 0.75, "P7": 0.65, "P8": 1.0, "P9": 0.85, "P10": 0.8, "P12": 0.5 },
+      "theme": "mobilitat"
     },
     {
       "id": "S1.09",
@@ -218,7 +226,9 @@
       "title": "Instal·lar radars pedagògics i coixins berlinesos a la Zona Alta",
       "curves": "FDDDDFBEBDDE",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.5, "P3": 0.45, "P4": 0.45, "P5": 0.4, "P6": 0.9, "P7": 0.55, "P8": 0.65, "P9": 0.75, "P10": 0.4, "P11": 0.45, "P12": 0.85 }
+      "exposure": { "P1": 0.85, "P2": 0.5, "P6": 0.9, "P7": 0.55, "P8": 0.65, "P9": 0.75, "P12": 0.85 },
+      "param": { "label": "Carrers pacificats", "min": 5, "max": 25, "step": 5, "default": 10 },
+      "theme": "mobilitat"
     },
     {
       "id": "S1.10",
@@ -227,8 +237,9 @@
       "title": "Implantar bus nocturn gratuït de divendres a diumenge (UdL–Centre–barris)",
       "curves": "DFFDFDCE0E0D",
       "kind": "acció",
-      "exposure": { "P1": 0.35, "P2": 1.0, "P3": 0.95, "P4": 0.35, "P5": 0.85, "P6": 0.4, "P7": 0.35, "P8": 0.5, "P10": 0.7, "P12": 0.5 },
-      "param": { "label": "Freqüència (min)", "min": 15, "max": 60, "step": 15, "default": 30 }
+      "exposure": { "P2": 1.0, "P3": 0.95, "P5": 0.85, "P8": 0.5, "P10": 0.7, "P12": 0.5 },
+      "param": { "label": "Freqüència (min)", "min": 15, "max": 60, "step": 15, "default": 30 },
+      "theme": "mobilitat"
     },
     {
       "id": "S1.11",
@@ -237,8 +248,9 @@
       "title": "Prohibir la circulació de bicis i VMP a tot l'Eix Comercial amb sancions",
       "curves": "FACEDF0FB0DA",
       "kind": "acció",
-      "exposure": { "P1": 0.95, "P2": 0.9, "P4": 0.85, "P5": 0.5, "P6": 0.75, "P8": 0.95, "P9": 0.4, "P11": 0.4, "P12": 1.0 },
-      "param": { "label": "Multa (€)", "min": 50, "max": 200, "step": 25, "default": 100 }
+      "exposure": { "P1": 0.95, "P2": 0.9, "P4": 0.85, "P5": 0.5, "P6": 0.75, "P8": 0.95, "P12": 1.0 },
+      "param": { "label": "Multa (€)", "min": 50, "max": 200, "step": 25, "default": 100 },
+      "theme": "mobilitat"
     },
     {
       "id": "S1.12",
@@ -247,8 +259,9 @@
       "title": "Activar Zona de Baixes Emissions (ZBE) estricta al centre urbà",
       "curves": "EDCXCFABABDE",
       "kind": "acció",
-      "exposure": { "P1": 0.7, "P2": 0.65, "P3": 0.45, "P4": 0.9, "P5": 0.6, "P6": 0.75, "P7": 1.0, "P8": 0.55, "P9": 0.95, "P10": 0.75, "P11": 0.4, "P12": 0.85 },
-      "param": { "label": "Autoritzacions anuals", "min": 0, "max": 24, "step": 6, "default": 6 }
+      "exposure": { "P1": 0.7, "P2": 0.65, "P4": 0.9, "P5": 0.6, "P6": 0.75, "P7": 1.0, "P8": 0.55, "P9": 0.95, "P10": 0.75, "P12": 0.85 },
+      "param": { "label": "Autoritzacions anuals", "min": 0, "max": 24, "step": 6, "default": 6 },
+      "theme": "mobilitat"
     },
     {
       "id": "S1.13",
@@ -257,8 +270,9 @@
       "title": "Construir xarxa troncal de carrils bici segregats reduint carrils de cotxe",
       "curves": "EFEXCEAEBDDF",
       "kind": "acció",
-      "exposure": { "P1": 0.55, "P2": 0.85, "P3": 0.4, "P4": 0.85, "P5": 0.5, "P6": 0.7, "P7": 0.8, "P8": 0.65, "P9": 0.9, "P10": 0.5, "P11": 0.4, "P12": 1.0 },
-      "param": { "label": "Quilòmetres de xarxa", "min": 5, "max": 25, "step": 5, "default": 12 }
+      "exposure": { "P1": 0.55, "P2": 0.85, "P4": 0.85, "P5": 0.5, "P6": 0.7, "P7": 0.8, "P8": 0.65, "P9": 0.9, "P10": 0.5, "P12": 1.0 },
+      "param": { "label": "Quilòmetres de xarxa", "min": 5, "max": 25, "step": 5, "default": 10 },
+      "theme": "mobilitat"
     },
     {
       "id": "S1.14",
@@ -267,8 +281,9 @@
       "title": "Crear 3 aparcaments dissuasius gratuïts a les entrades amb bus llançadora",
       "curves": "EEEFEFFEEEDE",
       "kind": "acció",
-      "exposure": { "P1": 0.6, "P2": 0.65, "P3": 0.5, "P4": 0.9, "P5": 0.7, "P6": 0.7, "P7": 1.0, "P8": 0.65, "P9": 0.75, "P10": 0.65, "P11": 0.4, "P12": 0.65 },
-      "param": { "label": "Places totals", "min": 300, "max": 1500, "step": 300, "default": 900 }
+      "exposure": { "P1": 0.6, "P2": 0.65, "P3": 0.5, "P4": 0.9, "P5": 0.7, "P6": 0.7, "P7": 1.0, "P8": 0.65, "P9": 0.75, "P10": 0.65, "P12": 0.65 },
+      "param": { "label": "Places totals", "min": 300, "max": 1500, "step": 300, "default": 900 },
+      "theme": "mobilitat"
     },
     {
       "id": "S1.15",
@@ -277,7 +292,8 @@
       "title": "Vianantitzar integralment la Rambla de Ferran i l'Av. Blondel",
       "curves": "FEEXFFAFAEEE",
       "kind": "acció",
-      "exposure": { "P1": 0.9, "P2": 0.75, "P3": 0.5, "P4": 0.95, "P5": 0.85, "P6": 0.85, "P7": 0.8, "P8": 0.9, "P9": 0.95, "P10": 0.6, "P11": 0.6, "P12": 0.85 }
+      "exposure": { "P1": 0.9, "P2": 0.75, "P3": 0.5, "P4": 0.95, "P5": 0.85, "P6": 0.85, "P7": 0.8, "P8": 0.9, "P9": 0.95, "P10": 0.6, "P11": 0.6, "P12": 0.85 },
+      "theme": "mobilitat"
     },
     {
       "id": "S2.01",
@@ -286,7 +302,8 @@
       "title": "Debatre l'incivisme amb les defecacions canines a les voreres de Pardinyes",
       "curves": "A0CABA0ACBBB",
       "kind": "debat",
-      "exposure": { "P1": 0.9, "P3": 0.4, "P4": 0.65, "P5": 0.55, "P6": 0.9, "P8": 1.0, "P10": 0.5, "P11": 0.95, "P12": 0.35 }
+      "exposure": { "P1": 0.9, "P4": 0.65, "P5": 0.55, "P6": 0.9, "P8": 1.0, "P10": 0.5, "P11": 0.95 },
+      "theme": "civisme"
     },
     {
       "id": "S2.02",
@@ -295,34 +312,38 @@
       "title": "Debatre els grafitis i signatures (tags) a les persianes del Carrer Major",
       "curves": "BEBAAB000C00",
       "kind": "debat",
-      "exposure": { "P1": 0.65, "P2": 0.75, "P3": 0.35, "P4": 1.0, "P5": 0.7, "P6": 0.45, "P10": 0.55 }
+      "exposure": { "P1": 0.65, "P2": 0.75, "P4": 1.0, "P5": 0.7, "P10": 0.55 },
+      "theme": "civisme"
     },
     {
       "id": "S2.03",
       "tier": "C1",
       "sector": "S2",
-      "title": "Campanya veïnal contra l'abandonament de bosses d'escombraries fora del contenidor",
+      "title": "Campanya municipal amb inspectors contra les bosses deixades fora del contenidor",
       "curves": "ACBAAA0ABBBB",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.4, "P4": 0.75, "P5": 0.8, "P6": 0.75, "P8": 0.85, "P10": 0.85, "P11": 0.55, "P12": 0.35 }
+      "exposure": { "P1": 0.85, "P4": 0.75, "P5": 0.8, "P6": 0.75, "P8": 0.85, "P10": 0.85, "P11": 0.55 },
+      "theme": "civisme"
     },
     {
       "id": "S2.04",
       "tier": "C1",
       "sector": "S2",
-      "title": "Iniciativa ciutadana per mantenir els Camps Elisis lliures de burilles i envasos",
+      "title": "Reforçar papereres i cendrers als Camps Elisis amb campanya contra burilles i envasos",
       "curves": "BC0C0ACB0BA0",
       "kind": "acció",
-      "exposure": { "P1": 0.7, "P2": 0.65, "P4": 0.35, "P6": 0.9, "P7": 0.4, "P8": 0.55, "P10": 0.5, "P11": 0.95 }
+      "exposure": { "P1": 0.7, "P2": 0.65, "P6": 0.9, "P8": 0.55, "P10": 0.5, "P11": 0.95 },
+      "theme": "neteja"
     },
     {
       "id": "S2.05",
       "tier": "C2",
       "sector": "S2",
-      "title": "Organitzar jornada veïnal de neteja de la canalització del riu Segre",
+      "title": "Organitzar una jornada municipal de neteja de la llera del Segre amb voluntaris",
       "curves": "EFDEDFEE0EFF",
       "kind": "acció",
-      "exposure": { "P1": 0.55, "P2": 0.75, "P3": 0.35, "P4": 0.4, "P5": 0.35, "P6": 0.75, "P7": 0.65, "P8": 0.45, "P10": 0.65, "P11": 0.95, "P12": 0.85 }
+      "exposure": { "P1": 0.55, "P2": 0.75, "P6": 0.75, "P7": 0.65, "P10": 0.65, "P11": 0.95, "P12": 0.85 },
+      "theme": "neteja"
     },
     {
       "id": "S2.06",
@@ -331,16 +352,18 @@
       "title": "Impulsar murals d'art urbà consensuats amb botiguers al Barri Antic",
       "curves": "EFEFEF0D0FDD",
       "kind": "acció",
-      "exposure": { "P1": 0.6, "P2": 0.85, "P3": 0.45, "P4": 0.95, "P5": 0.75, "P6": 0.55, "P8": 0.4, "P10": 0.9, "P11": 0.35, "P12": 0.45 }
+      "exposure": { "P1": 0.6, "P2": 0.85, "P4": 0.95, "P5": 0.75, "P6": 0.55, "P10": 0.9 },
+      "theme": "cultura"
     },
     {
       "id": "S2.07",
       "tier": "C2",
       "sector": "S2",
-      "title": "Campanya ciutadana «Carrer Net» repartint cendrers portàtils i ampolles d'aigua",
+      "title": "Campanya «Carrer Net» repartint cendrers portàtils i bosses per a excrements",
       "curves": "EEDFEF0E0EED",
       "kind": "acció",
-      "exposure": { "P1": 0.7, "P2": 0.6, "P3": 0.4, "P4": 0.75, "P5": 0.75, "P6": 0.7, "P8": 0.55, "P10": 0.65, "P11": 0.9, "P12": 0.4 }
+      "exposure": { "P1": 0.7, "P2": 0.6, "P4": 0.75, "P5": 0.75, "P6": 0.7, "P8": 0.55, "P10": 0.65, "P11": 0.9 },
+      "theme": "neteja"
     },
     {
       "id": "S2.08",
@@ -349,8 +372,9 @@
       "title": "Instal·lar lavabos públics autorentables i accessibles a les places",
       "curves": "FEEECFEFFFDE",
       "kind": "acció",
-      "exposure": { "P1": 1.0, "P2": 0.65, "P3": 0.75, "P4": 0.6, "P5": 0.5, "P6": 0.9, "P7": 0.4, "P8": 1.0, "P9": 0.75, "P10": 0.95, "P11": 0.65, "P12": 0.5 },
-      "param": { "label": "Unitats instal·lades", "min": 5, "max": 25, "step": 5, "default": 15 }
+      "exposure": { "P1": 1.0, "P2": 0.65, "P3": 0.75, "P4": 0.6, "P5": 0.5, "P6": 0.9, "P8": 1.0, "P9": 0.75, "P10": 0.95, "P11": 0.65, "P12": 0.5 },
+      "param": { "label": "Unitats instal·lades", "min": 5, "max": 25, "step": 5, "default": 15 },
+      "theme": "neteja"
     },
     {
       "id": "S2.09",
@@ -359,8 +383,9 @@
       "title": "Reforçar el servei de neteja amb aigua a pressió a primera hora del matí",
       "curves": "BCBFFB0EDCED",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.45, "P3": 0.9, "P4": 0.8, "P5": 0.75, "P6": 0.65, "P8": 0.6, "P9": 0.4, "P10": 0.7, "P11": 0.6, "P12": 0.45 },
-      "param": { "label": "Hora d'inici", "min": 5, "max": 8, "step": 1, "default": 6 }
+      "exposure": { "P1": 0.85, "P3": 0.9, "P4": 0.8, "P5": 0.75, "P6": 0.65, "P8": 0.6, "P10": 0.7, "P11": 0.6 },
+      "param": { "label": "Hora d'inici", "min": 5, "max": 8, "step": 1, "default": 6 },
+      "theme": "neteja"
     },
     {
       "id": "S2.10",
@@ -369,8 +394,9 @@
       "title": "Habilitar «Murs Lliures» legals per a grafits a Cappont i polígons",
       "curves": "DFDFED000E0D",
       "kind": "acció",
-      "exposure": { "P1": 0.45, "P2": 0.95, "P3": 0.35, "P4": 0.7, "P5": 0.45, "P6": 0.5, "P10": 0.65, "P12": 0.4 },
-      "param": { "label": "Nombre de murs", "min": 2, "max": 10, "step": 2, "default": 5 }
+      "exposure": { "P2": 0.95, "P4": 0.7, "P6": 0.5, "P10": 0.65 },
+      "param": { "label": "Nombre de murs", "min": 2, "max": 10, "step": 2, "default": 6 },
+      "theme": "cultura"
     },
     {
       "id": "S2.11",
@@ -379,7 +405,8 @@
       "title": "Provar retirada parcial de papereres als parcs (model residu zero autoresponsable)",
       "curves": "ABCBBACBCAAC",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.45, "P3": 0.35, "P4": 0.4, "P5": 0.4, "P6": 0.85, "P7": 0.45, "P8": 0.6, "P9": 0.35, "P10": 0.55, "P11": 1.0, "P12": 0.4 }
+      "exposure": { "P1": 0.75, "P6": 0.85, "P8": 0.6, "P10": 0.55, "P11": 1.0 },
+      "theme": "neteja"
     },
     {
       "id": "S2.12",
@@ -388,7 +415,8 @@
       "title": "Implantar recollida de residus porta a porta als barris residencials",
       "curves": "BBBBAXCACBDD",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.55, "P3": 0.5, "P4": 0.8, "P5": 0.95, "P6": 0.85, "P7": 0.5, "P8": 0.8, "P9": 0.45, "P10": 0.8, "P11": 0.55, "P12": 0.4 }
+      "exposure": { "P1": 0.85, "P2": 0.55, "P3": 0.5, "P4": 0.8, "P5": 0.95, "P6": 0.85, "P7": 0.5, "P8": 0.8, "P10": 0.8, "P11": 0.55 },
+      "theme": "neteja"
     },
     {
       "id": "S2.13",
@@ -397,7 +425,8 @@
       "title": "Soterrar o renovar amb illes intel·ligents els contenidors del Centre i Eix",
       "curves": "FDEFFFDFEEEE",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.45, "P3": 0.4, "P4": 0.95, "P5": 0.85, "P6": 0.7, "P7": 0.35, "P8": 0.95, "P9": 0.5, "P10": 0.75, "P11": 0.5, "P12": 0.4 }
+      "exposure": { "P1": 0.85, "P4": 0.95, "P5": 0.85, "P6": 0.7, "P8": 0.95, "P9": 0.5, "P10": 0.75, "P11": 0.5 },
+      "theme": "neteja"
     },
     {
       "id": "S2.14",
@@ -406,8 +435,9 @@
       "title": "Crear taxa municipal de residus variable per generació (contenidor tancat amb targeta)",
       "curves": "BCCBAXBB0A0D",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.5, "P3": 0.4, "P4": 0.85, "P5": 0.95, "P6": 0.8, "P7": 0.5, "P8": 0.55, "P10": 0.9, "P12": 0.35 },
-      "param": { "label": "Bonificació reciclatge (%)", "min": 10, "max": 40, "step": 10, "default": 20 }
+      "exposure": { "P1": 0.75, "P2": 0.5, "P4": 0.85, "P5": 0.95, "P6": 0.8, "P7": 0.5, "P8": 0.55, "P10": 0.9 },
+      "param": { "label": "Bonificació reciclatge (%)", "min": 10, "max": 40, "step": 10, "default": 20 },
+      "theme": "fiscalitat"
     },
     {
       "id": "S2.15",
@@ -416,7 +446,8 @@
       "title": "Pla de xoc de renovació integral de paviment antilliscant i clavegueram",
       "curves": "FDEEEFDFEEEE",
       "kind": "acció",
-      "exposure": { "P1": 0.95, "P2": 0.4, "P3": 0.45, "P4": 0.75, "P5": 0.65, "P6": 0.75, "P7": 0.4, "P8": 1.0, "P9": 0.5, "P10": 0.8, "P11": 0.55, "P12": 0.75 }
+      "exposure": { "P1": 0.95, "P4": 0.75, "P5": 0.65, "P6": 0.75, "P8": 1.0, "P9": 0.5, "P10": 0.8, "P11": 0.55, "P12": 0.75 },
+      "theme": "neteja"
     },
     {
       "id": "S3.01",
@@ -425,7 +456,8 @@
       "title": "Debatre el descans nocturn i l'ús d'altaveus portàtils a les places",
       "curves": "AEB0CA0B0AB0",
       "kind": "debat",
-      "exposure": { "P1": 0.95, "P2": 0.85, "P3": 0.9, "P5": 0.5, "P6": 0.8, "P8": 0.4, "P10": 0.75, "P11": 0.35 }
+      "exposure": { "P1": 0.95, "P2": 0.85, "P3": 0.9, "P5": 0.5, "P6": 0.8, "P10": 0.75 },
+      "theme": "soroll"
     },
     {
       "id": "S3.02",
@@ -434,7 +466,8 @@
       "title": "Actuacions de música acústica al carrer en horari regulat a la Plaça Paeria",
       "curves": "EFEEFEDE0E0D",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.8, "P3": 0.45, "P4": 0.7, "P5": 0.75, "P6": 0.65, "P7": 0.35, "P8": 0.45, "P10": 0.55, "P12": 0.35 }
+      "exposure": { "P1": 0.75, "P2": 0.8, "P4": 0.7, "P5": 0.75, "P6": 0.65, "P10": 0.55 },
+      "theme": "cultura"
     },
     {
       "id": "S3.03",
@@ -443,16 +476,18 @@
       "title": "Pacte de bones pràctiques amb locals per recollir terrasses en silenci a la nit",
       "curves": "ADB0BA0B0BC0",
       "kind": "acció",
-      "exposure": { "P1": 0.95, "P2": 0.45, "P3": 0.95, "P5": 0.9, "P6": 0.8, "P8": 0.4, "P10": 0.75, "P11": 0.4 }
+      "exposure": { "P1": 0.95, "P3": 0.95, "P5": 0.9, "P6": 0.8, "P10": 0.75 },
+      "theme": "soroll"
     },
     {
       "id": "S3.04",
       "tier": "C1",
       "sector": "S3",
-      "title": "Participar com a voluntari en la Fira de Titelles de Lleida",
+      "title": "Ampliar la Fira de Titelles de Lleida amb espectacles gratuïts als barris",
       "curves": "EEDFFFEE0F0D",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.7, "P3": 0.4, "P4": 0.75, "P5": 0.8, "P6": 0.95, "P7": 0.4, "P8": 0.55, "P10": 0.75, "P12": 0.35 }
+      "exposure": { "P1": 0.75, "P2": 0.7, "P4": 0.75, "P5": 0.8, "P6": 0.95, "P8": 0.55, "P10": 0.75 },
+      "theme": "cultura"
     },
     {
       "id": "S3.05",
@@ -461,7 +496,8 @@
       "title": "Organitzar un cinema a la fresca gratuït en una plaça de la Mariola",
       "curves": "EFEDEFDE0F0D",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.8, "P3": 0.45, "P4": 0.4, "P5": 0.45, "P6": 0.85, "P7": 0.35, "P8": 0.5, "P10": 1.0, "P12": 0.35 }
+      "exposure": { "P1": 0.75, "P2": 0.8, "P6": 0.85, "P8": 0.5, "P10": 1.0 },
+      "theme": "cultura"
     },
     {
       "id": "S3.06",
@@ -470,16 +506,18 @@
       "title": "Debatre alternatives d'oci nocturn juvenil davant els botellots a Cappont",
       "curves": "AFBCAA0BCBAC",
       "kind": "debat",
-      "exposure": { "P1": 0.8, "P2": 1.0, "P3": 0.85, "P4": 0.45, "P5": 0.7, "P6": 0.8, "P8": 0.35, "P9": 0.4, "P10": 0.65, "P11": 0.5, "P12": 0.4 }
+      "exposure": { "P1": 0.8, "P2": 1.0, "P3": 0.85, "P5": 0.7, "P6": 0.8, "P10": 0.65, "P11": 0.5 },
+      "theme": "joventut"
     },
     {
       "id": "S3.07",
       "tier": "C2",
       "sector": "S3",
-      "title": "Creació d'una colla cultural i gegantera intergeneracional de barri",
+      "title": "Subvencionar una colla cultural i gegantera intergeneracional de barri",
       "curves": "FEDEEFEE0FCD",
       "kind": "acció",
-      "exposure": { "P1": 0.9, "P2": 0.65, "P3": 0.35, "P4": 0.5, "P5": 0.55, "P6": 0.85, "P7": 0.45, "P8": 0.5, "P10": 0.85, "P11": 0.35, "P12": 0.35 }
+      "exposure": { "P1": 0.9, "P2": 0.65, "P4": 0.5, "P5": 0.55, "P6": 0.85, "P8": 0.5, "P10": 0.85 },
+      "theme": "cultura"
     },
     {
       "id": "S3.08",
@@ -488,7 +526,8 @@
       "title": "Programar concerts de petit format els divendres a places cèntriques",
       "curves": "BFEEFXDCCECD",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.9, "P3": 0.65, "P4": 0.8, "P5": 0.95, "P6": 0.6, "P7": 0.35, "P8": 0.45, "P9": 0.35, "P10": 0.6, "P11": 0.35, "P12": 0.4 }
+      "exposure": { "P1": 0.75, "P2": 0.9, "P3": 0.65, "P4": 0.8, "P5": 0.95, "P6": 0.6, "P10": 0.6 },
+      "theme": "oci"
     },
     {
       "id": "S3.09",
@@ -497,8 +536,9 @@
       "title": "Regular l'horari de tancament de les terrasses de restauració",
       "curves": "FAACAF0E0CD0",
       "kind": "acció",
-      "exposure": { "P1": 0.95, "P2": 0.8, "P3": 0.9, "P4": 0.45, "P5": 1.0, "P6": 0.75, "P8": 0.45, "P10": 0.7, "P11": 0.4 },
-      "param": { "label": "Hora tancament (h)", "min": 22, "max": 2, "step": 1, "default": 23 }
+      "exposure": { "P1": 0.95, "P2": 0.8, "P3": 0.9, "P5": 1.0, "P6": 0.75, "P10": 0.7 },
+      "param": { "label": "Hora tancament (h)", "min": 22, "max": 24, "step": 1, "default": 23 },
+      "theme": "oci"
     },
     {
       "id": "S3.10",
@@ -507,8 +547,9 @@
       "title": "Instal·lar sonòmetres amb avís i sanció als carrers d'oci nocturn",
       "curves": "FBCDAF0D0DD0",
       "kind": "acció",
-      "exposure": { "P1": 0.9, "P2": 0.7, "P3": 0.95, "P4": 0.45, "P5": 1.0, "P6": 0.75, "P8": 0.4, "P10": 0.7, "P11": 0.4 },
-      "param": { "label": "Llindar nocturn (dB)", "min": 50, "max": 65, "step": 5, "default": 55 }
+      "exposure": { "P1": 0.9, "P2": 0.7, "P3": 0.95, "P5": 1.0, "P6": 0.75, "P10": 0.7 },
+      "param": { "label": "Llindar nocturn (dB)", "min": 50, "max": 65, "step": 5, "default": 55 },
+      "theme": "soroll"
     },
     {
       "id": "S3.11",
@@ -517,8 +558,9 @@
       "title": "Subvencionar l'insonorització de locals i finestres veïnals a la Zona Alta",
       "curves": "FEEDFF0E0DD0",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.45, "P3": 0.95, "P4": 0.4, "P5": 0.95, "P6": 0.75, "P8": 0.4, "P10": 0.65, "P11": 0.35 },
-      "param": { "label": "Subvenció (%)", "min": 30, "max": 80, "step": 10, "default": 50 }
+      "exposure": { "P1": 0.85, "P3": 0.95, "P5": 0.95, "P6": 0.75, "P10": 0.65 },
+      "param": { "label": "Subvenció (%)", "min": 30, "max": 80, "step": 10, "default": 50 },
+      "theme": "soroll"
     },
     {
       "id": "S3.12",
@@ -527,8 +569,9 @@
       "title": "Autoritzar un festival musical de cap de setmana als Camps Elisis",
       "curves": "AFXFFACBBCAE",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 1.0, "P3": 0.8, "P4": 0.75, "P5": 0.9, "P6": 0.65, "P7": 0.35, "P8": 0.45, "P9": 0.4, "P10": 0.55, "P11": 0.85, "P12": 0.45 },
-      "param": { "label": "Durada (dies)", "min": 1, "max": 3, "step": 1, "default": 2 }
+      "exposure": { "P1": 0.75, "P2": 1.0, "P3": 0.8, "P4": 0.75, "P5": 0.9, "P6": 0.65, "P10": 0.55, "P11": 0.85 },
+      "param": { "label": "Durada (dies)", "min": 1, "max": 3, "step": 1, "default": 2 },
+      "theme": "oci"
     },
     {
       "id": "S3.13",
@@ -537,7 +580,8 @@
       "title": "Incentivar trasllat de discoteques de gran aforament a zones industrials perifèriques",
       "curves": "FAACAFBDDCDB",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.95, "P3": 0.95, "P4": 0.4, "P5": 0.9, "P6": 0.75, "P7": 0.45, "P8": 0.4, "P9": 0.55, "P10": 0.65, "P11": 0.35, "P12": 0.5 }
+      "exposure": { "P1": 0.85, "P2": 0.95, "P3": 0.95, "P5": 0.9, "P6": 0.75, "P9": 0.55, "P10": 0.65, "P12": 0.5 },
+      "theme": "oci"
     },
     {
       "id": "S3.14",
@@ -546,7 +590,8 @@
       "title": "Crear Centre Cultural i d'Arts Joves amb horari ampliat a l'antiga Estació/Silo",
       "curves": "DFEEEEDEDF0E",
       "kind": "acció",
-      "exposure": { "P1": 0.5, "P2": 1.0, "P3": 0.65, "P4": 0.5, "P5": 0.6, "P6": 0.75, "P7": 0.35, "P8": 0.55, "P9": 0.35, "P10": 0.85, "P12": 0.55 }
+      "exposure": { "P1": 0.5, "P2": 1.0, "P3": 0.65, "P4": 0.5, "P5": 0.6, "P6": 0.75, "P8": 0.55, "P10": 0.85, "P12": 0.55 },
+      "theme": "cultura"
     },
     {
       "id": "S3.15",
@@ -555,16 +600,19 @@
       "title": "Declarar Zona Acústicament Tensionada (ZAT) el centre (moratòria noves llicències)",
       "curves": "FAABAFCDDCDC",
       "kind": "acció",
-      "exposure": { "P1": 0.95, "P2": 0.75, "P3": 0.9, "P4": 0.55, "P5": 1.0, "P6": 0.75, "P7": 0.35, "P8": 0.45, "P9": 0.4, "P10": 0.75, "P11": 0.35, "P12": 0.35 }
+      "exposure": { "P1": 0.95, "P2": 0.75, "P3": 0.9, "P4": 0.55, "P5": 1.0, "P6": 0.75, "P10": 0.75 },
+      "param": { "label": "Durada moratòria (anys)", "min": 1, "max": 4, "step": 1, "default": 2 },
+      "theme": "soroll"
     },
     {
       "id": "S4.01",
       "tier": "C1",
       "sector": "S4",
-      "title": "Xarxa veïnal d'acompanyament i orientació per a infants i nouvinguts",
+      "title": "Programa municipal d'acollida i acompanyament per a infants i famílies nouvingudes",
       "curves": "EEEEDFDE0E0D",
       "kind": "acció",
-      "exposure": { "P1": 0.7, "P2": 0.5, "P3": 0.35, "P4": 0.5, "P5": 0.4, "P6": 0.95, "P7": 0.35, "P8": 0.65, "P10": 0.9, "P12": 0.35 }
+      "exposure": { "P1": 0.7, "P2": 0.5, "P4": 0.5, "P6": 0.95, "P8": 0.65, "P10": 0.9 },
+      "theme": "educació"
     },
     {
       "id": "S4.02",
@@ -573,16 +621,18 @@
       "title": "Debatre el vandalisme al mobiliari urbà i als parcs infantils dels barris",
       "curves": "ABBBBA0A0AB0",
       "kind": "debat",
-      "exposure": { "P1": 0.8, "P2": 0.55, "P3": 0.35, "P4": 0.5, "P5": 0.4, "P6": 1.0, "P8": 0.65, "P10": 0.85, "P11": 0.55 }
+      "exposure": { "P1": 0.8, "P2": 0.55, "P4": 0.5, "P6": 1.0, "P8": 0.65, "P10": 0.85, "P11": 0.55 },
+      "theme": "civisme"
     },
     {
       "id": "S4.03",
       "tier": "C1",
       "sector": "S4",
-      "title": "Apuntar-se de mentor voluntari per fer reforç escolar a la Mariola",
+      "title": "Programa municipal de reforç escolar gratuït amb mentors voluntaris a la Mariola",
       "curves": "EFED0F0E0F00",
       "kind": "acció",
-      "exposure": { "P1": 0.6, "P2": 0.75, "P3": 0.35, "P4": 0.35, "P6": 0.9, "P8": 0.5, "P10": 1.0 }
+      "exposure": { "P1": 0.6, "P2": 0.75, "P6": 0.9, "P8": 0.5, "P10": 1.0 },
+      "theme": "educació"
     },
     {
       "id": "S4.04",
@@ -591,7 +641,8 @@
       "title": "Debatre la verificació de rumors i notícies alarmistes als grups veïnals",
       "curves": "ABAABABBBA00",
       "kind": "debat",
-      "exposure": { "P1": 0.8, "P2": 0.5, "P3": 0.55, "P4": 0.6, "P5": 0.45, "P6": 0.75, "P7": 0.4, "P8": 0.45, "P9": 0.4, "P10": 0.9 }
+      "exposure": { "P1": 0.8, "P2": 0.5, "P3": 0.55, "P4": 0.6, "P6": 0.75, "P10": 0.9 },
+      "theme": "participació"
     },
     {
       "id": "S4.05",
@@ -600,7 +651,8 @@
       "title": "Organitzar un torneig esportiu intercultural gratuït entre instituts",
       "curves": "DFEDDFDE0F0E",
       "kind": "acció",
-      "exposure": { "P1": 0.45, "P2": 0.95, "P3": 0.35, "P4": 0.4, "P5": 0.4, "P6": 0.85, "P7": 0.35, "P8": 0.5, "P10": 0.95, "P12": 0.45 }
+      "exposure": { "P2": 0.95, "P6": 0.85, "P8": 0.5, "P10": 0.95 },
+      "theme": "joventut"
     },
     {
       "id": "S4.06",
@@ -609,7 +661,8 @@
       "title": "Crear una biblioteca comunitària d'intercanvi de llibres a una plaça",
       "curves": "FEDDDFDE0F0D",
       "kind": "acció",
-      "exposure": { "P1": 0.8, "P2": 0.65, "P3": 0.35, "P4": 0.55, "P5": 0.4, "P6": 0.85, "P7": 0.35, "P8": 0.55, "P10": 0.8, "P12": 0.35 }
+      "exposure": { "P1": 0.8, "P2": 0.65, "P4": 0.55, "P6": 0.85, "P8": 0.55, "P10": 0.8 },
+      "theme": "educació"
     },
     {
       "id": "S4.07",
@@ -618,7 +671,8 @@
       "title": "Tallers pràctics de seguretat viària per a joves usuaris de patinets i bicis",
       "curves": "FEDEDFDFEDDF",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.9, "P3": 0.4, "P4": 0.45, "P5": 0.4, "P6": 0.85, "P7": 0.4, "P8": 0.8, "P9": 0.65, "P10": 0.6, "P11": 0.45, "P12": 0.95 }
+      "exposure": { "P1": 0.75, "P2": 0.9, "P6": 0.85, "P8": 0.8, "P9": 0.65, "P10": 0.6, "P12": 0.95 },
+      "theme": "mobilitat"
     },
     {
       "id": "S4.08",
@@ -627,7 +681,8 @@
       "title": "Obrir els patis d'escoles públiques fora d'horari escolar i caps de setmana",
       "curves": "CFDD0FDE0FCD",
       "kind": "acció",
-      "exposure": { "P1": 0.55, "P2": 0.8, "P3": 0.4, "P4": 0.35, "P6": 1.0, "P7": 0.35, "P8": 0.55, "P10": 0.95, "P11": 0.45, "P12": 0.45 }
+      "exposure": { "P1": 0.55, "P2": 0.8, "P6": 1.0, "P8": 0.55, "P10": 0.95 },
+      "theme": "educació"
     },
     {
       "id": "S4.09",
@@ -636,8 +691,9 @@
       "title": "Ampliar l'horari nocturn de les biblioteques municipals en època d'exàmens",
       "curves": "DFEDDEDE0F0D",
       "kind": "acció",
-      "exposure": { "P1": 0.4, "P2": 1.0, "P3": 0.55, "P4": 0.4, "P5": 0.4, "P6": 0.65, "P7": 0.35, "P8": 0.45, "P10": 0.85, "P12": 0.45 },
-      "param": { "label": "Hora tancament (h)", "min": 22, "max": 2, "step": 1, "default": 24 }
+      "exposure": { "P2": 1.0, "P3": 0.55, "P6": 0.65, "P10": 0.85 },
+      "param": { "label": "Hora tancament (h)", "min": 21, "max": 24, "step": 1, "default": 23 },
+      "theme": "educació"
     },
     {
       "id": "S4.10",
@@ -646,7 +702,8 @@
       "title": "Substituir multes per incivisme juvenil per treballs en benefici de la comunitat",
       "curves": "EEDEDEDD0FDD",
       "kind": "acció",
-      "exposure": { "P1": 0.7, "P2": 0.95, "P3": 0.4, "P4": 0.6, "P5": 0.55, "P6": 0.8, "P7": 0.4, "P8": 0.5, "P10": 0.9, "P11": 0.5, "P12": 0.4 }
+      "exposure": { "P1": 0.7, "P2": 0.95, "P4": 0.6, "P5": 0.55, "P6": 0.8, "P8": 0.5, "P10": 0.9, "P11": 0.5 },
+      "theme": "civisme"
     },
     {
       "id": "S4.11",
@@ -655,8 +712,9 @@
       "title": "Desplegar agents cívics i educadors de carrer sense potestat sancionadora",
       "curves": "XFEDEX0DDFDD",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.7, "P3": 0.5, "P4": 0.65, "P5": 0.65, "P6": 0.75, "P8": 0.6, "P9": 0.45, "P10": 0.9, "P11": 0.65, "P12": 0.55 },
-      "param": { "label": "Agents desplegats", "min": 15, "max": 60, "step": 15, "default": 30 }
+      "exposure": { "P1": 0.75, "P2": 0.7, "P3": 0.5, "P4": 0.65, "P5": 0.65, "P6": 0.75, "P8": 0.6, "P10": 0.9, "P11": 0.65, "P12": 0.55 },
+      "param": { "label": "Agents desplegats", "min": 15, "max": 60, "step": 15, "default": 30 },
+      "theme": "civisme"
     },
     {
       "id": "S4.12",
@@ -665,7 +723,8 @@
       "title": "Pla «Camins Escolars Segurs» pacificant l'entorn de les escoles",
       "curves": "FEDEDFBFBFDF",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.5, "P3": 0.35, "P4": 0.55, "P5": 0.45, "P6": 1.0, "P7": 0.5, "P8": 0.75, "P9": 0.75, "P10": 0.75, "P11": 0.45, "P12": 0.9 }
+      "exposure": { "P1": 0.75, "P2": 0.5, "P4": 0.55, "P6": 1.0, "P7": 0.5, "P8": 0.75, "P9": 0.75, "P10": 0.75, "P12": 0.9 },
+      "theme": "mobilitat"
     },
     {
       "id": "S4.13",
@@ -674,7 +733,9 @@
       "title": "Programa municipal de beques d'activitats extraescolars i esport gratuït",
       "curves": "DFDDDFEFDF0E",
       "kind": "acció",
-      "exposure": { "P1": 0.45, "P2": 0.85, "P3": 0.35, "P4": 0.4, "P5": 0.4, "P6": 0.95, "P7": 0.45, "P8": 0.65, "P9": 0.35, "P10": 1.0, "P12": 0.5 }
+      "exposure": { "P2": 0.85, "P6": 0.95, "P8": 0.65, "P10": 1.0, "P12": 0.5 },
+      "param": { "label": "Places becades", "min": 500, "max": 3000, "step": 500, "default": 1500 },
+      "theme": "educació"
     },
     {
       "id": "S4.14",
@@ -683,7 +744,8 @@
       "title": "Crear xarxa de Casals de Joves cogestionats als barris de Lleida",
       "curves": "CFEDCEDE0FCE",
       "kind": "acció",
-      "exposure": { "P1": 0.5, "P2": 1.0, "P3": 0.5, "P4": 0.4, "P5": 0.5, "P6": 0.75, "P7": 0.4, "P8": 0.55, "P10": 0.95, "P11": 0.35, "P12": 0.5 }
+      "exposure": { "P1": 0.5, "P2": 1.0, "P3": 0.5, "P5": 0.5, "P6": 0.75, "P8": 0.55, "P10": 0.95, "P12": 0.5 },
+      "theme": "joventut"
     },
     {
       "id": "S4.15",
@@ -692,16 +754,19 @@
       "title": "Endurir l'ordenança de civisme amb sancions elevades per conductes incíviques",
       "curves": "FADEBEDEBABA",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.95, "P3": 0.55, "P4": 0.8, "P5": 0.7, "P6": 0.7, "P7": 0.45, "P8": 0.65, "P9": 0.5, "P10": 0.85, "P11": 0.75, "P12": 0.65 }
+      "exposure": { "P1": 0.85, "P2": 0.95, "P3": 0.55, "P4": 0.8, "P5": 0.7, "P6": 0.7, "P8": 0.65, "P9": 0.5, "P10": 0.85, "P11": 0.75, "P12": 0.65 },
+      "param": { "label": "Sanció màxima (€)", "min": 300, "max": 3000, "step": 300, "default": 1500 },
+      "theme": "civisme"
     },
     {
       "id": "S5.01",
       "tier": "C1",
       "sector": "S5",
-      "title": "Programa de voluntariat i companyia a residències de gent gran de Lleida",
+      "title": "Programa municipal de voluntariat i companyia a residències de gent gran",
       "curves": "FEDD0EEE0E00",
       "kind": "acció",
-      "exposure": { "P1": 1.0, "P2": 0.55, "P3": 0.4, "P4": 0.35, "P6": 0.6, "P7": 0.4, "P8": 0.65, "P10": 0.7 }
+      "exposure": { "P1": 1.0, "P2": 0.55, "P6": 0.6, "P8": 0.65, "P10": 0.7 },
+      "theme": "gent-gran"
     },
     {
       "id": "S5.02",
@@ -710,7 +775,8 @@
       "title": "Campanya de sensibilització sobre accessibilitat quotidiana i prioritat de pas",
       "curves": "FDDD0F0F0E00",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.45, "P3": 0.35, "P4": 0.45, "P6": 0.85, "P8": 1.0, "P10": 0.55 }
+      "exposure": { "P1": 0.85, "P6": 0.85, "P8": 1.0, "P10": 0.55 },
+      "theme": "accessibilitat"
     },
     {
       "id": "S5.03",
@@ -719,43 +785,48 @@
       "title": "Debatre l'ús indegut de les places d'aparcament reservades per a PMR",
       "curves": "A0000BDAD000",
       "kind": "debat",
-      "exposure": { "P1": 0.65, "P6": 0.45, "P7": 0.4, "P8": 1.0, "P9": 0.7 }
+      "exposure": { "P1": 0.65, "P8": 1.0, "P9": 0.7 },
+      "theme": "accessibilitat"
     },
     {
       "id": "S5.04",
       "tier": "C1",
       "sector": "S5",
-      "title": "Grup veïnal de suport per acompanyar gent gran a tràmits digitals o al CAP",
+      "title": "Punts municipals d'ajuda a la gent gran per a tràmits digitals i cita al CAP",
       "curves": "FEDD0EEF0F00",
       "kind": "acció",
-      "exposure": { "P1": 1.0, "P2": 0.55, "P3": 0.35, "P4": 0.4, "P6": 0.55, "P7": 0.45, "P8": 0.75, "P10": 0.85 }
+      "exposure": { "P1": 1.0, "P2": 0.55, "P6": 0.55, "P8": 0.75, "P10": 0.85 },
+      "theme": "gent-gran"
     },
     {
       "id": "S5.05",
       "tier": "C2",
       "sector": "S5",
-      "title": "Crear una xarxa veïnal de «Radars» contra la soledat no desitjada",
+      "title": "Crear el programa municipal «Radars» contra la soledat no desitjada",
       "curves": "FEEEDEEF0FD0",
       "kind": "acció",
-      "exposure": { "P1": 1.0, "P2": 0.5, "P3": 0.4, "P4": 0.65, "P5": 0.5, "P6": 0.6, "P7": 0.45, "P8": 0.8, "P10": 0.9, "P11": 0.4 }
+      "exposure": { "P1": 1.0, "P2": 0.5, "P4": 0.65, "P5": 0.5, "P6": 0.6, "P8": 0.8, "P10": 0.9 },
+      "theme": "gent-gran"
     },
     {
       "id": "S5.06",
       "tier": "C2",
       "sector": "S5",
-      "title": "Organitzar menjador comunitari i rebost solidari gestionat pel barri",
+      "title": "Obrir un menjador social i rebost solidari municipal gestionat amb entitats del barri",
       "curves": "EEDDCEEE0F00",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.55, "P3": 0.4, "P4": 0.5, "P5": 0.55, "P6": 0.65, "P7": 0.6, "P8": 0.6, "P10": 1.0 }
+      "exposure": { "P1": 0.75, "P2": 0.55, "P4": 0.5, "P5": 0.55, "P6": 0.65, "P7": 0.6, "P8": 0.6, "P10": 1.0 },
+      "theme": "inclusió"
     },
     {
       "id": "S5.07",
       "tier": "C2",
       "sector": "S5",
-      "title": "Auditoria ciutadana de barreres arquitectòniques cartografiant punts negres",
+      "title": "Encarregar una auditoria participativa de barreres arquitectòniques per barris",
       "curves": "FDDDCF0FDE0E",
       "kind": "acció",
-      "exposure": { "P1": 0.9, "P2": 0.45, "P3": 0.35, "P4": 0.55, "P5": 0.5, "P6": 0.8, "P8": 1.0, "P9": 0.4, "P10": 0.6, "P12": 0.65 }
+      "exposure": { "P1": 0.9, "P4": 0.55, "P5": 0.5, "P6": 0.8, "P8": 1.0, "P10": 0.6, "P12": 0.65 },
+      "theme": "accessibilitat"
     },
     {
       "id": "S5.08",
@@ -764,7 +835,8 @@
       "title": "Debatre la retirada o redisseny de bancs en places amb queixes de convivència",
       "curves": "AABCDD0A0AB0",
       "kind": "debat",
-      "exposure": { "P1": 1.0, "P2": 0.5, "P3": 0.4, "P4": 0.55, "P5": 0.5, "P6": 0.65, "P8": 0.85, "P10": 0.95, "P11": 0.45 }
+      "exposure": { "P1": 1.0, "P2": 0.5, "P4": 0.55, "P5": 0.5, "P6": 0.65, "P8": 0.85, "P10": 0.95 },
+      "theme": "convivència"
     },
     {
       "id": "S5.09",
@@ -773,8 +845,9 @@
       "title": "Instal·lar bancs ergonòmics amb recolzabraços i ombra als eixos de vianants",
       "curves": "FEDECFDFDFED",
       "kind": "acció",
-      "exposure": { "P1": 1.0, "P2": 0.45, "P3": 0.35, "P4": 0.55, "P5": 0.45, "P6": 0.85, "P7": 0.35, "P8": 0.95, "P9": 0.35, "P10": 0.75, "P11": 0.65, "P12": 0.35 },
-      "param": { "label": "Nombre de bancs", "min": 50, "max": 300, "step": 50, "default": 150 }
+      "exposure": { "P1": 1.0, "P4": 0.55, "P6": 0.85, "P8": 0.95, "P10": 0.75, "P11": 0.65 },
+      "param": { "label": "Nombre de bancs", "min": 50, "max": 300, "step": 50, "default": 150 },
+      "theme": "accessibilitat"
     },
     {
       "id": "S5.10",
@@ -783,8 +856,9 @@
       "title": "Ampliar el temps de pas en verd dels semàfors per a vianants al centre",
       "curves": "FDDD0FBFBEDD",
       "kind": "acció",
-      "exposure": { "P1": 1.0, "P2": 0.45, "P3": 0.35, "P4": 0.45, "P6": 0.85, "P7": 0.55, "P8": 1.0, "P9": 0.8, "P10": 0.55, "P11": 0.5, "P12": 0.55 },
-      "param": { "label": "Segons extra", "min": 4, "max": 12, "step": 2, "default": 8 }
+      "exposure": { "P1": 1.0, "P6": 0.85, "P7": 0.55, "P8": 1.0, "P9": 0.8, "P10": 0.55, "P11": 0.5, "P12": 0.55 },
+      "param": { "label": "Segons extra", "min": 4, "max": 12, "step": 2, "default": 8 },
+      "theme": "accessibilitat"
     },
     {
       "id": "S5.11",
@@ -793,7 +867,8 @@
       "title": "Fer complir l'amplada mínima de pas de 2,5 m lliures a les voreres amb terrasses",
       "curves": "FCDDAF0FDDDD",
       "kind": "acció",
-      "exposure": { "P1": 0.9, "P2": 0.45, "P3": 0.4, "P4": 0.6, "P5": 1.0, "P6": 0.8, "P8": 1.0, "P9": 0.45, "P10": 0.55, "P11": 0.5, "P12": 0.45 }
+      "exposure": { "P1": 0.9, "P4": 0.6, "P5": 1.0, "P6": 0.8, "P8": 1.0, "P10": 0.55, "P11": 0.5 },
+      "theme": "accessibilitat"
     },
     {
       "id": "S5.12",
@@ -802,7 +877,8 @@
       "title": "Pla d'Accessibilitat Universal 100% (rebaixos, podotàctil, senyalització inclusiva)",
       "curves": "FDEECFDFEEDE",
       "kind": "acció",
-      "exposure": { "P1": 0.95, "P2": 0.4, "P3": 0.4, "P4": 0.65, "P5": 0.55, "P6": 0.85, "P7": 0.35, "P8": 1.0, "P9": 0.45, "P10": 0.75, "P11": 0.5, "P12": 0.65 }
+      "exposure": { "P1": 0.95, "P4": 0.65, "P5": 0.55, "P6": 0.85, "P8": 1.0, "P10": 0.75, "P11": 0.5, "P12": 0.65 },
+      "theme": "accessibilitat"
     },
     {
       "id": "S5.13",
@@ -811,7 +887,8 @@
       "title": "Construir equipament intergeneracional (habitatge jove + centre de dia gent gran)",
       "curves": "FFEEDEDFDFDD",
       "kind": "acció",
-      "exposure": { "P1": 1.0, "P2": 0.95, "P3": 0.4, "P4": 0.45, "P5": 0.4, "P6": 0.65, "P7": 0.35, "P8": 0.8, "P9": 0.35, "P10": 0.85, "P11": 0.35, "P12": 0.4 }
+      "exposure": { "P1": 1.0, "P2": 0.95, "P6": 0.65, "P8": 0.8, "P10": 0.85 },
+      "theme": "gent-gran"
     },
     {
       "id": "S5.14",
@@ -820,7 +897,8 @@
       "title": "Obrir alberg municipal de baixa exigència i centre de dia d'inclusió al centre",
       "curves": "XDBBBX0D0FC0",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.45, "P3": 0.6, "P4": 0.8, "P5": 0.8, "P6": 0.75, "P8": 0.55, "P10": 1.0, "P11": 0.4 }
+      "exposure": { "P1": 0.75, "P3": 0.6, "P4": 0.8, "P5": 0.8, "P6": 0.75, "P8": 0.55, "P10": 1.0 },
+      "theme": "inclusió"
     },
     {
       "id": "S5.15",
@@ -829,25 +907,28 @@
       "title": "Targeta Ciutadana amb atenció presencial garantida sense cita prèvia",
       "curves": "FDDEDEFFDFDD",
       "kind": "acció",
-      "exposure": { "P1": 1.0, "P2": 0.45, "P3": 0.45, "P4": 0.55, "P5": 0.45, "P6": 0.65, "P7": 0.6, "P8": 0.85, "P9": 0.45, "P10": 0.95, "P11": 0.35, "P12": 0.35 }
+      "exposure": { "P1": 1.0, "P4": 0.55, "P6": 0.65, "P7": 0.6, "P8": 0.85, "P10": 0.95 },
+      "theme": "participació"
     },
     {
       "id": "S6.01",
       "tier": "C1",
       "sector": "S6",
-      "title": "Xarxa veïnal d'acompanyament segur en trajectes nocturns a peu",
+      "title": "Servei municipal d'acompanyament segur en trajectes nocturns a peu",
       "curves": "EEF0DE0E0E0D",
       "kind": "acció",
-      "exposure": { "P1": 0.55, "P2": 0.8, "P3": 1.0, "P5": 0.55, "P6": 0.6, "P8": 0.55, "P10": 0.75, "P12": 0.35 }
+      "exposure": { "P1": 0.55, "P2": 0.8, "P3": 1.0, "P5": 0.55, "P6": 0.6, "P8": 0.55, "P10": 0.75 },
+      "theme": "seguretat"
     },
     {
       "id": "S6.02",
       "tier": "C1",
       "sector": "S6",
-      "title": "Sensibilització ciutadana sobre convivència i percepció de seguretat nocturna",
+      "title": "Campanya municipal sobre convivència i percepció de seguretat nocturna",
       "curves": "EEF00E0E0ED0",
       "kind": "acció",
-      "exposure": { "P1": 0.55, "P2": 0.75, "P3": 0.95, "P6": 0.55, "P8": 0.5, "P10": 0.7, "P11": 0.45 }
+      "exposure": { "P1": 0.55, "P2": 0.75, "P3": 0.95, "P6": 0.55, "P8": 0.5, "P10": 0.7 },
+      "theme": "seguretat"
     },
     {
       "id": "S6.03",
@@ -856,16 +937,18 @@
       "title": "Campanya de tolerància zero contra l'assetjament verbal a l'espai públic",
       "curves": "BBABAA0B0A0B",
       "kind": "acció",
-      "exposure": { "P1": 0.55, "P2": 0.75, "P3": 0.95, "P4": 0.45, "P5": 0.75, "P6": 0.65, "P8": 0.55, "P10": 0.75, "P12": 0.4 }
+      "exposure": { "P1": 0.55, "P2": 0.75, "P3": 0.95, "P5": 0.75, "P6": 0.65, "P8": 0.55, "P10": 0.75 },
+      "theme": "gènere"
     },
     {
       "id": "S6.04",
       "tier": "C1",
       "sector": "S6",
-      "title": "Avisar ràpidament els serveis municipals quan un fanal deixa de funcionar",
+      "title": "Compromís de reparar fanals avariats en 48 hores amb avís per l'app municipal",
       "curves": "EEFEDE0FEEEE",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.6, "P3": 1.0, "P4": 0.5, "P5": 0.45, "P6": 0.7, "P8": 0.8, "P9": 0.4, "P10": 0.7, "P11": 0.6, "P12": 0.65 }
+      "exposure": { "P1": 0.75, "P2": 0.6, "P3": 1.0, "P4": 0.5, "P6": 0.7, "P8": 0.8, "P10": 0.7, "P11": 0.6, "P12": 0.65 },
+      "theme": "seguretat"
     },
     {
       "id": "S6.05",
@@ -874,7 +957,8 @@
       "title": "Fer marxes exploratòries nocturnes amb dones per detectar punts foscos",
       "curves": "EFFEDF0FDFDE",
       "kind": "acció",
-      "exposure": { "P1": 0.65, "P2": 0.75, "P3": 1.0, "P4": 0.45, "P5": 0.45, "P6": 0.75, "P8": 0.8, "P10": 0.85, "P11": 0.45, "P12": 0.55 }
+      "exposure": { "P1": 0.65, "P2": 0.75, "P3": 1.0, "P6": 0.75, "P8": 0.8, "P10": 0.85, "P12": 0.55 },
+      "theme": "gènere"
     },
     {
       "id": "S6.06",
@@ -883,7 +967,8 @@
       "title": "Crear xarxa de «Botigues Refugi» a l'Eix i Zona Alta contra l'assetjament",
       "curves": "EFFFEF0E0F0D",
       "kind": "acció",
-      "exposure": { "P1": 0.6, "P2": 0.8, "P3": 0.95, "P4": 0.9, "P5": 0.8, "P6": 0.7, "P8": 0.65, "P10": 0.75, "P12": 0.4 }
+      "exposure": { "P1": 0.6, "P2": 0.8, "P3": 0.95, "P4": 0.9, "P5": 0.8, "P6": 0.7, "P8": 0.65, "P10": 0.75 },
+      "theme": "gènere"
     },
     {
       "id": "S6.07",
@@ -892,7 +977,8 @@
       "title": "Debatre el paper de les rondes veïnals nocturnes i la coordinació policial",
       "curves": "EABDCCDCBA0C",
       "kind": "debat",
-      "exposure": { "P1": 0.75, "P2": 0.65, "P3": 0.85, "P4": 0.7, "P5": 0.6, "P6": 0.7, "P7": 0.4, "P8": 0.45, "P9": 0.35, "P10": 0.95, "P12": 0.35 }
+      "exposure": { "P1": 0.75, "P2": 0.65, "P3": 0.85, "P4": 0.7, "P5": 0.6, "P6": 0.7, "P10": 0.95 },
+      "theme": "seguretat"
     },
     {
       "id": "S6.08",
@@ -901,7 +987,8 @@
       "title": "Implantar «Parades a Demanda» als busos nocturns per a dones i joves",
       "curves": "EFFDDECFCF0D",
       "kind": "acció",
-      "exposure": { "P1": 0.45, "P2": 0.9, "P3": 1.0, "P4": 0.35, "P5": 0.55, "P6": 0.6, "P7": 0.4, "P8": 0.65, "P9": 0.45, "P10": 0.8, "P12": 0.35 }
+      "exposure": { "P2": 0.9, "P3": 1.0, "P5": 0.55, "P6": 0.6, "P8": 0.65, "P10": 0.8 },
+      "theme": "gènere"
     },
     {
       "id": "S6.09",
@@ -910,7 +997,8 @@
       "title": "Pla d'il·luminació LED i aclarida selectiva d'arbrat als parcs urbans",
       "curves": "CCFDDBCEDBCD",
       "kind": "acció",
-      "exposure": { "P1": 0.7, "P2": 0.6, "P3": 0.95, "P4": 0.45, "P5": 0.45, "P6": 0.8, "P7": 0.4, "P8": 0.7, "P9": 0.35, "P10": 0.7, "P11": 0.8, "P12": 0.65 }
+      "exposure": { "P1": 0.7, "P2": 0.6, "P3": 0.95, "P6": 0.8, "P8": 0.7, "P10": 0.7, "P11": 0.8, "P12": 0.65 },
+      "theme": "seguretat"
     },
     {
       "id": "S6.10",
@@ -919,7 +1007,8 @@
       "title": "Instal·lar Punts Lila permanents i protocols als locals d'oci i festes",
       "curves": "DFFDEE0E0E0D",
       "kind": "acció",
-      "exposure": { "P1": 0.45, "P2": 0.9, "P3": 1.0, "P4": 0.4, "P5": 0.85, "P6": 0.6, "P8": 0.5, "P10": 0.8, "P12": 0.35 }
+      "exposure": { "P2": 0.9, "P3": 1.0, "P5": 0.85, "P6": 0.6, "P8": 0.5, "P10": 0.8 },
+      "theme": "gènere"
     },
     {
       "id": "S6.11",
@@ -929,7 +1018,8 @@
       "curves": "AAABBB0AAABA",
       "kind": "acció",
       "exposure": { "P1": 0.65, "P2": 0.7, "P3": 1.0, "P4": 0.5, "P5": 0.6, "P6": 0.6, "P8": 0.75, "P9": 0.5, "P10": 0.8, "P11": 0.55, "P12": 0.6 },
-      "param": { "label": "Reducció intensitat (%)", "min": 20, "max": 50, "step": 10, "default": 30 }
+      "param": { "label": "Reducció intensitat (%)", "min": 20, "max": 50, "step": 10, "default": 30 },
+      "theme": "seguretat"
     },
     {
       "id": "S6.12",
@@ -938,8 +1028,9 @@
       "title": "Desplegar càmeres de videovigilància als eixos comercials i places",
       "curves": "EAXFEEDDCACC",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.75, "P3": 0.85, "P4": 0.9, "P5": 0.75, "P6": 0.65, "P7": 0.35, "P8": 0.5, "P9": 0.45, "P10": 0.85, "P11": 0.35, "P12": 0.4 },
-      "param": { "label": "Nombre de càmeres", "min": 30, "max": 150, "step": 30, "default": 60 }
+      "exposure": { "P1": 0.75, "P2": 0.75, "P3": 0.85, "P4": 0.9, "P5": 0.75, "P6": 0.65, "P8": 0.5, "P10": 0.85 },
+      "param": { "label": "Nombre de càmeres", "min": 30, "max": 150, "step": 30, "default": 60 },
+      "theme": "seguretat"
     },
     {
       "id": "S6.13",
@@ -948,7 +1039,8 @@
       "title": "Redisseny urbà integral amb perspectiva de gènere (eliminar racons cecs)",
       "curves": "FEFEEFDFDFEE",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.7, "P3": 1.0, "P4": 0.55, "P5": 0.5, "P6": 0.85, "P7": 0.35, "P8": 0.85, "P9": 0.4, "P10": 0.85, "P11": 0.55, "P12": 0.6 }
+      "exposure": { "P1": 0.75, "P2": 0.7, "P3": 1.0, "P4": 0.55, "P5": 0.5, "P6": 0.85, "P8": 0.85, "P10": 0.85, "P11": 0.55, "P12": 0.6 },
+      "theme": "gènere"
     },
     {
       "id": "S6.14",
@@ -957,7 +1049,9 @@
       "title": "Crear unitat de Policia de Proximitat a peu fixa a cada barri",
       "curves": "FXFFEFEEDBDD",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.75, "P3": 0.8, "P4": 0.9, "P5": 0.75, "P6": 0.8, "P7": 0.45, "P8": 0.65, "P9": 0.45, "P10": 0.9, "P11": 0.5, "P12": 0.45 }
+      "exposure": { "P1": 0.85, "P2": 0.75, "P3": 0.8, "P4": 0.9, "P5": 0.75, "P6": 0.8, "P8": 0.65, "P10": 0.9, "P11": 0.5 },
+      "param": { "label": "Agents per barri", "min": 2, "max": 8, "step": 2, "default": 4 },
+      "theme": "seguretat"
     },
     {
       "id": "S6.15",
@@ -966,8 +1060,9 @@
       "title": "Tancar perimetralment de nit els parcs urbans amb tanca (Camps Elisis, etc.)",
       "curves": "EAACBE0CCAAA",
       "kind": "acció",
-      "exposure": { "P1": 0.65, "P2": 0.75, "P3": 0.6, "P4": 0.4, "P5": 0.45, "P6": 0.75, "P8": 0.5, "P9": 0.4, "P10": 0.7, "P11": 0.9, "P12": 0.7 },
-      "param": { "label": "Hora tancament (h)", "min": 21, "max": 24, "step": 1, "default": 22 }
+      "exposure": { "P1": 0.65, "P2": 0.75, "P3": 0.6, "P6": 0.75, "P8": 0.5, "P10": 0.7, "P11": 0.9, "P12": 0.7 },
+      "param": { "label": "Hora tancament (h)", "min": 21, "max": 24, "step": 1, "default": 22 },
+      "theme": "seguretat"
     },
     {
       "id": "S7.01",
@@ -976,7 +1071,8 @@
       "title": "Campanya de consum de proximitat a botigues de barri i mercats locals",
       "curves": "ECEFEEFEBE0D",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.55, "P3": 0.35, "P4": 1.0, "P5": 0.65, "P6": 0.75, "P7": 0.85, "P8": 0.6, "P9": 0.75, "P10": 0.65, "P12": 0.45 }
+      "exposure": { "P1": 0.85, "P2": 0.55, "P4": 1.0, "P5": 0.65, "P6": 0.75, "P7": 0.85, "P8": 0.6, "P9": 0.75, "P10": 0.65 },
+      "theme": "comerç"
     },
     {
       "id": "S7.02",
@@ -985,25 +1081,28 @@
       "title": "Debatre les condicions del repartiment a domicili nocturn i en dies de pluja",
       "curves": "0EECEE0EA00C",
       "kind": "debat",
-      "exposure": { "P2": 0.7, "P3": 0.55, "P4": 0.4, "P5": 0.8, "P6": 0.45, "P8": 0.45, "P9": 1.0, "P12": 0.5 }
+      "exposure": { "P2": 0.7, "P3": 0.55, "P5": 0.8, "P9": 1.0, "P12": 0.5 },
+      "theme": "logística"
     },
     {
       "id": "S7.03",
       "tier": "C1",
       "sector": "S7",
-      "title": "Iniciativa ciutadana per donar visibilitat i bones ressenyes al comerç local",
+      "title": "Crear un directori digital i segell del comerç local de Lleida",
       "curves": "EEDFFEED0D00",
       "kind": "acció",
-      "exposure": { "P1": 0.55, "P2": 0.6, "P3": 0.35, "P4": 1.0, "P5": 0.9, "P6": 0.6, "P7": 0.65, "P8": 0.45, "P10": 0.5 }
+      "exposure": { "P1": 0.55, "P2": 0.6, "P4": 1.0, "P5": 0.9, "P6": 0.6, "P7": 0.65, "P10": 0.5 },
+      "theme": "comerç"
     },
     {
       "id": "S7.04",
       "tier": "C1",
       "sector": "S7",
-      "title": "Acció cívica contra l'abandonament de carretons de supermercat a la via pública",
+      "title": "Ordenança que obliga els supermercats a recuperar els carretons abandonats",
       "curves": "A0CABB0ABC0B",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P3": 0.35, "P4": 0.75, "P5": 0.45, "P6": 0.65, "P8": 0.95, "P9": 0.45, "P10": 0.65, "P12": 0.55 }
+      "exposure": { "P1": 0.75, "P4": 0.75, "P6": 0.65, "P8": 0.95, "P10": 0.65, "P12": 0.55 },
+      "theme": "comerç"
     },
     {
       "id": "S7.05",
@@ -1012,25 +1111,28 @@
       "title": "Organitzar una «Nit de Compres al Carrer» amb botiguers de l'Eix Comercial",
       "curves": "CFFFFEDCCDCD",
       "kind": "acció",
-      "exposure": { "P1": 0.55, "P2": 0.75, "P3": 0.7, "P4": 1.0, "P5": 0.9, "P6": 0.65, "P7": 0.45, "P8": 0.55, "P9": 0.45, "P10": 0.55, "P11": 0.35, "P12": 0.4 }
+      "exposure": { "P1": 0.55, "P2": 0.75, "P3": 0.7, "P4": 1.0, "P5": 0.9, "P6": 0.65, "P8": 0.55, "P10": 0.55 },
+      "theme": "comerç"
     },
     {
       "id": "S7.06",
       "tier": "C2",
       "sector": "S7",
-      "title": "Crear cooperativa de consum directe entre veïns i pagesos de l'Horta",
+      "title": "Cedir un local municipal a una cooperativa de consum entre veïns i pagesos de l'Horta",
       "curves": "EEDDDFFDDF0E",
       "kind": "acció",
-      "exposure": { "P1": 0.7, "P2": 0.6, "P3": 0.35, "P4": 0.65, "P5": 0.6, "P6": 0.8, "P7": 1.0, "P8": 0.5, "P9": 0.45, "P10": 0.75, "P12": 0.55 }
+      "exposure": { "P1": 0.7, "P2": 0.6, "P4": 0.65, "P5": 0.6, "P6": 0.8, "P7": 1.0, "P8": 0.5, "P10": 0.75, "P12": 0.55 },
+      "theme": "horta"
     },
     {
       "id": "S7.07",
       "tier": "C2",
       "sector": "S7",
-      "title": "Campanya ciutadana per dignificar les condicions laborals i d'espera dels riders",
+      "title": "Habilitar zones d'espera amb ombra i lavabo per als repartidors",
       "curves": "DEEDCD0DFF0E",
       "kind": "acció",
-      "exposure": { "P1": 0.4, "P2": 0.7, "P3": 0.5, "P4": 0.55, "P5": 0.75, "P6": 0.45, "P8": 0.5, "P9": 1.0, "P10": 0.75, "P12": 0.75 }
+      "exposure": { "P2": 0.7, "P3": 0.5, "P4": 0.55, "P5": 0.75, "P8": 0.5, "P9": 1.0, "P10": 0.75, "P12": 0.75 },
+      "theme": "logística"
     },
     {
       "id": "S7.08",
@@ -1039,8 +1141,9 @@
       "title": "Regular la franja horària de càrrega i descàrrega (DUM) a l'Eix Comercial",
       "curves": "FDDBAEBFADDE",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.4, "P3": 0.4, "P4": 0.95, "P5": 0.85, "P6": 0.6, "P7": 0.5, "P8": 0.8, "P9": 1.0, "P10": 0.45, "P11": 0.4, "P12": 0.7 },
-      "param": { "label": "Hores DUM matí", "min": 2, "max": 5, "step": 1, "default": 2 }
+      "exposure": { "P1": 0.75, "P4": 0.95, "P5": 0.85, "P6": 0.6, "P7": 0.5, "P8": 0.8, "P9": 1.0, "P12": 0.7 },
+      "param": { "label": "Hores DUM matí", "min": 2, "max": 5, "step": 1, "default": 2 },
+      "theme": "logística"
     },
     {
       "id": "S7.09",
@@ -1049,7 +1152,8 @@
       "title": "Instal·lar micro-hubs logístics de repartiment en ciclocàrrega elèctrica",
       "curves": "EEDFEFCEFEDF",
       "kind": "acció",
-      "exposure": { "P1": 0.6, "P2": 0.55, "P3": 0.4, "P4": 0.85, "P5": 0.7, "P6": 0.65, "P7": 0.4, "P8": 0.65, "P9": 1.0, "P10": 0.55, "P11": 0.4, "P12": 0.9 }
+      "exposure": { "P1": 0.6, "P2": 0.55, "P4": 0.85, "P5": 0.7, "P6": 0.65, "P8": 0.65, "P9": 1.0, "P10": 0.55, "P12": 0.9 },
+      "theme": "logística"
     },
     {
       "id": "S7.10",
@@ -1058,8 +1162,9 @@
       "title": "Campanya municipal de «Bons Comerç Lleida» amb descompte al comerç local",
       "curves": "FFEFFFFEDFDD",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.75, "P3": 0.45, "P4": 1.0, "P5": 0.8, "P6": 0.85, "P7": 0.75, "P8": 0.65, "P9": 0.45, "P10": 0.85, "P11": 0.45, "P12": 0.45 },
-      "param": { "label": "Descompte bo (%)", "min": 20, "max": 50, "step": 10, "default": 40 }
+      "exposure": { "P1": 0.75, "P2": 0.75, "P4": 1.0, "P5": 0.8, "P6": 0.85, "P7": 0.75, "P8": 0.65, "P10": 0.85 },
+      "param": { "label": "Descompte bo (%)", "min": 20, "max": 50, "step": 10, "default": 40 },
+      "theme": "comerç"
     },
     {
       "id": "S7.11",
@@ -1068,8 +1173,9 @@
       "title": "Ampliar els diumenges i festius d'obertura comercial autoritzada",
       "curves": "DEBAFXEDBC0D",
       "kind": "acció",
-      "exposure": { "P1": 0.55, "P2": 0.65, "P3": 0.45, "P4": 1.0, "P5": 0.75, "P6": 0.75, "P7": 0.45, "P8": 0.55, "P9": 0.7, "P10": 0.6, "P12": 0.35 },
-      "param": { "label": "Diumenges/any", "min": 8, "max": 24, "step": 4, "default": 12 }
+      "exposure": { "P1": 0.55, "P2": 0.65, "P4": 1.0, "P5": 0.75, "P6": 0.75, "P8": 0.55, "P9": 0.7, "P10": 0.6 },
+      "param": { "label": "Diumenges/any", "min": 8, "max": 24, "step": 4, "default": 12 },
+      "theme": "comerç"
     },
     {
       "id": "S7.12",
@@ -1078,7 +1184,8 @@
       "title": "Desenvolupar un nou parc comercial i d'oci a la perifèria (Torre Salses)",
       "curves": "BECABXACEBCA",
       "kind": "acció",
-      "exposure": { "P1": 0.5, "P2": 0.7, "P3": 0.45, "P4": 1.0, "P5": 0.7, "P6": 0.75, "P7": 0.8, "P8": 0.45, "P9": 0.65, "P10": 0.6, "P11": 0.35, "P12": 0.55 }
+      "exposure": { "P1": 0.5, "P2": 0.7, "P4": 1.0, "P5": 0.7, "P6": 0.75, "P7": 0.8, "P9": 0.65, "P10": 0.6, "P12": 0.55 },
+      "theme": "comerç"
     },
     {
       "id": "S7.13",
@@ -1087,7 +1194,8 @@
       "title": "Revitalitzar integralment el Mercat del Pla com a mercat gastronòmic i veïnal",
       "curves": "FFEFFFFFEFDE",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.7, "P3": 0.5, "P4": 0.9, "P5": 0.95, "P6": 0.8, "P7": 0.85, "P8": 0.75, "P9": 0.5, "P10": 0.9, "P11": 0.4, "P12": 0.5 }
+      "exposure": { "P1": 0.85, "P2": 0.7, "P3": 0.5, "P4": 0.9, "P5": 0.95, "P6": 0.8, "P7": 0.85, "P8": 0.75, "P9": 0.5, "P10": 0.9, "P12": 0.5 },
+      "theme": "comerç"
     },
     {
       "id": "S7.14",
@@ -1096,8 +1204,9 @@
       "title": "Crear taxa municipal per ocupació de via pública al repartiment d'e-commerce",
       "curves": "DBCFDBEBACDD",
       "kind": "acció",
-      "exposure": { "P1": 0.45, "P2": 0.6, "P3": 0.35, "P4": 0.95, "P5": 0.5, "P6": 0.5, "P7": 0.4, "P8": 0.45, "P9": 1.0, "P10": 0.45, "P11": 0.35, "P12": 0.55 },
-      "param": { "label": "Taxa sobre ingressos (%)", "min": 0.5, "max": 2.5, "step": 0.5, "default": 1.25 }
+      "exposure": { "P2": 0.6, "P4": 0.95, "P5": 0.5, "P6": 0.5, "P9": 1.0, "P12": 0.55 },
+      "param": { "label": "Taxa sobre ingressos (%)", "min": 0.5, "max": 2.5, "step": 0.5, "default": 1.5 },
+      "theme": "fiscalitat"
     },
     {
       "id": "S7.15",
@@ -1106,44 +1215,50 @@
       "title": "Bonificar l'IBI a locals buits que obrin comerç de proximitat",
       "curves": "FEFFEFEEEFDE",
       "kind": "acció",
-      "exposure": { "P1": 0.65, "P2": 0.55, "P3": 0.45, "P4": 1.0, "P5": 0.8, "P6": 0.65, "P7": 0.55, "P8": 0.6, "P9": 0.45, "P10": 0.8, "P11": 0.35, "P12": 0.4 },
-      "param": { "label": "Bonificació IBI (%)", "min": 50, "max": 95, "step": 15, "default": 80 }
+      "exposure": { "P1": 0.65, "P2": 0.55, "P4": 1.0, "P5": 0.8, "P6": 0.65, "P7": 0.55, "P8": 0.6, "P10": 0.8 },
+      "param": { "label": "Bonificació IBI (%)", "min": 50, "max": 95, "step": 15, "default": 80 },
+      "theme": "fiscalitat"
     },
     {
       "id": "S8.01",
       "tier": "C1",
       "sector": "S8",
-      "title": "Apadrinar i regar els escocells dels arbres del barri durant una onada de calor",
+      "title": "Programa «Apadrina un arbre» per regar escocells durant les onades de calor",
       "curves": "FEDEEFEEDFEE",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.5, "P3": 0.35, "P4": 0.55, "P5": 0.45, "P6": 0.85, "P7": 0.65, "P8": 0.6, "P9": 0.4, "P10": 0.85, "P11": 0.7, "P12": 0.55 }
+      "exposure": { "P1": 0.85, "P2": 0.5, "P4": 0.55, "P6": 0.85, "P7": 0.65, "P8": 0.6, "P10": 0.85, "P11": 0.7, "P12": 0.55 },
+      "theme": "clima"
     },
     {
       "id": "S8.02",
       "tier": "C1",
       "sector": "S8",
-      "title": "Vigilància ciutadana i avís contra abocaments il·legals als camins de l'Horta",
+      "title": "Instal·lar càmeres i sancionar els abocaments il·legals als camins de l'Horta",
       "curves": "BB0C0BA00BAA",
       "kind": "acció",
-      "exposure": { "P1": 0.5, "P2": 0.45, "P4": 0.35, "P6": 0.55, "P7": 1.0, "P10": 0.55, "P11": 0.75, "P12": 0.75 }
+      "exposure": { "P1": 0.5, "P6": 0.55, "P7": 1.0, "P10": 0.55, "P11": 0.75, "P12": 0.75 },
+      "param": { "label": "Multa (€)", "min": 300, "max": 3000, "step": 300, "default": 1200 },
+      "theme": "horta"
     },
     {
       "id": "S8.03",
       "tier": "C1",
       "sector": "S8",
-      "title": "Compromís comercial de mantenir portes tancades amb la climatització encesa",
+      "title": "Ordenança que obliga els comerços a tancar portes amb la climatització encesa",
       "curves": "BB0EDBB00B0B",
       "kind": "acció",
-      "exposure": { "P1": 0.5, "P2": 0.55, "P4": 1.0, "P5": 0.85, "P6": 0.6, "P7": 0.45, "P10": 0.65, "P12": 0.45 }
+      "exposure": { "P1": 0.5, "P2": 0.55, "P4": 1.0, "P5": 0.85, "P6": 0.6, "P10": 0.65 },
+      "theme": "clima"
     },
     {
       "id": "S8.04",
       "tier": "C1",
       "sector": "S8",
-      "title": "Participar en una plantada popular d'arbres autòctons al Parc de la Mitjana",
+      "title": "Organitzar una plantada popular d'arbres autòctons al Parc de la Mitjana",
       "curves": "EFDD0FFE0EFF",
       "kind": "acció",
-      "exposure": { "P1": 0.6, "P2": 0.7, "P3": 0.35, "P4": 0.4, "P6": 0.85, "P7": 0.75, "P8": 0.45, "P10": 0.65, "P11": 0.9, "P12": 0.8 }
+      "exposure": { "P1": 0.6, "P2": 0.7, "P6": 0.85, "P7": 0.75, "P10": 0.65, "P11": 0.9, "P12": 0.8 },
+      "theme": "medi-ambient"
     },
     {
       "id": "S8.05",
@@ -1152,7 +1267,8 @@
       "title": "Crear un hort urbà comunitari en un solar municipal en desús al Barri Antic",
       "curves": "FFEEDFFE0FDE",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.65, "P3": 0.35, "P4": 0.45, "P5": 0.4, "P6": 0.8, "P7": 0.75, "P8": 0.5, "P10": 1.0, "P11": 0.45, "P12": 0.4 }
+      "exposure": { "P1": 0.85, "P2": 0.65, "P6": 0.8, "P7": 0.75, "P8": 0.5, "P10": 1.0 },
+      "theme": "medi-ambient"
     },
     {
       "id": "S8.06",
@@ -1161,16 +1277,18 @@
       "title": "Organitzar Mercat Setmanal de Pagès de l'Horta a la Plaça Sant Joan",
       "curves": "FEDFEFFEDFDE",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.55, "P3": 0.35, "P4": 0.85, "P5": 0.7, "P6": 0.8, "P7": 1.0, "P8": 0.65, "P9": 0.45, "P10": 0.75, "P11": 0.4, "P12": 0.45 }
+      "exposure": { "P1": 0.85, "P2": 0.55, "P4": 0.85, "P5": 0.7, "P6": 0.8, "P7": 1.0, "P8": 0.65, "P10": 0.75 },
+      "theme": "horta"
     },
     {
       "id": "S8.07",
       "tier": "C2",
       "sector": "S8",
-      "title": "Campanya ciutadana per substituir estufes de gas per alternatives elèctriques a terrasses",
+      "title": "Subvencionar la substitució d'estufes de gas per alternatives elèctriques a terrasses",
       "curves": "DEC0AED00D0E",
       "kind": "acció",
-      "exposure": { "P1": 0.55, "P2": 0.65, "P3": 0.45, "P5": 1.0, "P6": 0.55, "P7": 0.4, "P10": 0.6, "P12": 0.55 }
+      "exposure": { "P1": 0.55, "P2": 0.65, "P5": 1.0, "P6": 0.55, "P10": 0.6, "P12": 0.55 },
+      "theme": "clima"
     },
     {
       "id": "S8.08",
@@ -1179,8 +1297,9 @@
       "title": "Xarxa de Refugis Climàtics municipals amb fonts d'aigua gratuïta a l'estiu",
       "curves": "FEDDCFEFEFEE",
       "kind": "acció",
-      "exposure": { "P1": 1.0, "P2": 0.6, "P3": 0.4, "P4": 0.55, "P5": 0.45, "P6": 0.9, "P7": 0.45, "P8": 0.85, "P9": 0.55, "P10": 1.0, "P11": 0.75, "P12": 0.65 },
-      "param": { "label": "Nombre de refugis", "min": 15, "max": 45, "step": 10, "default": 25 }
+      "exposure": { "P1": 1.0, "P2": 0.6, "P4": 0.55, "P6": 0.9, "P8": 0.85, "P9": 0.55, "P10": 1.0, "P11": 0.75, "P12": 0.65 },
+      "param": { "label": "Nombre de refugis", "min": 15, "max": 45, "step": 10, "default": 25 },
+      "theme": "clima"
     },
     {
       "id": "S8.09",
@@ -1189,7 +1308,8 @@
       "title": "Instal·lar tendals i veles d'ombra a l'Eix Comercial i als parcs infantils",
       "curves": "FEDFFFDFEFEE",
       "kind": "acció",
-      "exposure": { "P1": 0.95, "P2": 0.5, "P3": 0.35, "P4": 0.9, "P5": 0.65, "P6": 1.0, "P7": 0.35, "P8": 0.85, "P9": 0.4, "P10": 0.85, "P11": 0.7, "P12": 0.5 }
+      "exposure": { "P1": 0.95, "P2": 0.5, "P4": 0.9, "P5": 0.65, "P6": 1.0, "P8": 0.85, "P10": 0.85, "P11": 0.7, "P12": 0.5 },
+      "theme": "clima"
     },
     {
       "id": "S8.10",
@@ -1198,7 +1318,9 @@
       "title": "Restringir l'accés motoritzat i limitar velocitat de bicis al Parc de la Mitjana",
       "curves": "FD000FBE0EEA",
       "kind": "acció",
-      "exposure": { "P1": 0.8, "P2": 0.55, "P6": 0.8, "P7": 0.55, "P8": 0.75, "P10": 0.55, "P11": 0.9, "P12": 0.95 }
+      "exposure": { "P1": 0.8, "P2": 0.55, "P6": 0.8, "P7": 0.55, "P8": 0.75, "P10": 0.55, "P11": 0.9, "P12": 0.95 },
+      "param": { "label": "Límit bicis (km/h)", "min": 10, "max": 20, "step": 5, "default": 15 },
+      "theme": "medi-ambient"
     },
     {
       "id": "S8.11",
@@ -1207,16 +1329,19 @@
       "title": "Talar arbrat viari envellit amb risc de caiguda i replantar a la tardor següent",
       "curves": "ABDBAACACAAB",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.45, "P3": 0.35, "P4": 0.55, "P5": 0.45, "P6": 0.8, "P7": 0.5, "P8": 0.65, "P9": 0.4, "P10": 0.75, "P11": 0.75, "P12": 0.55 }
+      "exposure": { "P1": 0.85, "P4": 0.55, "P6": 0.8, "P7": 0.5, "P8": 0.65, "P10": 0.75, "P11": 0.75, "P12": 0.55 },
+      "theme": "medi-ambient"
     },
     {
       "id": "S8.12",
       "tier": "G4",
       "sector": "S8",
-      "title": "Pla «Lleida Verd 2030»: renaturalitzar places dures i plantar 5.000 arbres",
+      "title": "Pla «Lleida Verd 2030»: renaturalitzar places dures i plantar arbres",
       "curves": "FFEEEFEFCFFF",
       "kind": "acció",
-      "exposure": { "P1": 0.95, "P2": 0.7, "P3": 0.45, "P4": 0.65, "P5": 0.6, "P6": 0.95, "P7": 0.6, "P8": 0.75, "P9": 0.55, "P10": 0.95, "P11": 0.85, "P12": 0.8 }
+      "exposure": { "P1": 0.95, "P2": 0.7, "P4": 0.65, "P5": 0.6, "P6": 0.95, "P7": 0.6, "P8": 0.75, "P9": 0.55, "P10": 0.95, "P11": 0.85, "P12": 0.8 },
+      "param": { "label": "Arbres plantats", "min": 1000, "max": 8000, "step": 1000, "default": 5000 },
+      "theme": "medi-ambient"
     },
     {
       "id": "S8.13",
@@ -1225,7 +1350,8 @@
       "title": "Blindar la protecció agrària del sòl de l'Horta davant macroprojectes",
       "curves": "EEDEDEFDDEEE",
       "kind": "acció",
-      "exposure": { "P1": 0.55, "P2": 0.65, "P3": 0.35, "P4": 0.55, "P5": 0.55, "P6": 0.65, "P7": 1.0, "P8": 0.4, "P9": 0.4, "P10": 0.6, "P11": 0.65, "P12": 0.7 }
+      "exposure": { "P1": 0.55, "P2": 0.65, "P4": 0.55, "P5": 0.55, "P6": 0.65, "P7": 1.0, "P10": 0.6, "P11": 0.65, "P12": 0.7 },
+      "theme": "horta"
     },
     {
       "id": "S8.14",
@@ -1234,7 +1360,8 @@
       "title": "Renaturalització ecològica i millora d'accessos de la llera del riu Segre",
       "curves": "FFEEEFEE0FFF",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.8, "P3": 0.4, "P4": 0.5, "P5": 0.5, "P6": 0.85, "P7": 0.7, "P8": 0.7, "P10": 0.75, "P11": 1.0, "P12": 0.9 }
+      "exposure": { "P1": 0.75, "P2": 0.8, "P4": 0.5, "P5": 0.5, "P6": 0.85, "P7": 0.7, "P8": 0.7, "P10": 0.75, "P11": 1.0, "P12": 0.9 },
+      "theme": "medi-ambient"
     },
     {
       "id": "S8.15",
@@ -1243,7 +1370,8 @@
       "title": "Crear comunitats energètiques solars a cobertes municipals amb tarifa social",
       "curves": "FEEEEFEEDFDE",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.65, "P3": 0.4, "P4": 0.65, "P5": 0.65, "P6": 0.75, "P7": 0.65, "P8": 0.65, "P9": 0.4, "P10": 1.0, "P11": 0.35, "P12": 0.55 }
+      "exposure": { "P1": 0.75, "P2": 0.65, "P4": 0.65, "P5": 0.65, "P6": 0.75, "P7": 0.65, "P8": 0.65, "P10": 1.0, "P12": 0.55 },
+      "theme": "clima"
     },
     {
       "id": "S9.01",
@@ -1252,7 +1380,8 @@
       "title": "Campanya de tinença responsable: diluir amb aigua l'orina canina a façanes",
       "curves": "FD0FFF0F0EED",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.4, "P4": 0.85, "P5": 0.75, "P6": 0.7, "P8": 0.75, "P10": 0.6, "P11": 1.0, "P12": 0.35 }
+      "exposure": { "P1": 0.85, "P4": 0.85, "P5": 0.75, "P6": 0.7, "P8": 0.75, "P10": 0.6, "P11": 1.0 },
+      "theme": "animals"
     },
     {
       "id": "S9.02",
@@ -1261,7 +1390,8 @@
       "title": "Debatre el respecte a les zones infantils lliures de gossos deslligats",
       "curves": "A0CC0A0A0BEB",
       "kind": "debat",
-      "exposure": { "P1": 0.7, "P4": 0.35, "P5": 0.35, "P6": 1.0, "P8": 0.7, "P10": 0.55, "P11": 0.95, "P12": 0.4 }
+      "exposure": { "P1": 0.7, "P6": 1.0, "P8": 0.7, "P10": 0.55, "P11": 0.95 },
+      "theme": "animals"
     },
     {
       "id": "S9.03",
@@ -1270,16 +1400,18 @@
       "title": "Sensibilitzar sobre els problemes de salubritat d'alimentar coloms a les places",
       "curves": "BC0AAABB0BB0",
       "kind": "acció",
-      "exposure": { "P1": 0.8, "P2": 0.35, "P4": 0.75, "P5": 0.8, "P6": 0.7, "P7": 0.45, "P8": 0.6, "P10": 0.65, "P11": 0.6 }
+      "exposure": { "P1": 0.8, "P4": 0.75, "P5": 0.8, "P6": 0.7, "P8": 0.6, "P10": 0.65, "P11": 0.6 },
+      "theme": "animals"
     },
     {
       "id": "S9.04",
       "tier": "C1",
       "sector": "S9",
-      "title": "Promoure l'acollida temporal d'animals abandonats de la protectora local",
+      "title": "Campanya municipal d'acollida temporal d'animals de la protectora",
       "curves": "EEDD0EEE0EF0",
       "kind": "acció",
-      "exposure": { "P1": 0.65, "P2": 0.6, "P3": 0.35, "P4": 0.35, "P6": 0.65, "P7": 0.5, "P8": 0.55, "P10": 0.55, "P11": 1.0 }
+      "exposure": { "P1": 0.65, "P2": 0.6, "P6": 0.65, "P7": 0.5, "P8": 0.55, "P10": 0.55, "P11": 1.0 },
+      "theme": "animals"
     },
     {
       "id": "S9.05",
@@ -1288,7 +1420,8 @@
       "title": "Organitzar jornades d'educació i socialització canina gratuïtes als Camps Elisis",
       "curves": "EEDEDFDE0DFE",
       "kind": "acció",
-      "exposure": { "P1": 0.65, "P2": 0.5, "P3": 0.35, "P4": 0.4, "P6": 0.75, "P7": 0.4, "P8": 0.65, "P10": 0.5, "P11": 1.0, "P12": 0.4 }
+      "exposure": { "P1": 0.65, "P2": 0.5, "P6": 0.75, "P8": 0.65, "P10": 0.5, "P11": 1.0 },
+      "theme": "animals"
     },
     {
       "id": "S9.06",
@@ -1297,7 +1430,8 @@
       "title": "Gestió comunitària ètica (mètode CER) de colònies felines als barris",
       "curves": "EEDEDEED0EF0",
       "kind": "acció",
-      "exposure": { "P1": 0.65, "P2": 0.55, "P3": 0.35, "P4": 0.45, "P5": 0.4, "P6": 0.6, "P7": 0.55, "P8": 0.45, "P10": 0.65, "P11": 1.0 }
+      "exposure": { "P1": 0.65, "P2": 0.55, "P6": 0.6, "P7": 0.55, "P10": 0.65, "P11": 1.0 },
+      "theme": "animals"
     },
     {
       "id": "S9.07",
@@ -1306,7 +1440,8 @@
       "title": "Debatre la regulació i limitació d'accés de gossos en parcs amb alta pressió",
       "curves": "EC0DDE0E0CAD",
       "kind": "debat",
-      "exposure": { "P1": 0.75, "P2": 0.4, "P4": 0.4, "P5": 0.45, "P6": 0.85, "P8": 0.65, "P10": 0.55, "P11": 1.0, "P12": 0.4 }
+      "exposure": { "P1": 0.75, "P6": 0.85, "P8": 0.65, "P10": 0.55, "P11": 1.0 },
+      "theme": "animals"
     },
     {
       "id": "S9.08",
@@ -1315,8 +1450,9 @@
       "title": "Construir àrees d'esbarjo caní tancades amb ombra i fonts d'aigua",
       "curves": "FDDEDFDF0EFE",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.45, "P3": 0.35, "P4": 0.45, "P6": 0.8, "P7": 0.35, "P8": 0.65, "P10": 0.6, "P11": 1.0, "P12": 0.4 },
-      "param": { "label": "Àrees noves", "min": 4, "max": 16, "step": 4, "default": 12 }
+      "exposure": { "P1": 0.75, "P6": 0.8, "P8": 0.65, "P10": 0.6, "P11": 1.0 },
+      "param": { "label": "Àrees noves", "min": 4, "max": 16, "step": 4, "default": 12 },
+      "theme": "animals"
     },
     {
       "id": "S9.09",
@@ -1325,8 +1461,9 @@
       "title": "Implantar cens genètic d'ADN caní per sancionar la no recollida d'excrements",
       "curves": "FC0FFFCF0EAD",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.4, "P4": 0.65, "P5": 0.55, "P6": 0.8, "P7": 0.45, "P8": 0.85, "P10": 0.6, "P11": 1.0, "P12": 0.35 },
-      "param": { "label": "Multa (€)", "min": 100, "max": 300, "step": 50, "default": 150 }
+      "exposure": { "P1": 0.85, "P4": 0.65, "P5": 0.55, "P6": 0.8, "P8": 0.85, "P10": 0.6, "P11": 1.0 },
+      "param": { "label": "Multa (€)", "min": 100, "max": 300, "step": 50, "default": 150 },
+      "theme": "animals"
     },
     {
       "id": "S9.10",
@@ -1335,8 +1472,9 @@
       "title": "Habilitar franges horàries nocturnes i matinals de gossos deslligats als parcs",
       "curves": "BDC00B0BCCFB",
       "kind": "acció",
-      "exposure": { "P1": 0.7, "P2": 0.4, "P3": 0.35, "P6": 0.85, "P8": 0.7, "P9": 0.35, "P10": 0.5, "P11": 1.0, "P12": 0.5 },
-      "param": { "label": "Inici franja nit (h)", "min": 20, "max": 23, "step": 1, "default": 21 }
+      "exposure": { "P1": 0.7, "P6": 0.85, "P8": 0.7, "P10": 0.5, "P11": 1.0, "P12": 0.5 },
+      "param": { "label": "Inici franja nit (h)", "min": 20, "max": 23, "step": 1, "default": 21 },
+      "theme": "animals"
     },
     {
       "id": "S9.11",
@@ -1345,7 +1483,8 @@
       "title": "Permetre l'accés de gossos lligats i amb morrió als autobusos urbans",
       "curves": "XEDDDCDB0DFD",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.55, "P3": 0.4, "P4": 0.35, "P5": 0.35, "P6": 0.55, "P8": 0.75, "P10": 0.65, "P11": 1.0, "P12": 0.4 }
+      "exposure": { "P1": 0.75, "P2": 0.55, "P6": 0.55, "P8": 0.75, "P10": 0.65, "P11": 1.0 },
+      "theme": "animals"
     },
     {
       "id": "S9.12",
@@ -1354,7 +1493,8 @@
       "title": "Crear Parc Metropolità d'Oci Inclusiu i grans zones canines a la riba del Segre",
       "curves": "FFEEEFEF0FFF",
       "kind": "acció",
-      "exposure": { "P1": 0.8, "P2": 0.65, "P3": 0.4, "P4": 0.4, "P5": 0.4, "P6": 0.9, "P7": 0.5, "P8": 0.8, "P10": 0.75, "P11": 1.0, "P12": 0.75 }
+      "exposure": { "P1": 0.8, "P2": 0.65, "P6": 0.9, "P7": 0.5, "P8": 0.8, "P10": 0.75, "P11": 1.0, "P12": 0.75 },
+      "theme": "animals"
     },
     {
       "id": "S9.13",
@@ -1363,7 +1503,8 @@
       "title": "Construir nou Centre Municipal de Benestar Animal i Adopció a l'Horta",
       "curves": "EEDDDFEE0EFD",
       "kind": "acció",
-      "exposure": { "P1": 0.65, "P2": 0.6, "P3": 0.35, "P4": 0.4, "P5": 0.4, "P6": 0.65, "P7": 0.75, "P8": 0.55, "P10": 0.6, "P11": 1.0, "P12": 0.45 }
+      "exposure": { "P1": 0.65, "P2": 0.6, "P6": 0.65, "P7": 0.75, "P8": 0.55, "P10": 0.6, "P11": 1.0 },
+      "theme": "animals"
     },
     {
       "id": "S9.14",
@@ -1372,7 +1513,8 @@
       "title": "Prohibir la presència d'animals de companyia a les places dures monumentals",
       "curves": "EBCEDECE0BAD",
       "kind": "acció",
-      "exposure": { "P1": 0.75, "P2": 0.4, "P3": 0.35, "P4": 0.65, "P5": 0.6, "P6": 0.65, "P8": 0.6, "P10": 0.55, "P11": 1.0, "P12": 0.35 }
+      "exposure": { "P1": 0.75, "P4": 0.65, "P5": 0.6, "P6": 0.65, "P8": 0.6, "P10": 0.55, "P11": 1.0 },
+      "theme": "animals"
     },
     {
       "id": "S9.15",
@@ -1381,7 +1523,8 @@
       "title": "Segell voluntari «Lleida Pet-Friendly» per a comerços, bars i equipaments",
       "curves": "CEDEFXDC0DFD",
       "kind": "acció",
-      "exposure": { "P1": 0.55, "P2": 0.5, "P3": 0.35, "P4": 0.85, "P5": 0.9, "P6": 0.55, "P7": 0.4, "P8": 0.65, "P10": 0.5, "P11": 1.0, "P12": 0.4 }
+      "exposure": { "P1": 0.55, "P2": 0.5, "P4": 0.85, "P5": 0.9, "P6": 0.55, "P8": 0.65, "P10": 0.5, "P11": 1.0 },
+      "theme": "animals"
     },
     {
       "id": "S10.01",
@@ -1390,25 +1533,28 @@
       "title": "Debatre el respecte als horaris de descans i bricolatge als blocs de pisos",
       "curves": "AAA00A0B0AB0",
       "kind": "debat",
-      "exposure": { "P1": 0.9, "P2": 0.5, "P3": 0.85, "P6": 0.8, "P8": 0.5, "P10": 0.75, "P11": 0.4 }
+      "exposure": { "P1": 0.9, "P2": 0.5, "P3": 0.85, "P6": 0.8, "P8": 0.5, "P10": 0.75 },
+      "theme": "convivència"
     },
     {
       "id": "S10.02",
       "tier": "C1",
       "sector": "S10",
-      "title": "Promoure pactes de bona veïnatge i avís previ d'obres o celebracions a l'escala",
+      "title": "Campanya municipal de pactes de bon veïnatge i avís previ d'obres a l'escala",
       "curves": "FEFDDF0E0FD0",
       "kind": "acció",
-      "exposure": { "P1": 0.9, "P2": 0.65, "P3": 0.75, "P4": 0.4, "P5": 0.4, "P6": 0.8, "P8": 0.55, "P10": 0.8, "P11": 0.4 }
+      "exposure": { "P1": 0.9, "P2": 0.65, "P3": 0.75, "P6": 0.8, "P8": 0.55, "P10": 0.8 },
+      "theme": "convivència"
     },
     {
       "id": "S10.03",
       "tier": "C1",
       "sector": "S10",
-      "title": "Utilitzar l'App de La Paeria per reportar incidències reals de via pública",
+      "title": "Millorar l'App de La Paeria per reportar incidències amb resposta en 72 hores",
       "curves": "FEEEEFEFEEEF",
       "kind": "acció",
-      "exposure": { "P1": 0.7, "P2": 0.65, "P3": 0.6, "P4": 0.7, "P5": 0.6, "P6": 0.75, "P7": 0.65, "P8": 0.9, "P9": 0.65, "P10": 0.75, "P11": 0.65, "P12": 0.85 }
+      "exposure": { "P1": 0.7, "P2": 0.65, "P3": 0.6, "P4": 0.7, "P5": 0.6, "P6": 0.75, "P7": 0.65, "P8": 0.9, "P9": 0.65, "P10": 0.75, "P11": 0.65, "P12": 0.85 },
+      "theme": "participació"
     },
     {
       "id": "S10.04",
@@ -1417,7 +1563,8 @@
       "title": "Debatre la convivència entre estudiants i famílies en blocs residencials de Cappont",
       "curves": "AEB00A0B0A00",
       "kind": "debat",
-      "exposure": { "P1": 0.85, "P2": 1.0, "P3": 0.65, "P6": 0.8, "P8": 0.4, "P10": 0.7 }
+      "exposure": { "P1": 0.85, "P2": 1.0, "P3": 0.65, "P6": 0.8, "P10": 0.7 },
+      "theme": "convivència"
     },
     {
       "id": "S10.05",
@@ -1426,25 +1573,29 @@
       "title": "Crear comissions de mediació comunitària a escales i comunitats de veïns",
       "curves": "FEFDDF0F0FE0",
       "kind": "acció",
-      "exposure": { "P1": 0.9, "P2": 0.6, "P3": 0.65, "P4": 0.4, "P5": 0.4, "P6": 0.8, "P8": 0.6, "P10": 0.95, "P11": 0.45 }
+      "exposure": { "P1": 0.9, "P2": 0.6, "P3": 0.65, "P6": 0.8, "P8": 0.6, "P10": 0.95 },
+      "theme": "convivència"
     },
     {
       "id": "S10.06",
       "tier": "C2",
       "sector": "S10",
-      "title": "Organitzar «Sopar de Veïns al Carrer» tallant un tram de via un dissabte",
+      "title": "Autoritzar i facilitar «Sopars de Veïns al Carrer» tallant trams un dissabte",
       "curves": "FFEEDFCFBFDD",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.75, "P3": 0.55, "P4": 0.5, "P5": 0.65, "P6": 0.85, "P7": 0.4, "P8": 0.6, "P9": 0.45, "P10": 0.9, "P11": 0.45, "P12": 0.4 }
+      "exposure": { "P1": 0.85, "P2": 0.75, "P3": 0.55, "P4": 0.5, "P5": 0.65, "P6": 0.85, "P8": 0.6, "P10": 0.9 },
+      "theme": "convivència"
     },
     {
       "id": "S10.07",
       "tier": "C2",
       "sector": "S10",
-      "title": "Impulsar cooperativa d'habitatge en cessió d'ús entre joves i famílies",
+      "title": "Cedir sòl municipal a cooperatives d'habitatge en cessió d'ús per a joves i famílies",
       "curves": "EFEEDFDE0FDE",
       "kind": "acció",
-      "exposure": { "P1": 0.55, "P2": 0.95, "P3": 0.45, "P4": 0.4, "P5": 0.4, "P6": 0.9, "P7": 0.45, "P8": 0.6, "P10": 1.0, "P11": 0.35, "P12": 0.45 }
+      "exposure": { "P1": 0.55, "P2": 0.95, "P6": 0.9, "P8": 0.6, "P10": 1.0 },
+      "param": { "label": "Solars cedits", "min": 1, "max": 5, "step": 1, "default": 2 },
+      "theme": "habitatge"
     },
     {
       "id": "S10.08",
@@ -1454,7 +1605,8 @@
       "curves": "FFEEEFFFDFEF",
       "kind": "acció",
       "exposure": { "P1": 0.85, "P2": 0.8, "P3": 0.55, "P4": 0.7, "P5": 0.65, "P6": 0.85, "P7": 0.75, "P8": 0.8, "P9": 0.5, "P10": 0.95, "P11": 0.6, "P12": 0.7 },
-      "param": { "label": "Partida (milers €)", "min": 250, "max": 1500, "step": 250, "default": 750 }
+      "param": { "label": "Partida (milers €)", "min": 250, "max": 1500, "step": 250, "default": 750 },
+      "theme": "participació"
     },
     {
       "id": "S10.09",
@@ -1463,7 +1615,8 @@
       "title": "Servei Municipal de Mediació de Conflictes Veïnals gratuït en 48 hores",
       "curves": "FEEEFFEFDFED",
       "kind": "acció",
-      "exposure": { "P1": 0.9, "P2": 0.7, "P3": 0.7, "P4": 0.65, "P5": 0.75, "P6": 0.85, "P7": 0.45, "P8": 0.65, "P9": 0.4, "P10": 1.0, "P11": 0.55, "P12": 0.4 }
+      "exposure": { "P1": 0.9, "P2": 0.7, "P3": 0.7, "P4": 0.65, "P5": 0.75, "P6": 0.85, "P8": 0.65, "P10": 1.0, "P11": 0.55 },
+      "theme": "convivència"
     },
     {
       "id": "S10.10",
@@ -1472,7 +1625,9 @@
       "title": "Establir moratòria de nous habitatges d'ús turístic al Centre Històric i Zona Alta",
       "curves": "FFECBF0E0FDD",
       "kind": "acció",
-      "exposure": { "P1": 0.85, "P2": 0.85, "P3": 0.55, "P4": 0.6, "P5": 0.75, "P6": 0.75, "P8": 0.45, "P10": 1.0, "P11": 0.35, "P12": 0.35 }
+      "exposure": { "P1": 0.85, "P2": 0.85, "P3": 0.55, "P4": 0.6, "P5": 0.75, "P6": 0.75, "P10": 1.0 },
+      "param": { "label": "Durada moratòria (anys)", "min": 1, "max": 5, "step": 1, "default": 2 },
+      "theme": "habitatge"
     },
     {
       "id": "S10.11",
@@ -1481,7 +1636,8 @@
       "title": "Prioritzar la tramitació digital municipal reduint les franges d'atenció presencial",
       "curves": "AFFDEEAAEADE",
       "kind": "acció",
-      "exposure": { "P1": 1.0, "P2": 0.75, "P3": 0.55, "P4": 0.6, "P5": 0.55, "P6": 0.6, "P7": 0.75, "P8": 0.8, "P9": 0.5, "P10": 0.95, "P11": 0.35, "P12": 0.45 }
+      "exposure": { "P1": 1.0, "P2": 0.75, "P3": 0.55, "P4": 0.6, "P5": 0.55, "P6": 0.6, "P7": 0.75, "P8": 0.8, "P9": 0.5, "P10": 0.95 },
+      "theme": "participació"
     },
     {
       "id": "S10.12",
@@ -1490,17 +1646,19 @@
       "title": "Pla Integral de Rehabilitació del Centre Històric i Mariola (ascensors i clima)",
       "curves": "FFFFFFDFDFDE",
       "kind": "acció",
-      "exposure": { "P1": 0.95, "P2": 0.75, "P3": 0.55, "P4": 0.75, "P5": 0.65, "P6": 0.85, "P7": 0.4, "P8": 1.0, "P9": 0.45, "P10": 1.0, "P11": 0.45, "P12": 0.5 }
+      "exposure": { "P1": 0.95, "P2": 0.75, "P3": 0.55, "P4": 0.75, "P5": 0.65, "P6": 0.85, "P8": 1.0, "P10": 1.0, "P12": 0.5 },
+      "theme": "habitatge"
     },
     {
       "id": "S10.13",
       "tier": "G4",
       "sector": "S10",
-      "title": "Impulsar 500 pisos públics de lloguer assequible per a joves i llars vulnerables",
+      "title": "Impulsar pisos públics de lloguer assequible per a joves i llars vulnerables",
       "curves": "EFFEEFDFEFDE",
       "kind": "acció",
-      "exposure": { "P1": 0.65, "P2": 1.0, "P3": 0.5, "P4": 0.5, "P5": 0.45, "P6": 0.85, "P7": 0.45, "P8": 0.7, "P9": 0.4, "P10": 1.0, "P11": 0.35, "P12": 0.4 },
-      "param": { "label": "Habitatges promoguts", "min": 200, "max": 800, "step": 100, "default": 500 }
+      "exposure": { "P1": 0.65, "P2": 1.0, "P3": 0.5, "P4": 0.5, "P6": 0.85, "P8": 0.7, "P10": 1.0 },
+      "param": { "label": "Habitatges promoguts", "min": 200, "max": 800, "step": 100, "default": 500 },
+      "theme": "habitatge"
     },
     {
       "id": "S10.14",
@@ -1509,8 +1667,9 @@
       "title": "Aplicar recàrrec de l'IBI a grans tenidors amb habitatges buits de manera continuada",
       "curves": "EFEEDFCEDFDD",
       "kind": "acció",
-      "exposure": { "P1": 0.65, "P2": 0.9, "P3": 0.45, "P4": 0.6, "P5": 0.55, "P6": 0.8, "P7": 0.45, "P8": 0.55, "P9": 0.35, "P10": 1.0, "P11": 0.35, "P12": 0.35 },
-      "param": { "label": "Recàrrec IBI (%)", "min": 50, "max": 150, "step": 25, "default": 100 }
+      "exposure": { "P1": 0.65, "P2": 0.9, "P4": 0.6, "P5": 0.55, "P6": 0.8, "P8": 0.55, "P10": 1.0 },
+      "param": { "label": "Recàrrec IBI (%)", "min": 50, "max": 150, "step": 25, "default": 100 },
+      "theme": "fiscalitat"
     },
     {
       "id": "S10.15",
@@ -1519,7 +1678,8 @@
       "title": "Crear Assemblea Ciutadana amb avaluació prèvia d'impacte social i urbà",
       "curves": "FFFFFFFFEFEF",
       "kind": "acció",
-      "exposure": { "P1": 0.8, "P2": 0.8, "P3": 0.65, "P4": 0.75, "P5": 0.75, "P6": 0.8, "P7": 0.75, "P8": 0.8, "P9": 0.65, "P10": 0.9, "P11": 0.65, "P12": 0.75 }
+      "exposure": { "P1": 0.8, "P2": 0.8, "P3": 0.65, "P4": 0.75, "P5": 0.75, "P6": 0.8, "P7": 0.75, "P8": 0.8, "P9": 0.65, "P10": 0.9, "P11": 0.65, "P12": 0.75 },
+      "theme": "participació"
     }
   ]
 }
