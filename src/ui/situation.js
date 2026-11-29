@@ -6,6 +6,7 @@ import { avatarHtml, PROFILE_LABEL } from './avatars.js';
 import { paramInfo } from './actionCatalog.js';
 import { needsOf } from '../engine/why.js';
 import { situationOptions } from '../engine/situations.js';
+import { ICON } from './icons.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const firstName = (name) => String(name).split(' ')[0];
@@ -22,7 +23,7 @@ export function showSituation({ model, state, situation, scene, onChoose, onLate
     const p = model.profiles.find((x) => x.id === s.pid);
     return `<div class="face face--${s.who}">${avatarHtml(s.pid, state.profiles[s.pid])}
       <div><b>${esc(PROFILE_LABEL[s.pid] ?? s.pid)}</b><span>${esc(firstName(s.citizen.name))}${s.citizen.age ? `, ${s.citizen.age}` : ''}</span><br>
-      <span class="face__needs">${esc(needsOf(p).slice(0, 3).join(' · '))}</span></div></div>`;
+      <span class="face__needs">${esc(needsOf(p).slice(0, 2).join(' · '))}</span></div></div>`;
   };
   const bubble = (l, k) => {
     const s = byWho[l.who];
@@ -47,8 +48,8 @@ export function showSituation({ model, state, situation, scene, onChoose, onLate
   dlg.setAttribute('aria-labelledby', 'sit-t');
   dlg.innerHTML = `
     <header class="debate__head">
-      <p>Situació · ${esc(zone.id)} ${esc(zone.name)}</p>
       <h2 id="sit-t">${esc(situation.title)}</h2>
+      <p class="debate__where">${ICON.pin}${esc(zone.id)} · ${esc(zone.name)}</p>
       <p class="sit__context">${esc(situation.context)}</p>
     </header>
     <div class="debate__faces debate__faces--${scene.speakers.length}">${scene.speakers.map(face).join('')}</div>

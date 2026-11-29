@@ -18,7 +18,7 @@ export const INDICATORS = [
   { id: 'nit', name: 'Seguretat de nit', weights: { P3: 3, P10: 1, P1: 1, P8: 1 } },
   { id: 'descans', name: 'Descans', weights: { P1: 2, P6: 2, P10: 1 } },
   { id: 'economia', name: 'Vida econòmica', weights: { P4: 2, P5: 2, P9: 1, P7: 1 } },
-  { id: 'espai', name: 'Espai per a tothom', weights: { P8: 2, P1: 1, P6: 1, P11: 1, P12: 1, P2: 1 } },
+  { id: 'espai', name: 'Espai públic', weights: { P8: 2, P1: 1, P6: 1, P11: 1, P12: 1, P2: 1 } },
 ];
 
 const weighted = (weights, value) => {

@@ -1,16 +1,15 @@
 // Decision view: headline + AI summary, one card per affected group explaining why
-// (verdict, need, reason, engine factors), who is not affected, priorities, voices,
+// (verdict, need, reason, engine factors), who is not affected, voices,
 // and a collapsible "Com s'ha calculat" with the bars and the engine steps.
 import { finalDelta } from '../engine/opinion.js';
 import { explainGroups } from '../engine/why.js';
 import { indicatorDeltas } from '../engine/indicators.js';
 import { explainDecision } from '../engine/explain.js';
 import { avatarHtml } from './avatars.js';
-import { groupRows, headline, priorities } from '../engine/summary.js';
+import { groupRows, headline } from '../engine/summary.js';
 import { ICON } from './icons.js';
 import { chatButton } from './chat.js';
 import { PROFILE_LABEL } from './avatars.js';
-import { sectorName } from './actionCatalog.js';
 import { titleOf, ROLES } from '../engine/role.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -79,7 +78,6 @@ export function renderDecisionView(el, { model, state, entry, city, onClose, onC
   const opening = el.dataset.turn !== String(entry.turn);
   const d = model.decisionsById[entry.decisionId];
   const zone = model.zonesById[entry.zoneId];
-  const pr = priorities(model, state.log, entry.turn);
   const updated = Object.values(entry.adjust).some(Boolean);
   const hadFocus = !opening && el.contains(document.activeElement);
   const scroll = el.scrollTop;
@@ -90,7 +88,7 @@ export function renderDecisionView(el, { model, state, entry, city, onClose, onC
   const chatPid = onChat ? [...entry.samples].sort((x, y) => x.delta - y.delta)[0].pid : null;
   el.innerHTML = `
     <header class="dv-head">
-      <div><span class="decision__meta"><span class="tier-tag">${d.tier}</span>Torn ${entry.turn} · ${entry.role ? `${esc(ROLES[entry.role].name)} · ` : ''}${esc(sectorName(model, d.sector))} · ${zone.id} ${esc(zone.name)}</span>
+      <div><span class="decision__meta"><span class="tier-tag">${d.tier}</span>Torn ${entry.turn} · ${entry.role ? `${esc(ROLES[entry.role].name)} · ` : ''}${zone.id} ${esc(zone.name.split(',')[0])}</span>
       <h2 id="dv-title">${esc(titleOf(model, entry))}</h2>
       <p class="dv-headline">${esc(headline(entry, label))}${updated ? ' <span class="dv-updated">nota actualitzada</span>' : ''}</p></div>
       <button class="dv-close" aria-label="Tancar">${ICON.close}</button>
@@ -100,9 +98,7 @@ export function renderDecisionView(el, { model, state, entry, city, onClose, onC
       ${(city?.lines ?? []).map((l) => `<p>${esc(l)}</p>`).join('')}</section>
     <section><h3>Com ho viu cada grup</h3>
       <div class="gcards">${aff.map((r) => groupCard(r, state, chatPid)).join('') || '<p class="muted">Cap grup no ho nota.</p>'}</div>
-      ${off.length ? `<p class="dv-off-line">No els afecta: ${groupList(off.map((r) => r.pid))}.</p>` : ''}
-      <p class="dv-prio">${pr.prioritized.length ? `Fins ara has afavorit sobretot <b>${groupList(pr.prioritized)}</b>.` : 'De moment no has afavorit cap grup en concret.'}
-      ${pr.forgotten.length ? ` Et queden lluny <b>${groupList(pr.forgotten)}</b>.` : ' No has deixat ningú de banda.'}</p></section>
+      ${off.length ? `<p class="dv-off-line">No els afecta: ${groupList(off.map((r) => r.pid))}.</p>` : ''}</section>
     <section><h3>Què en diu la gent (${entry.voices.length})</h3>
       ${entry.voices.map((v) => `<div class="reaction${v.round ? ' reaction--round' : ''}">
         <div class="reaction__who">${esc(label(v.pid))}${v.tag ? ` · ${esc(String(v.tag).replace(/_/g, ' '))}` : ''}${v.round ? ` · ronda ${v.round}` : ''}${v.adj ? ` ${chip(v.adj)}` : ''}</div>

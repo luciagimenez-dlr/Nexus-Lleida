@@ -4,6 +4,7 @@ import { avatarHtml, PROFILE_LABEL } from './avatars.js';
 import { debateDeltas, debateChoices } from '../engine/debate.js';
 import { chatButton } from './chat.js';
 import { titleOf } from '../engine/role.js';
+import { ICON } from './icons.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const sign = (n) => (n > 0 ? `+${n}` : `${n}`);
@@ -49,8 +50,8 @@ export function showDebate({ model, state, debate, onChoose, chatOffer }) {
   dlg.setAttribute('aria-labelledby', 'debate-t');
   dlg.innerHTML = `
     <header class="debate__head">
-      <p>Debat al carrer · ${esc(zoneName)}</p>
       <h2 id="debate-t">${esc(titleOf(model, r))}</h2>
+      <p class="debate__where">${ICON.pin}Debat al carrer · ${esc(zoneName)}</p>
     </header>
     <div class="debate__faces debate__faces--${debate.speakers.length}">${debate.speakers.map(face).join('')}</div>
     <div class="debate__lines" aria-live="polite">${debate.lines.map((l, k) => bubble(l, k)).join('')}</div>

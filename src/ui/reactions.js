@@ -13,7 +13,7 @@ export function bubblesHtml(state, reactions) {
       <span>
         <span class="bubble__who"><span><b>${esc(PROFILE_LABEL[r.pid] ?? r.pid)}</b> <span class="bubble__name">${esc(r.citizen.name)}${r.citizen.age ? `, ${r.citizen.age}` : ''}</span></span>
           <span class="delta ${deltaCls(r.delta)}">${sign(r.delta)}</span></span>
-        <span class="bubble__txt">«${esc(r.txt)}»</span>
+        <span class="bubble__txt">«${esc(String(r.txt).trim())}»</span>
       </span>
     </button>`).join('');
   const close = `<button class="bubbles__close" data-close style="animation-delay:${reactions.length * 180}ms">${ICON.close}Amagar</button>`;

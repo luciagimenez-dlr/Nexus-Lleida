@@ -24,7 +24,7 @@ export function renderBars(el, model, state, { lens = null, onLens } = {}) {
     const changed = last[p.id] != null && last[p.id] !== v;
     const row = document.createElement('li');
     row.className = `profile profile--${level}${changed ? ' profile--bump' : ''}${lens === p.id ? ' profile--lens' : ''}`;
-    row.title = `${p.persona} · ${p.zone}`;
+    row.title = `${name}${age ? `, ${age}` : ''} · ${p.persona} · ${p.zone}`;
     row.tabIndex = 0;
     row.setAttribute('role', 'button');
     row.setAttribute('aria-pressed', String(lens === p.id));
@@ -33,10 +33,10 @@ export function renderBars(el, model, state, { lens = null, onLens } = {}) {
     row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
     row.innerHTML = `
       ${avatarHtml(p.id, v)}
-      <span class="profile__name"><b>${name}</b>${age ? `, ${age}` : ''} <span>· ${PROFILE_LABEL[p.id] ?? p.short}</span></span>
+      <span class="profile__name"><b>${PROFILE_LABEL[p.id] ?? p.short}</b> <span>· ${name}</span></span>
       <span class="profile__val">${v}${MOOD_LABEL[level] ? `<span class="profile__mood">${MOOD_LABEL[level]}</span>` : ''}</span>
       <span class="profile__track" role="meter" aria-valuemin="0" aria-valuemax="${SAT_MAX}" aria-valuenow="${v}"
-        aria-label="Satisfacció de ${name}"><span class="profile__fill" style="display:block;width:${(last[p.id] ?? v) / SAT_MAX * 100}%;background:${satColor(v)}"></span></span>`;
+        aria-label="Satisfacció: ${PROFILE_LABEL[p.id] ?? p.short}"><span class="profile__fill" style="display:block;width:${(last[p.id] ?? v) / SAT_MAX * 100}%;background:${satColor(v)}"></span></span>`;
     list.append(row);
     const fill = row.querySelector('.profile__fill');
     if (changed) requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = `${(v / SAT_MAX) * 100}%`; }));

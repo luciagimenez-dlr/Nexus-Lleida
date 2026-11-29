@@ -77,5 +77,5 @@ export function fallbackPhrase(phrases, tag, vars, rng, pid) {
     : phrases[PHRASE_TAG[tag]]?.length ? phrases[PHRASE_TAG[tag]]
     : phrases.default ?? own?.neutral ?? ['...'];
   const tpl = list[Math.floor(rng.next() * list.length)];
-  return tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+  return tpl.replace(/\{(\w+)\}/g, (_, k) => (k === 'landmark' ? String(vars[k] ?? '').split(' / ')[0] : vars[k] ?? ''));
 }

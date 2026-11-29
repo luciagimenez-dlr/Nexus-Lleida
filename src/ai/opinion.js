@@ -95,7 +95,7 @@ function localCity(model, state, entry) {
   const pr = priorities(model, state.log, entry.turn);
   const names = (ids) => ids.map((p) => PROFILE_LABEL[p] ?? shortOf(model, p)).join(' i ');
   return [
-    `Al voltant de ${zone.landmark} encara se'n parla.`,
+    `Al voltant de ${String(zone.landmark).split(' / ')[0]} encara se'n parla.`,
     pr.forgotten.length ? `Fins ara afavoreixes ${names(pr.prioritized) || 'pocs grups'} i deixes enrere ${names(pr.forgotten)}.`
       : `De moment no deixes enrere cap grup.`,
   ];

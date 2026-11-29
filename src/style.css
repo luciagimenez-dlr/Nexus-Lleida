@@ -393,6 +393,8 @@ dialog::backdrop { background: var(--scrim); }
 .debate[open] { animation: card-in 300ms var(--ease-out); }
 .debate__head { padding: var(--s-lg) var(--s-lg) var(--s-md); text-align: center; }
 .debate__head p { margin: 0 0 4px; color: var(--ink-muted); font-size: 15px; }
+.debate__where { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px !important; }
+.debate__where .icon { width: 16px; height: 16px; flex: none; }
 .debate__head h2 { font-size: 24px; }
 .debate__faces { display: flex; justify-content: space-between; gap: var(--s-md); padding: 0 var(--s-lg) var(--s-md); }
 .debate__faces--3 .face--c { order: 1; }
@@ -491,7 +493,6 @@ dialog::backdrop { background: var(--scrim); }
   font-family: var(--font-game); font-weight: 600; font-size: 13px; vertical-align: 1px;
 }
 .dv-updated { background: var(--fruita-soft); color: var(--fruita-text); }
-.dv-prio { margin: 6px 0; font-size: 15px; }
 .dv-l--off, .dv-off { fill: var(--ink-muted); }
 .dv-off { font-size: 12px; font-style: italic; font-family: var(--font-text); }
 .chip--pos { background: var(--segre-soft); color: var(--segre-deep); }
@@ -530,7 +531,7 @@ dialog::backdrop { background: var(--scrim); }
 
 /* ---------- Debate choice ---------- */
 .debate__choose { padding: var(--s-md) var(--s-lg) var(--s-lg); text-align: center; }
-.debate__choose h3 { margin: 0 0 4px; font-family: var(--font-game); font-size: 20px; }
+.debate__choose h3 { margin: 0 0 var(--s-md); font-family: var(--font-game); font-size: 20px; }
 .debate__how { margin: 0 auto var(--s-md); max-width: 560px; font-size: 15px; color: var(--ink-muted); }
 .debate__opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
 .debate__opt {
@@ -604,10 +605,8 @@ dialog::backdrop { background: var(--scrim); }
 @container (max-width: 640px) { .gcards { grid-template-columns: 1fr; } }
 .gcard {
   display: flex; gap: var(--s-sm); align-items: flex-start; padding: 10px 12px;
-  border: 1px solid var(--line); border-left: 4px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface);
 }
-.gcard--pos { border-left-color: var(--segre); }
-.gcard--neg { border-left-color: var(--terracota); }
 .gcard .avatar { flex: none; width: 44px; height: 44px; }
 .gcard__body { min-width: 0; }
 .gcard__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
@@ -643,7 +642,9 @@ dialog::backdrop { background: var(--scrim); }
 .sit__opt { cursor: default; justify-content: space-between; }
 .sit__opt:hover { transform: none; }
 .sit__opt .param { margin: 4px 0; }
-.sit__pick { width: 100%; height: 40px; font-size: 15px; margin-top: 6px; }
+.sit__opt b { font-family: var(--font-text); font-weight: 700; font-size: 16px; line-height: 1.35; text-wrap: pretty; }
+.sit__pick { width: 100%; height: 40px; font-size: 15px; margin-top: 6px; background: var(--surface); color: var(--segre-deep); box-shadow: inset 0 0 0 2px var(--segre); }
+.sit__pick:hover { background: var(--segre); color: var(--surface); }
 .sit__later {
   margin-top: var(--s-md); border: 0; background: none; color: var(--ink-muted); font: inherit; font-size: 14px;
   text-decoration: underline; cursor: pointer;
