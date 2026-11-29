@@ -3,6 +3,7 @@
 // and a collapsible "Com s'ha calculat" with the bars and the engine steps.
 import { finalDelta } from '../engine/opinion.js';
 import { explainGroups } from '../engine/why.js';
+import { indicatorDeltas } from '../engine/indicators.js';
 import { explainDecision } from '../engine/explain.js';
 import { avatarHtml } from './avatars.js';
 import { groupRows, headline, priorities } from '../engine/summary.js';
@@ -95,6 +96,7 @@ export function renderDecisionView(el, { model, state, entry, city, onClose, onC
       <p class="dv-headline">${esc(headline(entry, label))}${updated ? ' <span class="dv-updated">nota actualitzada</span>' : ''}</p></div>
       <button class="dv-close" aria-label="Tancar">${ICON.close}</button>
     </header>
+    <p class="dv-ind">${indicatorDeltas(entry).map((i) => `<span class="ind ind--${i.delta > 0 ? 'pos' : i.delta < 0 ? 'neg' : 'zero'}">${esc(i.name)} <b>${sign(i.delta)}</b></span>`).join('')}</p>
     <section class="dv-city"><h3>Què ha passat${city?.loading ? '…' : ''}${city?.lines?.length && !offlineLines(city) ? ' <span class="ai-tag">IA</span>' : ''}</h3>
       ${(city?.lines ?? []).map((l) => `<p>${esc(l)}</p>`).join('')}</section>
     <section><h3>Com ho viu cada grup</h3>

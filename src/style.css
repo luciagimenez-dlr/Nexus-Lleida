@@ -657,3 +657,28 @@ dialog::backdrop { background: var(--scrim); }
 .start__ai { list-style: none; margin: var(--s-lg) auto 0; padding: 0; max-width: 560px; text-align: left; font-size: 15px; color: var(--ink-muted); }
 .start__ai li { margin: 6px 0; }
 .start__ai .ai-tag { margin-right: 6px; }
+
+/* ---------- Plan v3 phase D: indicators and group lens ---------- */
+.indicators { list-style: none; margin: 0 0 var(--s-md); padding: 0 0 var(--s-sm) var(--s-sm); display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; border-bottom: 1px solid var(--line); }
+.indicator { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 6px; font-size: 13px; color: var(--ink-muted); }
+.indicator b { font-family: var(--font-game); font-weight: 600; font-size: 15px; color: var(--ink); }
+.indicator .profile__track { grid-column: 1 / 3; height: 6px; }
+.profile { cursor: pointer; }
+.profile:focus-visible { outline: 3px solid var(--segre); outline-offset: -3px; }
+.profile--lens { background: var(--segre-soft); box-shadow: inset 3px 0 0 var(--segre); }
+.lens-banner {
+  position: absolute; bottom: var(--s-lg); left: 50%; transform: translateX(-50%); z-index: 1000;
+  display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border-radius: var(--r-pill);
+  background: var(--surface); box-shadow: var(--shadow-lift); font-size: 15px; white-space: nowrap;
+}
+.lens-banner[hidden] { display: none; }
+.lens-banner button {
+  border: 1px solid var(--line-strong); background: var(--surface); border-radius: var(--r-pill); padding: 4px 12px;
+  font: inherit; font-size: 14px; cursor: pointer;
+}
+.dv-ind { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--s-sm) 0 0; }
+.ind { font-size: 13px; padding: 2px 10px; border-radius: var(--r-pill); background: var(--paper); }
+.ind--pos { background: var(--segre-soft); color: var(--segre-deep); }
+.ind--neg { background: var(--terracota-soft); color: var(--terracota-deep); }
+.profiles-head--stack { flex-direction: column; align-items: flex-start; gap: 2px; }
+.lens-banner__note { font-size: 13px; color: var(--ink-muted); }

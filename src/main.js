@@ -42,6 +42,7 @@ let city = null; // { turn, version, lines, loading }
 let roundBusy = false;
 let lastRound = { turn: 0, at: Date.now() };
 const chatOffers = new Map(); // decision turn -> { ready, open }
+let lens = null; // pid whose satisfaction the map shows, or null for the zone overall
 
 document.querySelector('#app').innerHTML = `
   <aside class="panel panel--left"></aside>
@@ -49,6 +50,7 @@ document.querySelector('#app').innerHTML = `
     <div id="map"></div>
     <div class="hud-top"><div class="xp"></div><button class="sit-btn" hidden>Situació nova</button><button class="bell" aria-label="Notificacions"></button></div>
     <section class="dview" hidden role="dialog" aria-labelledby="dv-title"></section>
+    <div class="lens-banner" hidden role="status"></div>
   </main>
   <aside class="panel panel--right"></aside>`;
 const left = document.querySelector('.panel--left');
@@ -56,6 +58,7 @@ const right = document.querySelector('.panel--right');
 const dview = document.querySelector('.dview');
 const bell = document.querySelector('.bell');
 const sitBtn = document.querySelector('.sit-btn');
+const lensBanner = document.querySelector('.lens-banner');
 const xp = document.querySelector('.xp');
 const stage = document.querySelector('.stage');
 
@@ -260,10 +263,15 @@ function render() {
     onParam: (v) => { paramValue = v; },
     onDecide: decide,
   });
-  renderBars(right, model, state);
+  renderBars(right, model, state, { lens, onLens: (pid) => { lens = pid; render(); } });
+  lensBanner.hidden = !lens;
+  if (lens) {
+    lensBanner.innerHTML = `Mires la ciutat amb els ulls de: <b>${PROFILE_LABEL[lens]}</b> <span class="lens-banner__note">blau: més satisfet · teula: menys</span> <button type="button">Treure</button>`;
+    lensBanner.querySelector('button').onclick = () => { lens = null; render(); };
+  }
   renderXp(xp, model, state);
   sitBtn.hidden = busy || !situationDue(SITUATIONS, state);
-  map.update(state, selectedZone);
+  map.update(state, selectedZone, lens ? { pid: lens, label: PROFILE_LABEL[lens] } : null);
 }
 
 render();

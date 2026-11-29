@@ -3,6 +3,8 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { satColor } from './satColor.js';
 
+export const LENS_GAIN = 5;
+
 export function createMap(el, { geojson, provisional, model, onSelect }) {
   const map = L.map(el, { zoomControl: true }).setView([41.6176, 0.62], 14);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -12,13 +14,16 @@ export function createMap(el, { geojson, provisional, model, onSelect }) {
 
   let selected = null;
   let overall = {};
+  let lensLabel = null; // group name when the map shows one group's satisfaction
   const layers = {};
 
   const style = (id) => ({
     color: id === selected ? '#1d6a85' : '#fffbf5',
     weight: id === selected ? 4 : 2,
-    fillColor: satColor(overall[id] ?? 500),
-    fillOpacity: id === selected ? 0.6 : 0.45,
+    // Lens: one group's changes are small on a 0-1000 scale, so its colour is
+    // stretched LENS_GAIN times around the start value (the tooltip shows the real number).
+    fillColor: satColor(lensLabel ? 500 + ((overall[id] ?? 500) - 500) * LENS_GAIN : overall[id] ?? 500),
+    fillOpacity: lensLabel ? 0.65 : id === selected ? 0.6 : 0.45,
   });
 
   const zonesLayer = L.geoJSON(geojson, {
@@ -27,7 +32,8 @@ export function createMap(el, { geojson, provisional, model, onSelect }) {
       layers[id] = layer;
       const z = model.zonesById[id];
       const name = feature.properties.name ?? z?.name ?? id;
-      layer.bindTooltip(`<b>${id} · ${name}</b>${z ? `<br>${z.landmark}` : ''}`, { sticky: true, direction: 'top', offset: [0, -12], className: 'zone-tip' });
+      layer.bindTooltip(() => `<b>${id} · ${name}</b>${z ? `<br>${z.landmark}` : ''}<br>${lensLabel ? `${lensLabel}: ` : 'Satisfacció: '}<b>${Math.round(overall[id] ?? 500)}</b>`,
+        { sticky: true, direction: 'top', offset: [0, -12], className: 'zone-tip' });
       layer.on('click', () => onSelect(id));
       // Keyboard: zones are focusable SVG paths (Enter/Space selects).
       layer.on('add', () => {
@@ -124,9 +130,11 @@ export function createMap(el, { geojson, provisional, model, onSelect }) {
     showBubbles,
     showChips,
     hideBubbles,
-    update(state, selectedZone) {
+    // lens: { pid, label } colours each zone by that group's satisfaction there.
+    update(state, selectedZone, lens = null) {
       selected = selectedZone;
-      overall = Object.fromEntries(Object.entries(state.zones).map(([id, z]) => [id, z.overall]));
+      lensLabel = lens?.label ?? null;
+      overall = Object.fromEntries(Object.entries(state.zones).map(([id, z]) => [id, lens ? z.sat[lens.pid] : z.overall]));
       restyle();
       layers[selected]?.bringToFront();
     },

@@ -1,13 +1,20 @@
-// Right panel: the 12 profiles with face, satisfaction bar and mood word.
+// Right panel: city indicators, then the 12 profiles with face, satisfaction bar and
+// mood word. Clicking a profile toggles the map lens on that group (onLens(pid|null)).
 import { SAT_MAX } from '../engine/model.js';
 import { satColor, satLevel, MOOD_LABEL } from './satColor.js';
 import { avatarHtml, personaOf, PROFILE_LABEL } from './avatars.js';
+import { indicatorValues } from '../engine/indicators.js';
 
 let last = {};
 
-export function renderBars(el, model, state) {
+export function renderBars(el, model, state, { lens = null, onLens } = {}) {
   el.innerHTML = `
-    <div class="profiles-head"><h2>El veïnat</h2><p>satisfacció 0–1000</p></div>
+    <ul class="indicators" aria-label="Indicadors de ciutat">${indicatorValues(state.profiles).map((i) => `
+      <li class="indicator"><span>${i.name}</span><b>${i.value}</b>
+        <span class="profile__track" role="meter" aria-valuemin="0" aria-valuemax="${SAT_MAX}" aria-valuenow="${i.value}" aria-label="${i.name}">
+          <span class="profile__fill" style="display:block;width:${(i.value / SAT_MAX) * 100}%;background:${satColor(i.value)}"></span></span></li>`).join('')}
+    </ul>
+    <div class="profiles-head profiles-head--stack"><h2>El veïnat</h2><p>Clica un grup per veure el mapa amb els seus ulls.</p></div>
     <ul class="profiles" role="list"></ul>`;
   const list = el.querySelector('.profiles');
   for (const p of model.profiles) {
@@ -16,8 +23,14 @@ export function renderBars(el, model, state) {
     const { name, age } = personaOf(p);
     const changed = last[p.id] != null && last[p.id] !== v;
     const row = document.createElement('li');
-    row.className = `profile profile--${level}${changed ? ' profile--bump' : ''}`;
+    row.className = `profile profile--${level}${changed ? ' profile--bump' : ''}${lens === p.id ? ' profile--lens' : ''}`;
     row.title = `${p.persona} · ${p.zone}`;
+    row.tabIndex = 0;
+    row.setAttribute('role', 'button');
+    row.setAttribute('aria-pressed', String(lens === p.id));
+    const toggle = () => onLens?.(lens === p.id ? null : p.id);
+    row.addEventListener('click', toggle);
+    row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
     row.innerHTML = `
       ${avatarHtml(p.id, v)}
       <span class="profile__name"><b>${name}</b>${age ? `, ${age}` : ''} <span>· ${PROFILE_LABEL[p.id] ?? p.short}</span></span>
