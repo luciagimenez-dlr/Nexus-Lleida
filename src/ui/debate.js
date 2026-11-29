@@ -1,7 +1,7 @@
 // Debate event scene: 2-3 neighbours of the zone argue in speech bubbles,
 // then the player sides with A, with B, or mediates.
 import { avatarHtml, PROFILE_LABEL } from './avatars.js';
-import { debateDeltas } from '../engine/debate.js';
+import { debateDeltas, debateChoices } from '../engine/debate.js';
 import { chatButton } from './chat.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -31,11 +31,12 @@ export function showDebate({ model, state, debate, onChoose, chatOffer }) {
       <p><b>${esc(nameOf(l.who))}${d}</b>${esc(l.txt)}</p></div>`;
   };
 
-  const options = [
-    { choice: 'a', label: `Donar la raó a ${nameOf('a')}` },
-    { choice: 'b', label: `Donar la raó a ${nameOf('b')}` },
-    { choice: 'mediate', label: 'Mediar' },
-  ];
+  // The player never talks here: they back one group (via its speaker) or mediate.
+  const group = (who) => PROFILE_LABEL[byWho[who].pid] ?? byWho[who].pid;
+  const options = debateChoices(r).filter((c) => c === 'mediate' || byWho[c]).map((choice) => ({
+    choice,
+    label: choice === 'mediate' ? 'Mediar entre tots' : `Donar suport a ${group(choice)} (${nameOf(choice)})`,
+  }));
   const optHtml = ({ choice, label }) => {
     const d = debateDeltas(r, choice);
     const parts = debate.speakers.map((s) => `${esc(nameOf(s.who))} <span class="delta ${deltaCls(d[s.pid])}">${sign(d[s.pid])}</span>`);
@@ -53,7 +54,7 @@ export function showDebate({ model, state, debate, onChoose, chatOffer }) {
     <div class="debate__faces debate__faces--${debate.speakers.length}">${debate.speakers.map(face).join('')}</div>
     <div class="debate__lines" aria-live="polite">${debate.lines.map((l, k) => bubble(l, k)).join('')}</div>
     <section class="debate__choose" aria-labelledby="debate-q">
-      <h3 id="debate-q">Què fas, alcalde?</h3>
+      <h3 id="debate-q">A quin grup dones suport, alcalde?</h3>
       <p class="debate__how">La teva postura canvia la satisfacció dels veïns del debat i dels grups que pensen com ells, a la ciutat i a ${esc(zoneName)}. Mai més d'un 30% del que va moure la decisió.</p>
       <div class="debate__opts">${options.map(optHtml).join('')}</div>
     </section>

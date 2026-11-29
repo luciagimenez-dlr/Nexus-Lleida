@@ -8,7 +8,7 @@ import { PROFILE_IDS, SAT_MIN, SAT_MAX } from './model.js';
 import { clamp } from './sample.js';
 import { zoneOverall } from './state.js';
 
-export const DEBATE_CHOICES = ['a', 'b', 'mediate'];
+export const DEBATE_CHOICES = ['a', 'b', 'c', 'mediate'];
 export const DEBATE_CAP = 0.3;
 // A third voice joins when its |delta| is at least this share of the range.
 export const THIRD_VOICE_SHARE = 0.3;
@@ -45,10 +45,17 @@ export function boundDelta(delta, original) {
 
 const scaled = (frac, original) => boundDelta(Math.round(frac * Math.abs(original)), original);
 
-// Returns {pid: delta} for the chosen option.
+// Choices available for this debate ('c' only when a third voice speaks).
+export function debateChoices(lastResult) {
+  return debateSides(lastResult).c ? DEBATE_CHOICES : DEBATE_CHOICES.filter((c) => c !== 'c');
+}
+
+// Returns {pid: delta} for the chosen option. Backing the third voice makes the
+// speaker on the opposite side (a or b) the loser.
 export function debateDeltas(lastResult, choice) {
   if (!DEBATE_CHOICES.includes(choice)) throw new Error(`Unknown debate choice ${choice}`);
   const sides = debateSides(lastResult);
+  if (choice === 'c' && !sides.c) throw new Error('No third voice in this debate');
   const orig = Object.fromEntries(PROFILE_IDS.map((p) => [p, 0]));
   for (const s of lastResult.samples) orig[s.pid] = s.delta;
   const out = Object.fromEntries(PROFILE_IDS.map((p) => [p, 0]));
@@ -60,7 +67,9 @@ export function debateDeltas(lastResult, choice) {
     return out;
   }
   const e = DEBATE_EFFECT.side;
-  const [win, lose] = choice === 'a' ? [sides.a, sides.b] : [sides.b, sides.a];
+  const [win, lose] = choice === 'a' ? [sides.a, sides.b]
+    : choice === 'b' ? [sides.b, sides.a]
+      : [sides.c, orig[sides.c] > 0 ? sides.b : sides.a];
   const sign = (p) => Math.sign(orig[p]);
   for (const p of PROFILE_IDS) {
     if (p === win || p === lose || !sign(p)) continue;

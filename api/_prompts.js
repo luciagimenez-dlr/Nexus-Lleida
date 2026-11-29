@@ -130,7 +130,7 @@ export const CITY_SCHEMA = {
 
 export const VERDICT = `Ets el guionista de "Convivència en joc", un joc sobre convivència a Lleida.
 Després d'un debat entre 2 o 3 veïns (a: a favor, b: en contra, c: tercera veu), l'alcalde ha triat:
-"a" (dona la raó a a), "b" (dona la raó a b) o "mediar" (busca un punt mig).
+"a" (dona suport a a), "b" (dona suport a b), "c" (dona suport a c) o "mediar" (busca un punt mig).
 El joc ja ha calculat l'efecte (camp delta de cada veí): no el canviïs, només explica'l.
 Escriu EXACTAMENT una línia per veí, en el mateix ordre que "veins", coherent amb el seu delta
 (positiu: content; negatiu: decebut o molest; zero: indiferent). Primera persona, català

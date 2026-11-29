@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { debateDeltas, applyDebateChoice, debateDue, debateSides, boundDelta, DEBATE_CAP, DEBATE_CHOICES } from './debate.js';
+import { debateDeltas, applyDebateChoice, debateDue, debateSides, boundDelta, DEBATE_CAP, debateChoices } from './debate.js';
 import { createState, applyDecision } from './state.js';
 import { polarization } from './polarization.js';
 import { PROFILE_IDS } from './model.js';
@@ -36,6 +36,17 @@ describe('debateDeltas', () => {
     expect(d.P1).toBeLessThan(0);
     expect(d.P4).toBeGreaterThan(0);
   });
+  it('backing the third voice rewards it and punishes the opposite side', () => {
+    const d = debateDeltas(withThird, 'c');
+    expect(d.P3).toBeGreaterThan(0);
+    expect(d.P2).toBeLessThan(0);
+    expect(d.P1).toBeGreaterThan(0);
+  });
+  it('offers the third voice only when it speaks', () => {
+    expect(debateChoices(result)).not.toContain('c');
+    expect(debateChoices(withThird)).toContain('c');
+    expect(() => debateDeltas(result, 'c')).toThrow();
+  });
   it('mediation helps every speaker a little and costs the rest', () => {
     const d = debateDeltas(withThird, 'mediate');
     expect(d.P1).toBeGreaterThan(0);
@@ -45,7 +56,7 @@ describe('debateDeltas', () => {
   });
   it('never exceeds 30% of the original decision delta', () => {
     for (const r of [result, withThird, make([25, -97, 33, -7, 1, 3])]) {
-      for (const c of DEBATE_CHOICES) {
+      for (const c of debateChoices(r)) {
         const d = debateDeltas(r, c);
         for (const s of r.samples) expect(Math.abs(d[s.pid])).toBeLessThanOrEqual(Math.abs(s.delta) * DEBATE_CAP);
       }
