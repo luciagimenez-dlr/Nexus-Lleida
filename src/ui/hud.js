@@ -54,7 +54,7 @@ export function celebrateUnlock(stage, model, tier) {
         <div class="celebrate__card">
           <span class="celebrate__tier">${tier}</span>
           <h2 id="cel-t">Nou nivell: ${TIER_NAME[tier] ?? tier}</h2>
-          <p>Ara tens a mà decisions de més pes.</p>
+          <p>${model.tiers[tier].role?.startsWith('Implementador') && !model.tiers[model.tierOrder[model.tierOrder.indexOf(tier) - 1]]?.role?.startsWith('Implementador') ? 'Ja no hi vas com a veí: ara les situacions les resols des de l\'Ajuntament.' : 'Ara tens a mà decisions de més pes.'}</p>
           <button class="btn-primary celebrate__btn">Som-hi</button>
         </div>
       </div>`;

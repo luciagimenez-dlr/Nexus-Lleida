@@ -1,12 +1,21 @@
 // Compact JSON payloads sent to /api/react and /api/debate.
 import { needsOf } from '../engine/why.js';
+import { ROLES } from '../engine/role.js';
 
 export const MEMORY_IN_PROMPT = 3;
 
 const oneLine = (text) => String(text ?? '').split(',')[0].trim();
 
-export function decisionInfo(model, decision) {
-  return { id: decision.id, titol: decision.title, sector: model.sectors[decision.sector]?.n ?? decision.sector, tier: decision.tier };
+// played: { label?, role? } from the log entry / lastResult, so the AI sees the
+// decision as the player chose it and who took it (neighbour or government).
+export function decisionInfo(model, decision, played = null) {
+  return {
+    id: decision.id,
+    titol: played?.label ?? decision.title,
+    sector: model.sectors[decision.sector]?.n ?? decision.sector,
+    tier: decision.tier,
+    ...(played?.role && { qui_decideix: ROLES[played.role].prompt }),
+  };
 }
 
 export function zoneInfo(model, zoneId) {
@@ -48,11 +57,11 @@ export function groupInfo(model, decision, pid) {
   };
 }
 
-export function buildReactionPayload(model, state, decision, zoneId, pids, paramValue = null) {
+export function buildReactionPayload(model, state, decision, zoneId, pids, paramValue = null, played = null) {
   const z = model.zonesById[zoneId];
   return {
     decisio: {
-      ...decisionInfo(model, decision),
+      ...decisionInfo(model, decision, played),
       tipus: decision.kind,
       ...(decision.param && { parametre: `${decision.param.label}: ${paramValue ?? decision.param.default}` }),
     },
@@ -63,7 +72,7 @@ export function buildReactionPayload(model, state, decision, zoneId, pids, param
 }
 
 // speakers: [{who, pid, citizen, delta}] (delta: original decision delta).
-export function buildDebatePayload(model, decision, zoneId, speakers) {
+export function buildDebatePayload(model, decision, zoneId, speakers, played = null) {
   const vei = ({ who, pid, citizen, delta, tag }) => {
     const p = model.profiles.find((x) => x.id === pid);
     return {
@@ -71,5 +80,5 @@ export function buildDebatePayload(model, decision, zoneId, speakers) {
       perfil: `${p.id} ${p.short}`, triggers: citizen.triggers ?? p.triggers, reaccio: tag, delta,
     };
   };
-  return { decisio: decisionInfo(model, decision), zona: zoneInfo(model, zoneId), veins: speakers.map(vei) };
+  return { decisio: decisionInfo(model, decision, played), zona: zoneInfo(model, zoneId), veins: speakers.map(vei) };
 }

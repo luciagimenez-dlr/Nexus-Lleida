@@ -8,6 +8,7 @@ import { exposureOf } from '../engine/sample.js';
 import { needsOf, attachWhy } from '../engine/why.js';
 import { buildReactionPayload } from './payload.js';
 import { postJson } from './client.js';
+import { roleOf } from '../engine/role.js';
 
 const MAX_WORDS = 20;
 export const AI_GROUPS = 6;
@@ -53,16 +54,17 @@ export function bubblePids(samples) {
   return [ends[0], mid, ends[1]].map((s) => s.pid);
 }
 
-export async function playTurn({ model, state, decisionId, zoneId, pool, phrases, offline = false, post = postJson, paramValue, situation = false }) {
+export async function playTurn({ model, state, decisionId, zoneId, pool, phrases, offline = false, post = postJson, paramValue, situation = false, label = null, role = null }) {
   const decision = model.decisionsById[decisionId];
   const zone = model.zonesById[zoneId];
   const rng = turnRng(state, zoneId);
   const pids = aiGroups(model, decision);
+  const played = { label, role: role ?? roleOf(model, state) };
 
-  const ai = offline ? null : await post('/api/react', buildReactionPayload(model, state, decision, zoneId, pids, paramValue), { timeoutMs: REACT_CLIENT_TIMEOUT_MS });
+  const ai = offline ? null : await post('/api/react', buildReactionPayload(model, state, decision, zoneId, pids, paramValue, played), { timeoutMs: REACT_CLIENT_TIMEOUT_MS });
   const { overrides, texts, why } = parseAiReactions(ai, model, pids);
 
-  let next = applyDecision(state, model, decisionId, zoneId, overrides, { paramValue, situation });
+  let next = applyDecision(state, model, decisionId, zoneId, overrides, { paramValue, situation, label, role: played.role });
   const samples = next.lastResult.samples;
   const reactions = bubblePids(samples).map((pid) => {
     const s = samples.find((x) => x.pid === pid);

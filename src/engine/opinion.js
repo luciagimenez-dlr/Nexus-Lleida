@@ -44,6 +44,8 @@ export function newLogEntry(turn, result) {
     zoneImpact: result.zoneImpact,
     cityDelta: result.cityDelta,
     influenceGain: result.influenceGain,
+    ...(result.label && { label: result.label }),
+    role: result.role,
     voices: [],
     adjust: Object.fromEntries(PROFILE_IDS.map((p) => [p, 0])),
     rounds: 0,

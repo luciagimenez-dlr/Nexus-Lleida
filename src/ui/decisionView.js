@@ -11,6 +11,7 @@ import { ICON } from './icons.js';
 import { chatButton } from './chat.js';
 import { PROFILE_LABEL } from './avatars.js';
 import { sectorName } from './actionCatalog.js';
+import { titleOf, ROLES } from '../engine/role.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const sign = (n) => (n > 0 ? `+${n}` : `${n}`);
@@ -89,8 +90,8 @@ export function renderDecisionView(el, { model, state, entry, city, onClose, onC
   const chatPid = onChat ? [...entry.samples].sort((x, y) => x.delta - y.delta)[0].pid : null;
   el.innerHTML = `
     <header class="dv-head">
-      <div><span class="decision__meta"><span class="tier-tag">${d.tier}</span>Torn ${entry.turn} · ${esc(sectorName(model, d.sector))} · ${zone.id} ${esc(zone.name)}</span>
-      <h2 id="dv-title">${esc(d.title)}</h2>
+      <div><span class="decision__meta"><span class="tier-tag">${d.tier}</span>Torn ${entry.turn} · ${entry.role ? `${esc(ROLES[entry.role].name)} · ` : ''}${esc(sectorName(model, d.sector))} · ${zone.id} ${esc(zone.name)}</span>
+      <h2 id="dv-title">${esc(titleOf(model, entry))}</h2>
       <p class="dv-headline">${esc(headline(entry, label))}${updated ? ' <span class="dv-updated">nota actualitzada</span>' : ''}</p></div>
       <button class="dv-close" aria-label="Tancar">${ICON.close}</button>
     </header>

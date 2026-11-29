@@ -39,7 +39,7 @@ export async function requestDebate({ model, state, pool, phrases, offline = fal
   const { decisionId, zoneId } = state.lastResult;
   const speakers = debateSpeakers(model, state, pool);
   const byWho = Object.fromEntries(speakers.map((s) => [s.who, s]));
-  const payload = buildDebatePayload(model, model.decisionsById[decisionId], zoneId, speakers);
+  const payload = buildDebatePayload(model, model.decisionsById[decisionId], zoneId, speakers, state.lastResult);
   const ai = offline ? null : await post('/api/debate', payload, { timeoutMs: DEBATE_TIMEOUT_MS });
   const lines = parseDebateLines(ai, Object.keys(byWho));
   if (lines) return { source: 'ai', speakers, lines: lines.map((l) => ({ ...l, pid: byWho[l.who].pid })) };
@@ -68,7 +68,7 @@ export async function resolveDebate({ model, state, debate, choice, phrases, off
   const { speakers } = debate;
 
   const payload = {
-    decisio: decisionInfo(model, model.decisionsById[r.decisionId]),
+    decisio: decisionInfo(model, model.decisionsById[r.decisionId], r),
     zona: zoneInfo(model, r.zoneId),
     tria: choice === 'mediate' ? 'mediar' : choice,
     veins: speakers.map((s) => ({ who: s.who, nom: s.citizen.name, perfil: s.pid, delta: deltas[s.pid] })),

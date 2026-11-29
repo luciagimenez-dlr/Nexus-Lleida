@@ -4,6 +4,7 @@
 import { ICON } from './icons.js';
 import { themeCatalog, blockedText, paramInfo } from './actionCatalog.js';
 import { themeById } from '../data.js';
+import { titleOf } from '../engine/role.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const sign = (n) => (n > 0 ? `+${n}` : `${n}`);
@@ -91,6 +92,6 @@ export function renderDecisionPanel(el, props) {
 
   const r = state.lastResult;
   if (r) {
-    el.querySelector('.last').innerHTML = `Última: <b>${esc(model.decisionsById[r.decisionId].title)}</b> a ${esc(r.zoneId)} · ciutat ${sign(Math.round(r.cityDelta))} · influència ${sign(r.influenceGain)}`;
+    el.querySelector('.last').innerHTML = `Última: <b>${esc(titleOf(model, r))}</b> a ${esc(r.zoneId)} · ciutat ${sign(Math.round(r.cityDelta))} · influència ${sign(r.influenceGain)}`;
   }
 }

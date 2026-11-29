@@ -4,6 +4,7 @@ import { createRng } from './rng.js';
 import { clamp, sampleDecision } from './sample.js';
 import { computeZoneImpact } from './zones.js';
 import { explainInfluence, unlockedTiers, currentTier } from './influence.js';
+import { roleOf } from './role.js';
 import { polarization } from './polarization.js';
 import { newLogEntry } from './opinion.js';
 import { GAME_CONFIG, MEMORY_SIZE } from './config.js';
@@ -80,6 +81,7 @@ export function canPlay(state, decision, opts = {}) {
 }
 
 // opts.paramValue: slider value for decision.param; opts.situation: see canPlay.
+// opts.label: title the player saw (situation options); opts.role: 'vei' | 'govern'.
 export function applyDecision(state, model, decisionId, zoneId, overrides = {}, opts = {}) {
   const decision = model.decisionsById[decisionId];
   const check = canPlay(state, decision, opts);
@@ -127,6 +129,8 @@ export function applyDecision(state, model, decisionId, zoneId, overrides = {}, 
     newlyUnlocked,
     polarization: polarization(samples),
     situation: !!opts.situation,
+    ...(opts.label && { label: opts.label }),
+    role: opts.role ?? roleOf(model, state),
   };
 
   const next = {

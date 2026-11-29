@@ -27,6 +27,7 @@ import { SITUATIONS } from './content/situations.js';
 import { situationDue, nextSituation, markSituation, SITUATION_EVERY } from './engine/situations.js';
 import { requestSituation } from './ai/situation.js';
 import { showSituation } from './ui/situation.js';
+import { roleOf } from './engine/role.js';
 
 const params = new URLSearchParams(location.search);
 const seed = Number(params.get('seed') ?? 42);
@@ -83,17 +84,17 @@ function decide() {
 }
 
 // One played decision, from the catalog or from a situation event.
-async function runTurn({ decisionId, zoneId, paramValue: pv, situation = null }) {
+async function runTurn({ decisionId, zoneId, paramValue: pv, situation = null, label = null, role = null }) {
   if (busy) return;
   busy = true;
   const d = model.decisionsById[decisionId];
   const z = model.zonesById[zoneId];
   map.hideBubbles();
   render();
-  const stamp = showStamp(stage, { title: d.title, tier: d.tier, zone: `${z.id} · ${z.name}` });
+  const stamp = showStamp(stage, { title: label ?? d.title, tier: d.tier, zone: `${z.id} · ${z.name}` });
   const turn = await playTurn({
     model, state, decisionId, zoneId,
-    pool: citizensPool, phrases: fallbackPhrases, offline, paramValue: pv, situation: !!situation,
+    pool: citizensPool, phrases: fallbackPhrases, offline, paramValue: pv, situation: !!situation, label, role,
   });
   await stamp.done();
   state = situation ? markSituation(turn.state, situation.id) : turn.state;
@@ -142,7 +143,7 @@ async function openSituation() {
   sitBtn.disabled = false;
   showSituation({
     model, state, situation, scene,
-    onChoose: (decisionId, pv) => { sitOpen = false; runTurn({ decisionId, zoneId: situation.zoneId, paramValue: pv, situation }); },
+    onChoose: (decisionId, pv, { label, role }) => { sitOpen = false; runTurn({ decisionId, zoneId: situation.zoneId, paramValue: pv, situation, label, role }); },
     onLater: () => { sitOpen = false; sitSnooze = state.turn + SITUATION_EVERY; render(); },
   });
 }
@@ -155,7 +156,7 @@ async function offerChat({ turn, zoneId, pid, citizen, delta }) {
   const entry = state.log.find((e) => e.turn === turn);
   if (!entry) return null;
   const row = explainGroups(model, entry).find((r) => r.pid === pid);
-  const ctx = { model, decisionId: entry.decisionId, zoneId, pid, citizen, delta, need: row?.need, why: row?.why };
+  const ctx = { model, decisionId: entry.decisionId, zoneId, pid, citizen, delta, need: row?.need, why: row?.why, label: entry.label, role: roleOf(model, state) };
   const opening = await citizenReply(ctx, []);
   if (!opening || !chatAllowed(state)) return null;
   return () => {

@@ -4,6 +4,7 @@ import { pendingEntries, applyOpinion, closeRound, MAX_VOICES_PER_ROUND, finalDe
 import { priorities } from '../engine/summary.js';
 import { PROFILE_LABEL } from '../ui/avatars.js';
 import { decisionInfo, zoneInfo } from './payload.js';
+import { titleOf } from '../engine/role.js';
 import { postJson, DEBATE_TIMEOUT_MS } from './client.js';
 
 const MAX_WORDS = 20;
@@ -24,10 +25,10 @@ const topProfiles = (model, entry, k = 4) =>
 
 export function buildOpinionPayload(model, state, entries) {
   return {
-    cronologia: state.log.map((e) => ({ t: e.turn, titol: model.decisionsById[e.decisionId].title, zona: model.zonesById[e.zoneId].name })),
+    cronologia: state.log.map((e) => ({ t: e.turn, titol: titleOf(model, e), zona: model.zonesById[e.zoneId].name })),
     pendents: entries.map((e) => ({
       t: e.turn,
-      decisio: decisionInfo(model, model.decisionsById[e.decisionId]),
+      decisio: decisionInfo(model, model.decisionsById[e.decisionId], e),
       zona: zoneInfo(model, e.zoneId),
       afectats: topProfiles(model, e),
       veus: e.voices.slice(-3).map((v) => `${v.pid}: ${v.txt}`),
@@ -75,10 +76,10 @@ const shortOf = (model, pid) => model.profiles.find((p) => p.id === pid).short;
 
 // Prioritized/forgotten groups come from code; the AI only explains them.
 export function buildCityPayload(model, state, entry) {
-  const later = state.log.filter((e) => e.turn > entry.turn).map((e) => model.decisionsById[e.decisionId].title);
+  const later = state.log.filter((e) => e.turn > entry.turn).map((e) => titleOf(model, e));
   const pr = priorities(model, state.log, entry.turn);
   return {
-    decisio: decisionInfo(model, model.decisionsById[entry.decisionId]),
+    decisio: decisionInfo(model, model.decisionsById[entry.decisionId], entry),
     zona: zoneInfo(model, entry.zoneId),
     ciutat: Math.round(entry.cityDelta),
     afectats: topProfiles(model, entry, 6),

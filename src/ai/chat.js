@@ -4,14 +4,16 @@
 import { parseVerdict, chatDelta, localVerdict, CHAT_MAX_EXCHANGES } from '../engine/chat.js';
 import { decisionInfo, zoneInfo } from './payload.js';
 import { needsOf } from '../engine/why.js';
+import { ROLES } from '../engine/role.js';
 import { postJson, AI_TIMEOUT_MS, DEBATE_TIMEOUT_MS } from './client.js';
 
 const MAX_WORDS = 25;
 export const PLAYER_MAX_CHARS = 200;
 const trimWords = (t) => String(t).trim().split(/\s+/).slice(0, MAX_WORDS).join(' ');
 
-// ctx: { model, decisionId, zoneId, pid, citizen, delta, need?, why? }
-export function chatPayload({ model, decisionId, zoneId, pid, citizen, delta, need, why }, history) {
+// ctx: { model, decisionId, zoneId, pid, citizen, delta, need?, why?, label?, role? }
+// role: who the player is in this chat ('vei' | 'govern'), not who took the decision.
+export function chatPayload({ model, decisionId, zoneId, pid, citizen, delta, need, why, label, role = 'vei' }, history) {
   const p = model.profiles.find((x) => x.id === pid);
   return {
     ciutada: {
@@ -21,8 +23,9 @@ export function chatPayload({ model, decisionId, zoneId, pid, citizen, delta, ne
     necessitat: need || null,
     motiu: why || null,
     zona: zoneInfo(model, zoneId),
-    decisio: { ...decisionInfo(model, model.decisionsById[decisionId]), delta },
-    historial: history.map((h) => ({ qui: h.who === 'player' ? 'alcalde' : 'ciutada', txt: h.txt })),
+    decisio: { ...decisionInfo(model, model.decisionsById[decisionId], { label }), delta },
+    jugador: ROLES[role].prompt,
+    historial: history.map((h) => ({ qui: h.who === 'player' ? 'jugador' : 'ciutada', txt: h.txt })),
   };
 }
 

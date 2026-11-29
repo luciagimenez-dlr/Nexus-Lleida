@@ -3,6 +3,7 @@
 import { avatarHtml, PROFILE_LABEL } from './avatars.js';
 import { debateDeltas, debateChoices } from '../engine/debate.js';
 import { chatButton } from './chat.js';
+import { titleOf } from '../engine/role.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const sign = (n) => (n > 0 ? `+${n}` : `${n}`);
@@ -49,12 +50,12 @@ export function showDebate({ model, state, debate, onChoose, chatOffer }) {
   dlg.innerHTML = `
     <header class="debate__head">
       <p>Debat al carrer · ${esc(zoneName)}</p>
-      <h2 id="debate-t">${esc(model.decisionsById[r.decisionId].title)}</h2>
+      <h2 id="debate-t">${esc(titleOf(model, r))}</h2>
     </header>
     <div class="debate__faces debate__faces--${debate.speakers.length}">${debate.speakers.map(face).join('')}</div>
     <div class="debate__lines" aria-live="polite">${debate.lines.map((l, k) => bubble(l, k)).join('')}</div>
     <section class="debate__choose" aria-labelledby="debate-q">
-      <h3 id="debate-q">Amb qui et poses, alcalde?</h3>
+      <h3 id="debate-q">Amb qui et poses?</h3>
       <p class="debate__how">El que diguis també ho notaran els que pensen com ells, a ${esc(zoneName)} i a la resta de la ciutat.</p>
       <div class="debate__opts">${options.map(optHtml).join('')}</div>
     </section>
