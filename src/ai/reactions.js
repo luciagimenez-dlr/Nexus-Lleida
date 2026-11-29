@@ -12,10 +12,11 @@ import { trimWords } from './text.js';
 import { roleOf } from '../engine/role.js';
 
 const MAX_WORDS = 20;
-export const AI_GROUPS = 6;
-export const REACT_CLIENT_TIMEOUT_MS = 7000;
+// Every affected group (up to 12) gets an AI branch, reason and line: ~3.5 s.
+export const AI_GROUPS = 12;
+export const REACT_CLIENT_TIMEOUT_MS = 8500; // server budget: 8 s
 
-// Affected groups (exposure > 0), most impacted first, capped for the AI call.
+// Affected groups (exposure > 0), most impacted first.
 export function aiGroups(model, decision, k = AI_GROUPS) {
   return model.profiles
     .filter((p) => exposureOf(decision, p.id) > 0)

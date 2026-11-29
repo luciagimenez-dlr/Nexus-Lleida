@@ -10,7 +10,7 @@ import { trimWords } from './text.js';
 
 const MAX_WORDS = 20;
 const CITY_MAX_WORDS = 24;
-const OPINION_TIMEOUT_MS = 8000;
+const OPINION_TIMEOUT_MS = 7500; // server budget: 7 s
 
 const topProfiles = (model, entry, k = 4) =>
   [...entry.samples]

@@ -109,11 +109,11 @@ Tot és a [`src/engine/`](src/engine) i fa servir un RNG amb llavor ([`rng.js`](
 | Endpoint | Model | Què demanem | Què fa el codi amb la resposta |
 |---|---|---|---|
 | `/api/react` | ràpid | Per a cada grup afectat: branca (0-2), necessitat tocada, *per què* (≤ 18 paraules) i frase en 1a persona | Valida rangs i aplica la branca al motor; si no, la tria el RNG |
-| `/api/situation` | intel·ligent → ràpid | Escena de la situació: 4-6 línies entre 2-3 veïns | Si falla, línies escrites a mà a la situació |
-| `/api/debate` | intel·ligent → ràpid | Debat quan la ciutat es polaritza | — |
+| `/api/situation` | ràpid (o gran, si està configurat) | Escena de la situació: 4-6 línies entre 2-3 veïns | Si falla, línies escrites a mà a la situació |
+| `/api/debate` | ràpid (o gran, si està configurat) | Debat quan la ciutat es polaritza | — |
 | `/api/verdict` | ràpid | Una frase de cada veí del debat sobre la teva tria | Els efectes els calcula el motor, màxim el 30 % de la decisió |
 | `/api/opinion` | ràpid | Una sola crida per a totes les decisions pendents: 1-2 veus noves cadascuna | El motor calcula l'ajust amb el límit del 30 % |
-| `/api/city` | intel·ligent → ràpid | 2 frases de «Què ha passat» | Prioritzats/oblidats els calcula el codi; la IA només ho explica |
+| `/api/city` | ràpid (o gran, si està configurat) | 2 frases de «Què ha passat» | Prioritzats/oblidats els calcula el codi; la IA només ho explica |
 | `/api/chat` | ràpid | El veí respon en personatge, ancorat a la seva necessitat | Màxim 3 intercanvis |
 | `/api/judge` | ràpid | Puntua la conversa (inclou «respon a la necessitat?» 0-10) | El motor acota el delta; si falla, àrbitre local |
 
@@ -121,10 +121,10 @@ Prompts i esquemes JSON: [`api/_prompts.js`](api/_prompts.js). Client Gemini, ti
 
 **Cada crida té tres xarxes de seguretat:**
 1. **Sortida estructurada** (`responseSchema`) i validació al client ([`parseAiReactions`](src/ai/reactions.js), [`parseVerdict`](src/engine/chat.js)…): una resposta mal formada es descarta camp per camp.
-2. **Timeout dur** (4-10 s segons la crida; el debat a 9 s, per sota del límit de 10 s de les funcions serverless).
+2. **Pressupost de temps** per crida (5,5-9 s, per sota del límit de 10 s de les funcions serverless), amb un segon intent si Gemini respon «saturat» (503/429) i encara queda temps.
 3. **Fallback local**: frases per grup i etiqueta, motius generats per `why.js`, un àrbitre local per paraules clau. Amb `?offline=1` el joc funciona sencer sense xarxa i **amb els mateixos números**.
 
-> **Après:** el model «intel·ligent» té una quota gratuïta de 20 peticions/dia. A la primera prova llarga el gastàvem en debats i situacions, i l'àrbitre del xat fallava sempre amb un 429. Ara cada crida al model gran reintenta automàticament amb el ràpid, l'àrbitre usa el ràpid i hi ha un àrbitre local de reserva. Lliçó: dissenyar per a la fallada des del primer dia.
+> **Après:** el model «intel·ligent» té una quota gratuïta de 20 peticions/dia. A la primera prova llarga el gastàvem en debats i situacions, i l'àrbitre del xat fallava sempre amb un 429. Després vam mesurar-ho: el model ràpid respon en 2-4 s, mentre que els models grans sovint donaven 503 o trigaven més de 15 s. Ara tot va pel ràpid per defecte (el gran és opcional), cada crida té un pressupost de temps amb un reintent i hi ha un àrbitre local de reserva. Lliçó: dissenyar per a la fallada des del primer dia.
 
 > **Après:** la IA tendia a sermonejar («cal respectar tothom…») i els textos sonaven a IA. Vam treure les etiquetes «IA» de la interfície i vam afegir al prompt que no moralitzi i que nomeni sempre la mesura concreta i el lloc. Els textos curts i concrets fan més creïbles els personatges.
 
@@ -151,7 +151,7 @@ npm run dev            # http://localhost:5173
 
 - Sense clau, el joc usa el fallback local i funciona igual.
 - `?seed=42` fixa la partida; `?offline=1` força el mode sense IA.
-- Variables opcionals: `GEMINI_MODEL_FAST`, `GEMINI_MODEL_SMART`.
+- Variables opcionals: `GEMINI_MODEL_FAST` (per defecte `gemini-3.5-flash-lite`) i `GEMINI_MODEL_SMART` (cap per defecte; si hi és, es prova primer a situacions, debats i «Què ha passat»).
 - En desenvolupament, Vite serveix `api/*.js` a `/api/*`; en producció són funcions serverless (format compatible amb Vercel).
 
 ## Tests

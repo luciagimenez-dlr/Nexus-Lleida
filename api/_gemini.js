@@ -1,15 +1,25 @@
 // Shared Gemini helpers for the serverless functions (files starting with _ are not routes).
 import { GoogleGenAI } from '@google/genai';
 
-export const TIMEOUT_MS = 4000;
-
-// Defaults picked for the free-tier quotas; override in .env.
-// Fast: 15 RPM / 500 RPD (one call per turn). Smart: 5 RPM / 20 RPD (debate only on polarization).
+// Default model for every call: in tests it answers the reactions call in 2-4 s,
+// while the bigger Flash models were often overloaded (503) or took > 15 s.
 export const DEFAULT_MODEL_FAST = 'gemini-3.5-flash-lite';
-export const DEFAULT_MODEL_SMART = 'gemini-3.8-flash';
-// The debate is requested after reactions are on screen, so it can wait longer.
-// Stays under the 10 s default limit of serverless functions.
-export const DEBATE_TIMEOUT_MS = 9000;
+
+// Server-side time budgets per endpoint (ms). Each stays under the 10 s default
+// limit of serverless functions and under the client timeout in src/ai/.
+export const BUDGET = {
+  react: 8000, // up to 12 groups: ~3.5 s typical
+  chat: 5500,
+  verdict: 5500,
+  opinion: 7000,
+  long: 9000, // situation, debate, city, judge
+};
+
+// Optional bigger model for situation, debate and city (GEMINI_MODEL_SMART in .env):
+// tried first for at most SMART_MS, the fast model gets the rest of the budget.
+const SMART_MS = 5000;
+const MIN_TRY_MS = 1500;
+const HEDGE_MAX_MS = 4000;
 
 let client;
 function getClient() {
@@ -19,21 +29,56 @@ function getClient() {
 }
 
 const fastModel = () => process.env.GEMINI_MODEL_FAST || DEFAULT_MODEL_FAST;
-const isQuota = (err) => /\b429\b|quota|RESOURCE_EXHAUSTED/i.test(String(err?.message ?? err));
+// Overload and per-minute quota errors are worth a second try.
+const isTransient = (err) => /\b(429|500|503)\b|RESOURCE_EXHAUSTED|UNAVAILABLE|overloaded|high demand/i.test(String(err?.message ?? err));
 
-// Structured-output call with a hard timeout. Returns parsed JSON.
-// If a non-fast model is out of quota, retries once with the fast model.
-export async function generateJson(opts) {
-  try {
-    return await generateOnce(opts);
-  } catch (err) {
-    if (!isQuota(err) || opts.model === fastModel()) throw err;
-    return generateOnce({ ...opts, model: fastModel(), thinkingLevel: undefined });
+// Structured-output call within one time budget. Returns parsed JSON.
+// opts.smart: try GEMINI_MODEL_SMART first when set; the fast model gets the rest.
+export async function generateJson({ budgetMs, smart = false, ...opts }) {
+  const deadline = Date.now() + budgetMs;
+  const left = () => deadline - Date.now();
+  const smartModel = process.env.GEMINI_MODEL_SMART;
+  if (smart && smartModel && smartModel !== fastModel() && left() > SMART_MS + MIN_TRY_MS) {
+    try {
+      return await generateOnce({ ...opts, model: smartModel, timeoutMs: SMART_MS, thinkingLevel: 'LOW' });
+    } catch { /* fall through to the fast model */ }
   }
+  return raceFast(opts, left, Math.min(HEDGE_MAX_MS, budgetMs / 2));
 }
 
-async function generateOnce({ model, systemInstruction, payload, schema, timeoutMs = TIMEOUT_MS, thinkingLevel }) {
-  if (!model) throw new Error('missing model env var');
+// Some requests hang until the timeout while an identical one answers in 2-3 s.
+// So: if the first request has not answered after hedgeMs, or fails with a
+// transient error, a second one is sent; the first answer wins and the other is
+// cancelled. At most 2 requests per call.
+function raceFast(opts, left, hedgeMs) {
+  const cancel = new AbortController();
+  return new Promise((resolve, reject) => {
+    let running = 0;
+    let tries = 0;
+    let lastErr = new Error('no time left');
+    let hedge = null;
+    const finish = (fn, v) => { clearTimeout(hedge); cancel.abort(); fn(v); };
+    const launch = () => {
+      if (tries >= 2 || left() < MIN_TRY_MS) return false;
+      tries++;
+      running++;
+      generateOnce({ ...opts, model: fastModel(), timeoutMs: left(), cancel: cancel.signal }).then(
+        (v) => finish(resolve, v),
+        (err) => {
+          running--;
+          lastErr = err;
+          if (isTransient(err) && launch()) return;
+          if (!running) finish(reject, lastErr);
+        },
+      );
+      return true;
+    };
+    if (!launch()) return reject(lastErr);
+    hedge = setTimeout(launch, hedgeMs);
+  });
+}
+
+async function generateOnce({ model, systemInstruction, payload, schema, timeoutMs, thinkingLevel, cancel }) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
@@ -44,7 +89,7 @@ async function generateOnce({ model, systemInstruction, payload, schema, timeout
         systemInstruction,
         responseMimeType: 'application/json',
         responseSchema: schema,
-        abortSignal: ctrl.signal,
+        abortSignal: cancel ? AbortSignal.any([ctrl.signal, cancel]) : ctrl.signal,
         ...(thinkingLevel && { thinkingConfig: { thinkingLevel } }),
       },
     });
@@ -74,6 +119,7 @@ export function handle(fn) {
     try {
       sendJson(res, 200, await fn(await readBody(req)));
     } catch (err) {
+      console.error(`[api] ${req.url}: ${String(err.message ?? err).slice(0, 300)}`);
       const status = err.name === 'AbortError' || /abort/i.test(err.message) ? 504 : 502;
       sendJson(res, status, { error: String(err.message ?? err) });
     }
