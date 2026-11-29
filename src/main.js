@@ -156,14 +156,16 @@ async function openSituation() {
 }
 
 // Probes the citizen's opening line; resolves to an open() function, or
-// null when there is no AI, it takes more than 4 s, or the round already had its chat.
+// null when there is no AI, both tries time out, or the round already had its chat.
 async function offerChat({ turn, zoneId, pid, citizen, delta }) {
   if (offline || !chatAllowed(state)) return null;
   const entry = state.log.find((e) => e.turn === turn);
   if (!entry) return null;
   const row = explainGroups(model, entry).find((r) => r.pid === pid);
   const ctx = { model, decisionId: entry.decisionId, zoneId, pid, citizen, delta, need: row?.need, why: row?.why, label: entry.label, role: roleOf(model, state) };
-  const opening = await citizenReply(ctx, []);
+  // The fast model sometimes hangs until the budget runs out; one retry usually answers.
+  let opening = await citizenReply(ctx, []);
+  if (!opening && chatAllowed(state)) opening = await citizenReply(ctx, []);
   if (!opening || !chatAllowed(state)) return null;
   return () => {
     if (!chatAllowed(state)) return;
@@ -196,6 +198,8 @@ function decisionChat(entry) {
     chatOffers.set(entry.turn, offer);
     offerChat({ turn: entry.turn, zoneId: entry.zoneId, pid: worst.pid, citizen, delta: worst.delta }).then((open) => {
       offer.open = open;
+      // A failed offer is forgotten, so reopening the report asks again.
+      if (!open && chatOffers.get(entry.turn) === offer) chatOffers.delete(entry.turn);
       if (open && openTurn === entry.turn) render();
     });
   }
