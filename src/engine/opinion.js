@@ -46,6 +46,7 @@ export function newLogEntry(turn, result) {
     influenceGain: result.influenceGain,
     ...(result.label && { label: result.label }),
     role: result.role,
+    convivencia: result.convivencia,
     voices: [],
     adjust: Object.fromEntries(PROFILE_IDS.map((p) => [p, 0])),
     rounds: 0,

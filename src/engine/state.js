@@ -5,6 +5,7 @@ import { clamp, sampleDecision } from './sample.js';
 import { computeZoneImpact } from './zones.js';
 import { explainInfluence, unlockedTiers, currentTier } from './influence.js';
 import { roleOf } from './role.js';
+import { convivencia } from './indicators.js';
 import { polarization } from './polarization.js';
 import { newLogEntry } from './opinion.js';
 import { GAME_CONFIG, MEMORY_SIZE } from './config.js';
@@ -131,6 +132,7 @@ export function applyDecision(state, model, decisionId, zoneId, overrides = {}, 
     situation: !!opts.situation,
     ...(opts.label && { label: opts.label }),
     role: opts.role ?? roleOf(model, state),
+    convivencia: convivencia(profiles) - convivencia(state.profiles),
   };
 
   const next = {

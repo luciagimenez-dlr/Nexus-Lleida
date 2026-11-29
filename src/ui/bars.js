@@ -10,7 +10,7 @@ let last = {};
 export function renderBars(el, model, state, { lens = null, onLens } = {}) {
   el.innerHTML = `
     <ul class="indicators" aria-label="Indicadors de ciutat">${indicatorValues(state.profiles).map((i) => `
-      <li class="indicator"><span>${i.name}</span><b>${i.value}</b>
+      <li class="indicator${i.id === 'convivencia' ? ' indicator--main' : ''}"${i.hint ? ` title="${i.hint}"` : ''}><span>${i.name}</span><b>${i.value}</b>
         <span class="profile__track" role="meter" aria-valuemin="0" aria-valuemax="${SAT_MAX}" aria-valuenow="${i.value}" aria-label="${i.name}">
           <span class="profile__fill" style="display:block;width:${(i.value / SAT_MAX) * 100}%;background:${satColor(i.value)}"></span></span></li>`).join('')}
     </ul>
