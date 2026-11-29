@@ -27,15 +27,18 @@ export function parseVerdict(ai) {
 }
 
 // canvi_postura -> integer delta in [-CHAT_MAX_DELTA, CHAT_MAX_DELTA].
-// A positive change needs the player to win on score, a negative one needs the
-// citizen to win; otherwise the judge contradicts itself and nothing moves.
+// If the citizen moves towards the player (change > 0) the player always earns
+// points. If the posture barely moves but the player won on arguments, the
+// score gap still gives up to half of CHAT_MAX_DELTA. A negative change only
+// applies when the citizen did not lose on scores.
+export const CHAT_SCORE_SHARE = 0.5;
 export function chatDelta(v) {
-  if (!v) return 0;
-  const change = clamp(num(v.change) ?? 0, -1, 1);
-  const diff = Math.sign((v.scorePlayer ?? 0) - (v.scoreCitizen ?? 0));
-  if (change > 0 && diff <= 0) return 0;
-  if (change < 0 && diff >= 0) return 0;
-  const d = Math.round(change * CHAT_MAX_DELTA);
+  if (num(v?.change) == null) return 0;
+  const change = clamp(v.change, -1, 1);
+  const gap = (v.scorePlayer ?? 0) - (v.scoreCitizen ?? 0);
+  let d = Math.round(change * CHAT_MAX_DELTA);
+  if (d < 0 && gap > 0) d = 0;
+  if (d <= 0 && gap > 0) d = Math.max(d, Math.round((gap / 10) * CHAT_SCORE_SHARE * CHAT_MAX_DELTA));
   return clamp(d, -CHAT_MAX_DELTA, CHAT_MAX_DELTA) || 0;
 }
 

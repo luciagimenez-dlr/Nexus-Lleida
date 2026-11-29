@@ -23,10 +23,16 @@ describe('chatDelta', () => {
     expect(chatDelta(v(8, 3, 0.5))).toBe(20);
     expect(chatDelta(v(2, 7, -0.26))).toBe(-10);
   });
-  it('ignores a change that contradicts the scores', () => {
-    expect(chatDelta(v(3, 8, 1))).toBe(0);
-    expect(chatDelta(v(8, 3, -1))).toBe(0);
-    expect(chatDelta(v(5, 5, 0.8))).toBe(0);
+  it('rewards the player whenever the citizen agrees', () => {
+    expect(chatDelta(v(3, 8, 1))).toBe(CHAT_MAX_DELTA);
+    expect(chatDelta(v(5, 5, 0.8))).toBe(32);
+  });
+  it('never penalises a player who won on scores', () => {
+    expect(chatDelta(v(8, 3, -1))).toBeGreaterThan(0);
+  });
+  it('gives points from the score gap when the posture does not move', () => {
+    expect(chatDelta(v(8, 4, 0))).toBe(8);
+    expect(chatDelta(v(4, 8, 0))).toBe(0);
   });
   it('is 0 for missing or invalid input', () => {
     expect(chatDelta(null)).toBe(0);
