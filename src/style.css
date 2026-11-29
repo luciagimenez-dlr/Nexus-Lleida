@@ -599,3 +599,34 @@ dialog::backdrop { background: var(--scrim); }
 .hm-v { font-size: 10px; fill: var(--ink); font-variant-numeric: tabular-nums; }
 .hm-v--on { fill: #fff; }
 .hm-here { font-weight: 700; fill: var(--ink); }
+
+/* ---------- Plan v3: "Com ho viu cada grup" ---------- */
+.gcards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-sm); }
+@container (max-width: 640px) { .gcards { grid-template-columns: 1fr; } }
+.gcard {
+  display: flex; gap: var(--s-sm); align-items: flex-start; padding: 10px 12px;
+  border: 1px solid var(--line); border-left: 4px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface);
+}
+.gcard--pos { border-left-color: var(--segre); }
+.gcard--neg { border-left-color: var(--terracota); }
+.gcard .avatar { flex: none; width: 44px; height: 44px; }
+.gcard__body { min-width: 0; }
+.gcard__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.gcard__who { font-family: var(--font-game); font-size: 16px; }
+.verdict { font-size: 13px; padding: 1px 8px; border-radius: var(--r-pill); background: var(--paper); color: var(--ink); }
+.verdict--pos { background: var(--segre-soft); color: var(--segre-deep); }
+.verdict--neg { background: var(--terracota-soft); color: var(--terracota-deep); }
+.gcard__need { margin: 4px 0 0; font-size: 14px; color: var(--ink-muted); }
+.gcard__need b { color: var(--ink); }
+.gcard__why { margin: 4px 0 0; font-size: 15px; text-wrap: pretty; }
+.gcard__factors { margin: 4px 0 0; font-size: 13px; color: var(--ink-muted); }
+.gcard__surprise { color: var(--fruita-text); }
+.gcard__chat .chat-btn { margin-top: 6px; }
+.dv-off-line { margin: var(--s-sm) 0 0; font-size: 14px; color: var(--ink-muted); }
+.dv-calc { margin-top: var(--s-lg); }
+.dv-step { margin: 10px 0 0; font-size: 14px; }
+.ai-tag {
+  display: inline-block; padding: 0 6px; border-radius: var(--r-pill); background: var(--fruita-soft); color: var(--fruita-text);
+  font-family: var(--font-game); font-weight: 600; font-size: 11px; letter-spacing: 0.04em; vertical-align: 2px;
+}
+.bubble__name { font-weight: 400; color: var(--ink-muted); font-size: 13px; }

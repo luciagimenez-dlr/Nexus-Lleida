@@ -200,7 +200,7 @@ async function loadCity() {
   render();
   const data = await cityTalk({ model, state, entry, offline });
   if (openTurn === entry.turn) {
-    city = { turn: entry.turn, version: entry.feedbackVersion, lines: data.lines };
+    city = { turn: entry.turn, version: entry.feedbackVersion, lines: data.lines, source: data.source };
     render();
   }
 }
