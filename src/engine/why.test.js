@@ -27,7 +27,7 @@ describe('needs', () => {
   it('guesses the need that overlaps the title', () => {
     const p = { triggers: 'Pipicans amplis,fonts,papereres' };
     expect(guessNeed(p, { title: 'Reforçar papereres als parcs' })).toBe(2);
-    expect(guessNeed(p, { title: 'Res a veure' })).toBe(0);
+    expect(guessNeed(p, { title: 'Res a veure' })).toBe(-1);
   });
 });
 
@@ -40,8 +40,8 @@ describe('explainGroups', () => {
     for (let i = 1; i < aff.length; i++) expect(aff[i - 1].delta).toBeGreaterThanOrEqual(aff[i].delta);
     expect(rows.slice(aff.length).every((r) => !r.affected && r.verdict === 'no_afectat')).toBe(true);
     for (const r of aff) {
-      expect(r.need).toBeTruthy();
-      expect(r.why).toContain(r.need);
+      expect(r.why).toBeTruthy();
+      if (r.need) expect(r.why).toContain(r.need);
       expect(r.factors[0].kind).toBe('exposure');
     }
   });

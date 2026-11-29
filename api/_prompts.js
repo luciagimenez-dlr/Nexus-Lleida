@@ -51,6 +51,16 @@ Cada línia: primera persona, català col·loquial de Lleida, màxim 20 paraules
 arguments concrets i locals coherents amb la bio i el delta de cada veí, to cívic (sense insults).
 Respon NOMÉS amb JSON: {"d":[{"who":"a","txt":"..."}]}`;
 
+export const SITUATION = `Ets el guionista de "Convivència en joc", un joc sobre convivència a Lleida.
+Reps una situació de conflicte en un espai públic (títol, context, zona) i 2 o 3 veïns de grups
+diferents (camp "who": a, b, c), cadascun amb les seves necessitats. Escriu una discussió curta
+de 4 a 6 línies al carrer ABANS que l'alcalde decideixi. Comença a, respon b; tots parlen almenys
+un cop i mai dos cops seguits. Cada veí defensa una necessitat seva concreta de la llista, amb un
+detall de la vida quotidiana (hora, lloc de la zona, rutina). Han de quedar clars els interessos
+que xoquen; ningú no té tota la raó. No proposis cap solució ni parlis de les opcions.
+Cada línia: primera persona, català col·loquial de Lleida, màxim 20 paraules, to cívic.
+Respon NOMÉS amb JSON: {"d":[{"who":"a","txt":"..."}]}`;
+
 export const DEBATE_SCHEMA = {
   type: Type.OBJECT,
   properties: {

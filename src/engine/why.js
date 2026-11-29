@@ -30,10 +30,11 @@ export const needsOf = (profile) => String(profile?.triggers ?? '').split(',').m
 const words = (t) => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
   .split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
 
-// Index of the need that best overlaps the decision title (5-letter stems); 0 if none.
+// Index of the need that best overlaps the decision title (5-letter stems); -1 if none,
+// so the view never claims a need the decision does not mention.
 export function guessNeed(profile, decision) {
   const title = words(decision?.title ?? '').map((w) => w.slice(0, 5));
-  let best = 0, score = 0;
+  let best = -1, score = 0;
   needsOf(profile).forEach((n, i) => {
     const s = words(n).filter((w) => title.includes(w.slice(0, 5))).length;
     if (s > score) { best = i; score = s; }
@@ -70,11 +71,19 @@ export function surpriseOf(model, sample) {
   return { prob: br.prob, text: `Reacció poc habitual: només 1 de cada ${Math.round(1 / br.prob)} ho viu així` };
 }
 
-export function fallbackWhy(verdict, need) {
+// Reaction tag (curve branch) -> how the group takes it, for the offline reason.
+const TAG_TEXT = {
+  molt_molest: 'ho rep molt malament', molest: 'ho rep malament', una_mica_molest: 'ho mira amb recel',
+  lleu_molest: 'ho mira amb recel', neutre: 'ni fu ni fa', indiferent: 'ni fu ni fa', lleu_positiu: 'ho veu amb bons ulls',
+  positiu: 'ho celebra', molt_positiu: 'ho celebra molt', sorpresa_positiva: 'contra el que s\'esperava, ho veu bé',
+  rebuig_rar: 'contra el que s\'esperava, ho rebutja',
+};
+
+export function fallbackWhy(verdict, need, tag) {
   if (verdict === 'no_afectat') return '';
-  if (verdict === 'molt_satisfet' || verdict === 'satisfet') return `Hi veu una millora en el que més li importa: ${need}.`;
-  if (verdict === 'indiferent') return `Toca ${need}, però no li canvia el dia a dia.`;
-  return `Ho viu com una pèrdua en el que més li importa: ${need}.`;
+  const how = TAG_TEXT[tag] ?? (verdict.includes('satisfet') ? 'ho veu bé' : verdict === 'indiferent' ? 'ni fu ni fa' : 'ho rep malament');
+  const cap = how[0].toUpperCase() + how.slice(1);
+  return need ? `${cap}: la mesura toca de prop «${need}».` : `${cap}.`;
 }
 
 // Rows for every group, affected first, from most satisfied to most harmed.
@@ -90,10 +99,10 @@ export function explainGroups(model, entry) {
     const verdict = verdictOf(delta, S, affected);
     const given = entry.why?.[s.pid];
     const n = Number.isInteger(given?.n) && given.n >= 0 && given.n < needs.length ? given.n : guessNeed(p, d);
-    const need = needs[n] ?? '';
+    const need = n >= 0 ? needs[n] : '';
     return {
       pid: s.pid, affected, delta, adj: entry.adjust?.[s.pid] ?? 0, verdict, verdictText: VERDICT_TEXT[verdict],
-      need, why: given?.why || fallbackWhy(verdict, need), ai: !!given?.ai,
+      need, why: given?.why || fallbackWhy(verdict, need, s.tag), ai: !!given?.ai,
       factors: affected ? factorsOf(model, entry, s) : [], surprise: affected ? surpriseOf(model, s) : null,
     };
   }).sort((a, b) => (b.affected - a.affected) || (b.delta - a.delta) || a.pid.localeCompare(b.pid, 'en', { numeric: true }));

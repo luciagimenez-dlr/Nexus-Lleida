@@ -630,3 +630,27 @@ dialog::backdrop { background: var(--scrim); }
   font-family: var(--font-game); font-weight: 600; font-size: 11px; letter-spacing: 0.04em; vertical-align: 2px;
 }
 .bubble__name { font-weight: 400; color: var(--ink-muted); font-size: 13px; }
+
+/* ---------- Plan v3: situation events ---------- */
+.sit-btn {
+  flex: none; height: 48px; padding: 0 16px; border: 0; border-radius: var(--r-pill); cursor: pointer;
+  background: var(--terracota); color: var(--surface); font-family: var(--font-game); font-weight: 600; font-size: 15px;
+  box-shadow: var(--shadow-lift); white-space: nowrap; animation: sit-pulse 2400ms var(--ease-out) infinite;
+}
+.sit-btn[hidden] { display: none; }
+.sit-btn:disabled { opacity: .7; cursor: progress; }
+@keyframes sit-pulse { 0%, 100% { box-shadow: var(--shadow-lift); } 50% { box-shadow: var(--shadow-lift), 0 0 0 6px var(--terracota-soft); } }
+@media (prefers-reduced-motion: reduce) { .sit-btn { animation: none; } }
+.sit { width: 900px; }
+.sit__context { margin: var(--s-sm) auto 0; max-width: 640px; font-size: 16px; color: var(--ink); text-wrap: pretty; }
+.face__needs { font-size: 13px; }
+.sit__ai { margin: 0; font-size: 13px; color: var(--ink-muted); text-align: center; }
+.sit .debate__opts { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); text-align: left; }
+.sit__opt { cursor: default; justify-content: space-between; }
+.sit__opt:hover { transform: none; }
+.sit__opt .param { margin: 4px 0; }
+.sit__pick { width: 100%; height: 40px; font-size: 15px; margin-top: 6px; }
+.sit__later {
+  margin-top: var(--s-md); border: 0; background: none; color: var(--ink-muted); font: inherit; font-size: 14px;
+  text-decoration: underline; cursor: pointer;
+}
