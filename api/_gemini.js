@@ -18,8 +18,21 @@ function getClient() {
   return client;
 }
 
+const fastModel = () => process.env.GEMINI_MODEL_FAST || DEFAULT_MODEL_FAST;
+const isQuota = (err) => /\b429\b|quota|RESOURCE_EXHAUSTED/i.test(String(err?.message ?? err));
+
 // Structured-output call with a hard timeout. Returns parsed JSON.
-export async function generateJson({ model, systemInstruction, payload, schema, timeoutMs = TIMEOUT_MS, thinkingLevel }) {
+// If a non-fast model is out of quota, retries once with the fast model.
+export async function generateJson(opts) {
+  try {
+    return await generateOnce(opts);
+  } catch (err) {
+    if (!isQuota(err) || opts.model === fastModel()) throw err;
+    return generateOnce({ ...opts, model: fastModel(), thinkingLevel: undefined });
+  }
+}
+
+async function generateOnce({ model, systemInstruction, payload, schema, timeoutMs = TIMEOUT_MS, thinkingLevel }) {
   if (!model) throw new Error('missing model env var');
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);

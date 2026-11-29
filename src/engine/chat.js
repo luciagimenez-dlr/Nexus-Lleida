@@ -1,6 +1,6 @@
-// Bloc F: the player argues 1:1 with a citizen (max CHAT_MAX_EXCHANGES exchanges).
-// The AI judge returns canvi_postura in [-1, 1]; this module turns it into a
-// bounded delta (±CHAT_MAX_DELTA) on that profile, city-wide and in its zone.
+// Bloc F: the player talks 1:1 with a citizen (max CHAT_MAX_EXCHANGES exchanges).
+// The AI judge (or localVerdict as fallback) returns canvi_postura in [-1, 1];
+// this module turns it into a bounded delta (±CHAT_MAX_DELTA) on that profile, city-wide and in its zone.
 // One chat per round.
 import { SAT_MIN, SAT_MAX, PROFILE_IDS } from './model.js';
 import { clamp } from './sample.js';
@@ -28,22 +28,51 @@ export function parseVerdict(ai) {
 }
 
 // canvi_postura -> integer delta in [-CHAT_MAX_DELTA, CHAT_MAX_DELTA].
-// If the citizen moves towards the player (change > 0) the player always earns
-// points. If the posture barely moves but the player won on arguments, the
-// score gap still gives up to half of CHAT_MAX_DELTA. A negative change only
-// applies when the citizen did not lose on scores.
-// Plan v3: off-topic arguments (relevance < CHAT_MIN_RELEVANCE) never earn points.
-export const CHAT_SCORE_SHARE = 0.5;
+// The citizen's view of the topic gets better (change > 0), worse (change < 0)
+// or stays (|change| < CHAT_DEAD_ZONE). Off-topic talk (relevance below
+// CHAT_MIN_RELEVANCE) never improves it, but being dismissive can still hurt.
 export const CHAT_MIN_RELEVANCE = 6;
+export const CHAT_DEAD_ZONE = 0.15;
 export function chatDelta(v) {
   if (num(v?.change) == null) return 0;
   const change = clamp(v.change, -1, 1);
-  const gap = (v.scorePlayer ?? 0) - (v.scoreCitizen ?? 0);
+  if (Math.abs(change) < CHAT_DEAD_ZONE) return 0;
   let d = Math.round(change * CHAT_MAX_DELTA);
-  if (d < 0 && gap > 0) d = 0;
-  if (d <= 0 && gap > 0) d = Math.max(d, Math.round((gap / 10) * CHAT_SCORE_SHARE * CHAT_MAX_DELTA));
   if (v.relevance != null && v.relevance < CHAT_MIN_RELEVANCE) d = Math.min(d, 0);
   return clamp(d, -CHAT_MAX_DELTA, CHAT_MAX_DELTA) || 0;
+}
+
+// Local judge used when the AI judge is unavailable: word overlap with the topic
+// (need, decision, what the citizen said) plus simple cues of concreteness,
+// empathy and dismissiveness in the player's lines. Same shape as parseVerdict.
+const norm = (t) => String(t ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const stems = (t) => new Set(norm(t).split(/[^a-z0-9]+/).filter((w) => w.length >= 5).map((w) => w.slice(0, 5)));
+const CONCRETE = /\d|\bhores?\b|\bcada\b|setmana|dilluns|dimarts|dimecres|dijous|divendres|dissabte|diumenge|carrer|placa|em comprometo|compromis|farem|posarem|parlare|proposo|podem|acordem|quedem|baixarem|portare|avisare/;
+const EMPATHY = /entenc|comprenc|tens rao|teniu rao|ho sento|t'escolto|us escolto|perdona|ja veig|normal que/;
+const DISMISSIVE = /aguanta|exagera|no es (el meu|cosa meva)|calla|m'es igual|tant se val|no m'importa|que et (mudis|canviis)|idiota|imbecil|pesat|queixica/;
+
+export function localVerdict({ history, need, topic }) {
+  const player = history.filter((h) => h.who === 'player').map((h) => h.txt).join(' ');
+  const said = norm(player);
+  const ref = stems([need, topic, ...history.filter((h) => h.who === 'citizen').map((h) => h.txt)].join(' '));
+  const hits = [...stems(player)].filter((w) => ref.has(w)).length;
+  const relevance = clamp(hits ? 4 + 2 * hits : 2, 0, 10);
+  const concrete = CONCRETE.test(said) ? 1 : 0;
+  const empathy = EMPATHY.test(said) ? 1 : 0;
+  const rude = DISMISSIVE.test(said) ? 1 : 0;
+  const change = clamp((relevance >= CHAT_MIN_RELEVANCE ? 0.2 : 0) + 0.25 * concrete + 0.15 * empathy - 0.7 * rude, -1, 1);
+  const verdict = rude ? 'Li has tret importància al que li passa i ara ho veu pitjor.'
+    : change >= CHAT_DEAD_ZONE ? `Has parlat del que li preocupa${concrete ? ' amb propostes concretes' : ''} i ho veu una mica millor.`
+      : relevance < CHAT_MIN_RELEVANCE ? 'Heu parlat d\'altres coses: continua pensant el mateix.'
+        : 'T\'ha escoltat, però sense res concret no canvia d\'opinió.';
+  return {
+    scorePlayer: clamp(Math.round(3 + relevance * 0.3 + 2 * concrete + empathy - 3 * rude), 0, 10),
+    scoreCitizen: 6,
+    verdict,
+    change,
+    relevance,
+    local: true,
+  };
 }
 
 export function chatAllowed(state) {

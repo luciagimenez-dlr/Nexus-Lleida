@@ -1,7 +1,7 @@
 // Bloc F client: 1:1 chat with a citizen (/api/chat, fast model) and one final
 // judgement (/api/judge, smart model). The engine turns the judgement into a
 // bounded delta. No AI or > AI_TIMEOUT_MS on the opening line -> no chat offered.
-import { parseVerdict, chatDelta, CHAT_MAX_EXCHANGES } from '../engine/chat.js';
+import { parseVerdict, chatDelta, localVerdict, CHAT_MAX_EXCHANGES } from '../engine/chat.js';
 import { decisionInfo, zoneInfo } from './payload.js';
 import { needsOf } from '../engine/why.js';
 import { postJson, AI_TIMEOUT_MS, DEBATE_TIMEOUT_MS } from './client.js';
@@ -36,11 +36,14 @@ export async function citizenReply(ctx, history, { offline = false, post = postJ
 export const exchanges = (history) => history.filter((h) => h.who === 'player').length;
 export const chatFull = (history) => exchanges(history) >= CHAT_MAX_EXCHANGES;
 
-// Judges the chat (one smart call) and computes the bounded delta.
-// Returns { verdict, delta }; verdict null and delta 0 when the judge fails.
+// Judges the chat (one AI call) and computes the bounded delta.
+// If the AI judge fails, the engine's localVerdict decides instead, so a chat
+// always counts. Returns { verdict, delta }; verdict null only with no exchanges.
 export async function judgeChat(ctx, history, { offline = false, post = postJson } = {}) {
-  const ai = offline || !exchanges(history) ? null
+  if (!exchanges(history)) return { verdict: null, delta: 0 };
+  const ai = offline ? null
     : await post('/api/judge', chatPayload(ctx, history), { timeoutMs: DEBATE_TIMEOUT_MS });
-  const verdict = parseVerdict(ai);
+  const topic = ctx.label ?? ctx.model.decisionsById[ctx.decisionId]?.title;
+  const verdict = parseVerdict(ai) ?? localVerdict({ history, need: ctx.need, topic });
   return { verdict, delta: chatDelta(verdict) };
 }

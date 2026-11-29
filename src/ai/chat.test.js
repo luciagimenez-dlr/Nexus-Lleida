@@ -22,7 +22,9 @@ describe('chat client', () => {
   it('bounds the judged delta', async () => {
     const post = async () => ({ score_jugador: 10, score_ciutada: 0, veredicte: 'Molt bé', canvi_postura: 9 });
     expect((await judgeChat(ctx, hist, { post })).delta).toBe(CHAT_MAX_DELTA);
-    expect(await judgeChat(ctx, hist, { post: async () => ({}) })).toEqual({ verdict: null, delta: 0 });
+    const local = await judgeChat(ctx, hist, { post: async () => ({}) });
+    expect(local.verdict.local).toBe(true);
+    expect(await judgeChat(ctx, [hist[0]], { post })).toEqual({ verdict: null, delta: 0 });
   });
   it('stops after 3 exchanges', () => {
     const h = [1, 2, 3].flatMap(() => [{ who: 'player', txt: 'a' }, { who: 'citizen', txt: 'b' }]);
