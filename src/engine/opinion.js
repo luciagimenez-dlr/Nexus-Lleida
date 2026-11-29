@@ -55,12 +55,20 @@ export function newLogEntry(turn, result) {
 
 export const finalDelta = (entry, pid) => entry.samples.find((s) => s.pid === pid).delta + entry.adjust[pid];
 
-// Zone overall delta including opinion adjustments.
-export function zoneHeat(model, entry) {
+// Zone x profile delta grid, including opinion adjustments: {zoneId: {pid: delta}}.
+export function zoneProfileGrid(model, entry) {
   return Object.fromEntries(model.zones.map((z) => {
     const zi = entry.zoneImpact[z.id];
+    return [z.id, Object.fromEntries(PROFILE_IDS.map((p) => [p, zi.deltas[p] + zoneScaled(model, entry, z, p, entry.adjust[p])]))];
+  }));
+}
+
+// Zone overall delta including opinion adjustments.
+export function zoneHeat(model, entry) {
+  const grid = zoneProfileGrid(model, entry);
+  return Object.fromEntries(model.zones.map((z) => {
     let sum = 0;
-    for (const p of PROFILE_IDS) sum += (zi.deltas[p] + zoneScaled(model, entry, z, p, entry.adjust[p])) * z.profileShare[p];
+    for (const p of PROFILE_IDS) sum += grid[z.id][p] * z.profileShare[p];
     return [z.id, sum];
   }));
 }

@@ -1,7 +1,7 @@
 // Decision view: one-sentence headline, a single diverging chart by group,
 // prioritized/forgotten groups (code), 2-sentence AI explanation, voices with +/- chips.
-import { finalDelta } from '../engine/opinion.js';
-import { explainDecision } from '../engine/explain.js';
+import { finalDelta, zoneProfileGrid } from '../engine/opinion.js';
+import { PROFILE_IDS } from '../engine/model.js';
 import { groupRows, headline, priorities } from '../engine/summary.js';
 import { ICON } from './icons.js';
 import { chatButton } from './chat.js';
@@ -41,6 +41,32 @@ function barsSvg(model, entry) {
     <p class="dv-legend"><span class="sw" style="background:${POS}"></span>hi guanya <span class="sw" style="background:${NEG}"></span>hi perd <span class="sw sw--adj"></span>canvi per feedback</p>`;
 }
 
+// Heatmap: zones (rows) x groups (columns), cell = final delta of that group in that zone.
+function heatmapSvg(model, entry) {
+  const grid = zoneProfileGrid(model, entry);
+  const max = Math.max(1, ...model.zones.flatMap((z) => PROFILE_IDS.map((p) => Math.abs(grid[z.id][p]))));
+  const label = 150, cw = 34, ch = 24, top = 92;
+  const W = label + PROFILE_IDS.length * cw, H = top + model.zones.length * ch + 4;
+  const head = PROFILE_IDS.map((p, j) => {
+    const x = label + j * cw + cw / 2;
+    return `<text transform="translate(${x + 4} ${top - 6}) rotate(-55)" class="hm-h">${esc(PROFILE_LABEL[p] ?? p)}</text>`;
+  }).join('');
+  const rows = model.zones.map((z, i) => {
+    const y = top + i * ch;
+    const name = `${z.id} · ${z.name}`;
+    const cells = PROFILE_IDS.map((p, j) => {
+      const v = Math.round(grid[z.id][p]);
+      const a = v ? 0.15 + 0.85 * Math.min(1, Math.abs(v) / max) : 0;
+      return `<g><title>${esc(PROFILE_LABEL[p] ?? p)} a ${esc(z.name)}: ${sign(v)}</title>
+        <rect x="${label + j * cw + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" rx="3" class="hm-c" fill="${v >= 0 ? POS : NEG}" fill-opacity="${a.toFixed(2)}"/>
+        ${v ? `<text x="${label + j * cw + cw / 2}" y="${y + ch / 2 + 4}" text-anchor="middle" class="hm-v${a > 0.55 ? ' hm-v--on' : ''}">${sign(v)}</text>` : ''}</g>`;
+    }).join('');
+    return `<text x="${label - 8}" y="${y + ch / 2 + 4}" text-anchor="end" class="dv-l${z.id === entry.zoneId ? ' hm-here' : ''}">${esc(name.length > 22 ? `${name.slice(0, 21)}…` : name)}</text>${cells}`;
+  }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="dv-chart" role="img" aria-label="Mapa de calor de l'impacte per zona i grup">${head}${rows}</svg>
+    <p class="dv-legend"><span class="sw" style="background:${POS}"></span>hi guanya <span class="sw" style="background:${NEG}"></span>hi perd · com més intens, més canvi · en negreta la zona on has actuat</p>`;
+}
+
 const chip = (adj) => `<span class="chip chip--${adj > 0 ? 'pos' : 'neg'}">${sign(adj)}</span>`;
 const groupList = (ids) => ids.map((p) => esc(PROFILE_LABEL[p] ?? p)).join(', ');
 
@@ -54,11 +80,9 @@ export function renderDecisionView(el, { model, state, entry, city, onClose, onC
   const opening = el.dataset.turn !== String(entry.turn);
   const d = model.decisionsById[entry.decisionId];
   const zone = model.zonesById[entry.zoneId];
-  const steps = explainDecision(model, entry);
   const pr = priorities(model, state.log, entry.turn);
   const updated = Object.values(entry.adjust).some(Boolean);
   const hadFocus = !opening && el.contains(document.activeElement);
-  const openSteps = opening ? null : [...el.querySelectorAll('details')].map((x) => x.open);
   const scroll = el.scrollTop;
   el.hidden = false;
   el.innerHTML = `
@@ -79,9 +103,7 @@ export function renderDecisionView(el, { model, state, entry, city, onClose, onC
         <div class="reaction__who">${esc(label(v.pid))}${v.tag ? ` · ${esc(String(v.tag).replace(/_/g, ' '))}` : ''}${v.round ? ` · ronda ${v.round}` : ''}${v.adj ? ` ${chip(v.adj)}` : ''}</div>
         <div class="reaction__txt">«${esc(v.txt)}»</div></div>`).join('') || '<p class="muted">Encara cap veu.</p>'}
     </section>
-    <section><h3>Com s'ha calculat</h3>
-      ${steps.map((s, i) => `<details${(openSteps ? openSteps[i] : s.title.startsWith('5')) ? ' open' : ''}><summary>${esc(s.title)}</summary><ul>${s.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>`).join('')}
-    </section>`;
+    <section><h3>Mapa de calor per zona i grup</h3>${heatmapSvg(model, entry)}</section>`;
   el.querySelector('.dv-close').addEventListener('click', onClose);
   if (onChat) el.querySelector('.dv-head > div').append(chatButton(onChat));
   el.onkeydown = (e) => { if (e.key === 'Escape') onClose(); };

@@ -533,7 +533,7 @@ dialog::backdrop { background: var(--scrim); }
 .debate__choose { padding: var(--s-md) var(--s-lg) var(--s-lg); text-align: center; }
 .debate__choose h3 { margin: 0 0 4px; font-family: var(--font-game); font-size: 20px; }
 .debate__how { margin: 0 auto var(--s-md); max-width: 560px; font-size: 15px; color: var(--ink-muted); }
-.debate__opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.debate__opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
 .debate__opt {
   display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 2px solid var(--paper-deep);
   border-radius: var(--r-lg); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
@@ -594,3 +594,8 @@ dialog::backdrop { background: var(--scrim); }
   background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
 }
 .chat__end:disabled { opacity: .5; cursor: default; }
+.hm-h { font-size: 11px; fill: var(--ink-muted); }
+.hm-c { stroke: var(--paper-deep); stroke-width: 1; }
+.hm-v { font-size: 10px; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.hm-v--on { fill: #fff; }
+.hm-here { font-weight: 700; fill: var(--ink); }

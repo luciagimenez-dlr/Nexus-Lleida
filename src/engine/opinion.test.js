@@ -3,7 +3,7 @@ import { model } from './testModel.js';
 import { createState, applyDecision } from './state.js';
 import {
   capAdjustment, adjustLimit, applyOpinion, pendingEntries, shouldRunRound, markRead, unreadTotal,
-  expectedDelta, zoneHeat, closeRound, ADJUST_CAP, ROUND_EVERY_MS,
+  expectedDelta, zoneHeat, zoneProfileGrid, closeRound, ADJUST_CAP, ROUND_EVERY_MS,
 } from './opinion.js';
 import { explainDecision } from './explain.js';
 
@@ -115,5 +115,11 @@ describe('decision view data', () => {
     expect(steps[1].lines).toHaveLength(12);
     const heat = zoneHeat(model, st.log[0]);
     expect(heat.Z1).toBeCloseTo(st.lastResult.zoneImpact.Z1.overall);
+  });
+  it('zone x profile grid matches zone deltas before any opinion', () => {
+    const st = applyDecision(createState(model, 42), model, c1[0], 'Z1');
+    const grid = zoneProfileGrid(model, st.log[0]);
+    expect(Object.keys(grid)).toEqual(model.zones.map((z) => z.id));
+    for (const z of model.zones) expect(grid[z.id]).toEqual(st.lastResult.zoneImpact[z.id].deltas);
   });
 });
