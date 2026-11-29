@@ -5,11 +5,11 @@ import { applyDebateChoice, debateSides } from '../engine/debate.js';
 import { turnRng, citizenOf, fallbackPhrase } from '../engine/citizens.js';
 import { buildDebatePayload, decisionInfo, zoneInfo } from './payload.js';
 import { postJson, DEBATE_TIMEOUT_MS } from './client.js';
+import { trimWords } from './text.js';
 
 const MAX_WORDS = 20;
 const MIN_LINES = 4;
 const MAX_LINES = 6;
-const trimWords = (t) => String(t).trim().split(/\s+/).slice(0, MAX_WORDS).join(' ');
 const validTxt = (t) => typeof t === 'string' && t.trim().length > 0;
 
 // Validates {d:[{who, txt}]}: 4-6 lines, known speakers, all speak, a opens, b answers,
@@ -21,7 +21,7 @@ export function parseDebateLines(ai, whos) {
   if (d[0].who !== 'a' || d[1].who !== 'b') return null;
   if (d.some((l, i) => i > 0 && d[i - 1].who === l.who)) return null;
   if (!whos.every((w) => d.some((l) => l.who === w))) return null;
-  return d.map((l) => ({ who: l.who, txt: trimWords(l.txt) }));
+  return d.map((l) => ({ who: l.who, txt: trimWords(l.txt, MAX_WORDS) }));
 }
 
 // Speakers of the current debate: [{who, pid, citizen, delta, tag}].
@@ -83,7 +83,7 @@ export async function resolveDebate({ model, state, debate, choice, phrases, off
     who: s.who,
     pid: s.pid,
     delta: deltas[s.pid],
-    txt: ok ? trimWords(got[i].txt)
+    txt: ok ? trimWords(got[i].txt, MAX_WORDS)
       : fallbackPhrase(phrases, verdictTag(deltas[s.pid]), { nom: s.citizen.name, landmark: zone.landmark, zona: zone.name }, rng, s.pid),
   }));
   return { state: next, reaction: { source: ok ? 'ai' : 'fallback', lines } };

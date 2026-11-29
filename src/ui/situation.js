@@ -1,4 +1,4 @@
-// Situation event scene (plan v3): context, 2-3 neighbours arguing, then the
+// Situation event scene: context, 2-3 neighbours arguing, then the
 // player picks one of the options for their role (neighbour or government), with
 // its slider if it has one. Reuses the debate dialog styles.
 // onChoose(decisionId, paramValue, { label, role }); onLater().

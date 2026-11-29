@@ -1,15 +1,15 @@
-// Bloc F client: 1:1 chat with a citizen (/api/chat, fast model) and one final
-// judgement (/api/judge, smart model). The engine turns the judgement into a
+// Client side of the 1:1 chat with a citizen (/api/chat, fast model) and one final
+// judgement (/api/judge, fast model, local judge as fallback). The engine turns the judgement into a
 // bounded delta. No AI or > AI_TIMEOUT_MS on the opening line -> no chat offered.
 import { parseVerdict, chatDelta, localVerdict, CHAT_MAX_EXCHANGES } from '../engine/chat.js';
 import { decisionInfo, zoneInfo } from './payload.js';
 import { needsOf } from '../engine/why.js';
 import { ROLES } from '../engine/role.js';
 import { postJson, AI_TIMEOUT_MS, DEBATE_TIMEOUT_MS } from './client.js';
+import { trimWords } from './text.js';
 
 const MAX_WORDS = 25;
 export const PLAYER_MAX_CHARS = 200;
-const trimWords = (t) => String(t).trim().split(/\s+/).slice(0, MAX_WORDS).join(' ');
 
 // ctx: { model, decisionId, zoneId, pid, citizen, delta, need?, why?, label?, role? }
 // role: who the player is in this chat ('vei' | 'govern'), not who took the decision.
@@ -33,7 +33,7 @@ export function chatPayload({ model, decisionId, zoneId, pid, citizen, delta, ne
 export async function citizenReply(ctx, history, { offline = false, post = postJson } = {}) {
   if (offline) return null;
   const ai = await post('/api/chat', chatPayload(ctx, history), { timeoutMs: AI_TIMEOUT_MS });
-  return typeof ai?.txt === 'string' && ai.txt.trim() ? trimWords(ai.txt) : null;
+  return typeof ai?.txt === 'string' && ai.txt.trim() ? trimWords(ai.txt, MAX_WORDS) : null;
 }
 
 export const exchanges = (history) => history.filter((h) => h.who === 'player').length;

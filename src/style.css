@@ -548,7 +548,7 @@ dialog::backdrop { background: var(--scrim); }
 .line--verdict .delta { margin-left: 6px; font-size: 13px; }
 .debate [hidden] { display: none; }
 
-/* Bloc F: chat with a citizen */
+/* Chat with a citizen */
 .chat-btn {
   display: inline-flex; align-items: center; height: 36px; margin-top: var(--s-sm); padding: 0 16px;
   border: 1px solid var(--segre); border-radius: var(--r-pill); background: var(--surface); color: var(--segre-deep);

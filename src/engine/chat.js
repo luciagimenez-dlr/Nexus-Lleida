@@ -1,4 +1,4 @@
-// Bloc F: the player talks 1:1 with a citizen (max CHAT_MAX_EXCHANGES exchanges).
+// The player talks 1:1 with a citizen (max CHAT_MAX_EXCHANGES exchanges).
 // The AI judge (or localVerdict as fallback) returns canvi_postura in [-1, 1];
 // this module turns it into a bounded delta (±CHAT_MAX_DELTA) on that profile, city-wide and in its zone.
 // One chat per round.

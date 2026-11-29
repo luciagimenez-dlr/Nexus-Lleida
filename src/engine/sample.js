@@ -1,5 +1,5 @@
 // Rule 2 (ai_engine_rules): branch sampling and per-profile delta, scaled by
-// exposure (plan v2 point 3) and by the decision's numeric param (point 9).
+// exposure (unaffected groups do not react) and by the decision's numeric param.
 export const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 export const PARAM_RATIO_MIN = 0;

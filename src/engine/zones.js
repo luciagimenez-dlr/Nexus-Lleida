@@ -1,5 +1,5 @@
 // Zone rules 3-4 (zones file) plus spatial placement falloff, zone exposure
-// (plan v2 point 7) and the zone's moment (point 10, see context.js).
+// and the zone's moment (fatigue / crisis, see context.js).
 import { clamp } from './sample.js';
 import { zoneMoment } from './context.js';
 

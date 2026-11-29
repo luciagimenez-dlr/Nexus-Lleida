@@ -3,10 +3,7 @@
 // data-mood="crisis|normal|euphoria" and CSS shows the one matching satisfaction.
 import { satLevel } from './satColor.js';
 
-export const PROFILE_LABEL = {
-  P1: 'Gent gran', P2: 'Jovent', P3: 'Dones de nit', P4: 'Comerç', P5: 'Hostaleria', P6: 'Famílies del barri',
-  P7: 'Horta', P8: 'Mobilitat reduïda', P9: 'Repartiment', P10: 'Veïnat vulnerable', P11: 'Amb gos', P12: 'Bici',
-};
+export { PROFILE_LABEL } from '../content/labels.js';
 
 // "Montserrat(78)" -> { name: 'Montserrat', age: 78 }
 export function personaOf(profile) {

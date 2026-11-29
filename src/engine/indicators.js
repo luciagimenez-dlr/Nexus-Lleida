@@ -1,4 +1,4 @@
-// City indicators (plan v3, phase D): weighted means of group satisfaction, so a
+// City indicators: weighted means of group satisfaction, so a
 // decision can also be read as "what happens to night safety, rest, ...".
 import { finalDelta } from './opinion.js';
 import { PROFILE_IDS, SAT_MIN, SAT_MAX } from './model.js';

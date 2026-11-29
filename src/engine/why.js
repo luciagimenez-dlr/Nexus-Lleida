@@ -1,4 +1,4 @@
-// "Per què?" per group (plan v3, phase A): verdict in the challenge's words,
+// "Per què?" per group: verdict in the challenge's words,
 // the engine factors behind the number, the need touched and a short reason.
 // The AI may supply {n, why}; everything else is computed here.
 import { finalDelta } from './opinion.js';

@@ -9,11 +9,17 @@ function apiDev() {
       server.middlewares.use(async (req, res, next) => {
         const m = /^\/api\/([a-z]+)$/.exec(req.url.split('?')[0]);
         if (!m) return next();
+        let mod;
         try {
-          const mod = await server.ssrLoadModule(`/api/${m[1]}.js`);
+          mod = await server.ssrLoadModule(`/api/${m[1]}.js`);
+        } catch {
+          res.statusCode = 404;
+          return res.end(JSON.stringify({ error: 'not_found' }));
+        }
+        try {
           await mod.default(req, res);
         } catch (err) {
-          res.statusCode = 404;
+          res.statusCode = 500;
           res.end(JSON.stringify({ error: String(err.message ?? err) }));
         }
       });

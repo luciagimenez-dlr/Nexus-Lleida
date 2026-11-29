@@ -8,12 +8,12 @@ import { exposureOf } from '../engine/sample.js';
 import { needsOf, attachWhy } from '../engine/why.js';
 import { buildReactionPayload } from './payload.js';
 import { postJson } from './client.js';
+import { trimWords } from './text.js';
 import { roleOf } from '../engine/role.js';
 
 const MAX_WORDS = 20;
 export const AI_GROUPS = 6;
 export const REACT_CLIENT_TIMEOUT_MS = 7000;
-const trimWords = (t, n = MAX_WORDS) => String(t).trim().split(/\s+/).slice(0, n).join(' ');
 
 // Affected groups (exposure > 0), most impacted first, capped for the AI call.
 export function aiGroups(model, decision, k = AI_GROUPS) {
@@ -37,7 +37,7 @@ export function parseAiReactions(ai, model, pids) {
     if (!pids.includes(pid) || pid in overrides) continue;
     if (!Number.isInteger(item.b) || item.b < 0 || item.b > 2) continue;
     overrides[pid] = item.b;
-    if (typeof item.txt === 'string' && item.txt.trim()) texts[pid] = trimWords(item.txt);
+    if (typeof item.txt === 'string' && item.txt.trim()) texts[pid] = trimWords(item.txt, MAX_WORDS);
     const needs = needsOf(model.profiles.find((p) => p.id === pid));
     const n = Number.isInteger(item.n) && item.n >= 0 && item.n < needs.length ? item.n : null;
     if (typeof item.why === 'string' && item.why.trim()) why[pid] = { n, why: trimWords(item.why, 22), ai: true };

@@ -12,9 +12,8 @@ import { showDebate } from './ui/debate.js';
 import { requestDebate, resolveDebate } from './ai/debate.js';
 import { debateDue } from './engine/debate.js';
 import { showStart } from './ui/start.js';
-import { preloadAvatars } from './ui/avatars.js';
+import { preloadAvatars, PROFILE_LABEL } from './ui/avatars.js';
 import { renderDecisionView, renderBell, toastUpdated } from './ui/decisionView.js';
-import { PROFILE_LABEL } from './ui/avatars.js';
 import { runOpinionRound, cityTalk } from './ai/opinion.js';
 import { pendingEntries, shouldRunRound, markRead, unreadTotal } from './engine/opinion.js';
 import { roundChanges } from './engine/summary.js';
@@ -44,6 +43,8 @@ let roundBusy = false;
 let lastRound = { turn: 0, at: Date.now() };
 const chatOffers = new Map(); // decision turn -> { ready, open }
 let lens = null; // pid whose satisfaction the map shows, or null for the zone overall
+let sitOpen = false;
+let sitSnooze = 0; // "Ara no": no auto-open until this turn (the HUD button stays)
 
 document.querySelector('#app').innerHTML = `
   <aside class="panel panel--left"></aside>
@@ -132,8 +133,6 @@ async function runTurn({ decisionId, zoneId, paramValue: pv, situation = null, l
   }
 }
 
-let sitOpen = false;
-let sitSnooze = 0; // "Ara no": no auto-open until this turn (the HUD button stays)
 async function openSituation() {
   const situation = nextSituation(SITUATIONS, state);
   if (!situation || sitOpen || busy) return;
@@ -149,7 +148,7 @@ async function openSituation() {
 }
 sitBtn.addEventListener('click', openSituation);
 
-// Bloc F: probes the citizen's opening line; resolves to an open() function, or
+// Probes the citizen's opening line; resolves to an open() function, or
 // null when there is no AI, it takes more than 4 s, or the round already had its chat.
 async function offerChat({ turn, zoneId, pid, citizen, delta }) {
   if (offline || !chatAllowed(state)) return null;
@@ -208,7 +207,7 @@ async function maybeRound() {
   const before = state;
   const r = await runOpinionRound({ model, state, offline });
   lastRound = { turn: r.state.turn, at: Date.now() };
-  // Merge only the log/satisfaction changes onto any state produced meanwhile.
+  // Drop the round if a new turn was played while it was in flight.
   if (r.state.turn === state.turn) state = r.state;
   roundBusy = false;
   if (r.added && state === r.state) {

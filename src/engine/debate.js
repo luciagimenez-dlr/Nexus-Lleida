@@ -1,4 +1,4 @@
-// Bloc D: debates are events, not menu actions. They fire on polarization
+// Debates are events, not menu actions. They fire on polarization
 // (max - min >= POLARIZATION_THRESHOLD) and, optionally, every N turns
 // (config.debateEveryNTurns). 2-3 extreme profiles of the played zone argue;
 // the player sides with A, with B, or mediates. Deltas are deterministic and

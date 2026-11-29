@@ -2,14 +2,14 @@
 // 2-sentence "Què ha passat" explanation (/api/city, cached per feedbackVersion).
 import { pendingEntries, applyOpinion, closeRound, MAX_VOICES_PER_ROUND, finalDelta } from '../engine/opinion.js';
 import { priorities } from '../engine/summary.js';
-import { PROFILE_LABEL } from '../ui/avatars.js';
+import { PROFILE_LABEL } from '../content/labels.js';
 import { decisionInfo, zoneInfo } from './payload.js';
 import { titleOf } from '../engine/role.js';
 import { postJson, DEBATE_TIMEOUT_MS } from './client.js';
+import { trimWords } from './text.js';
 
 const MAX_WORDS = 20;
 const CITY_MAX_WORDS = 24;
-const trimWords = (t, n = MAX_WORDS) => String(t).trim().split(/\s+/).slice(0, n).join(' ');
 const OPINION_TIMEOUT_MS = 8000;
 
 const topProfiles = (model, entry, k = 4) =>
@@ -46,7 +46,7 @@ export function parseOpinion(ai, entries) {
     const voices = item.v
       .filter((v) => /^P(1[0-2]|[1-9])$/.test(v?.pid) && Number.isInteger(v.b) && v.b >= 0 && v.b <= 2 && typeof v.txt === 'string' && v.txt.trim())
       .slice(0, MAX_VOICES_PER_ROUND)
-      .map((v) => ({ pid: v.pid, b: v.b, txt: trimWords(v.txt) }));
+      .map((v) => ({ pid: v.pid, b: v.b, txt: trimWords(v.txt, MAX_WORDS) }));
     if (voices.length) out[item.t] = voices;
   }
   return out;

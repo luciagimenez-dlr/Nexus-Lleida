@@ -1,4 +1,4 @@
-// Post-decision summary (plan v2 point 2, 5, 8): per-group rows, the groups the
+// Post-decision summary: per-group rows, the groups the
 // player prioritizes or forgets (cumulative final delta weighted by city share),
 // a one-sentence headline and the +/- chips produced by an opinion round.
 import { PROFILE_IDS } from './model.js';
