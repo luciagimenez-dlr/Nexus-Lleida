@@ -1,4 +1,4 @@
-// Player role (feedback v3): with little influence the player lives the city as a
+// Player role: with little influence the player lives the city as a
 // neighbour; from a government tier (data: tiers[t].role "Implementador_*") they
 // act from the town hall. Situations, chats and AI prompts follow this role.
 export const ROLES = {

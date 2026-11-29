@@ -7,7 +7,7 @@ import { buildModel } from './model.js';
 const fixed = { next: () => 0.99, uniform: (a, b) => b };
 const base = { id: 'T', tier: 'C1', sector: 'S1', curve: 'FFFFFFFFFFFF' };
 
-describe('exposure (plan point 3)', () => {
+describe('exposure', () => {
   it('loads object decisions with exposure, missing profiles at 0', () => {
     const d = model.decisionsById['S1.01'];
     expect(d.curve).toHaveLength(12);
@@ -42,7 +42,7 @@ describe('exposure (plan point 3)', () => {
   });
 });
 
-describe('param scaling (plan point 9)', () => {
+describe('param scaling', () => {
   const d = model.decisions.find((x) => x.param);
 
   it('ratio is value/default, clamped to param range and max', () => {

@@ -13,7 +13,7 @@ export function currentTier(model, influence) {
   return u[u.length - 1];
 }
 
-// Plan v2 point 13: the influence rule as written in meta.ai_engine_rules.
+// The influence rule as written in meta.ai_engine_rules.
 export function influenceRule(model) {
   return (model.rules ?? []).find((r) => /influence/i.test(r)) ?? null;
 }

@@ -600,7 +600,7 @@ dialog::backdrop { background: var(--scrim); }
 .hm-v--on { fill: #fff; }
 .hm-here { font-weight: 700; fill: var(--ink); }
 
-/* ---------- Plan v3: "Com ho viu cada grup" ---------- */
+/* ---------- "Com ho viu cada grup" ---------- */
 .gcards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-sm); }
 @container (max-width: 640px) { .gcards { grid-template-columns: 1fr; } }
 .gcard {
@@ -625,7 +625,7 @@ dialog::backdrop { background: var(--scrim); }
 .dv-step { margin: 10px 0 0; font-size: 14px; }
 .bubble__name { font-weight: 400; color: var(--ink-muted); font-size: 13px; }
 
-/* ---------- Plan v3: situation events ---------- */
+/* ---------- Situation events ---------- */
 .sit-btn {
   flex: none; height: 48px; padding: 0 16px; border: 0; border-radius: var(--r-pill); cursor: pointer;
   background: var(--terracota); color: var(--surface); font-family: var(--font-game); font-weight: 600; font-size: 15px;
@@ -650,7 +650,7 @@ dialog::backdrop { background: var(--scrim); }
   text-decoration: underline; cursor: pointer;
 }
 
-/* ---------- Plan v3 phase D: indicators and group lens ---------- */
+/* ---------- Indicators and group lens ---------- */
 .indicators { list-style: none; margin: 0 0 var(--s-md); padding: 0 0 var(--s-sm) var(--s-sm); display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; border-bottom: 1px solid var(--line); }
 .indicator { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 6px; font-size: 13px; color: var(--ink-muted); }
 .indicator b { font-family: var(--font-game); font-weight: 600; font-size: 15px; color: var(--ink); }

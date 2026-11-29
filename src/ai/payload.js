@@ -43,7 +43,7 @@ export function citizenInfo(model, decision, citizen) {
   };
 }
 
-// Plan v3: one entry per affected group, with its needs so the AI can say which one it touches.
+// One entry per affected group, with its needs so the AI can say which one it touches.
 export function groupInfo(model, decision, pid) {
   const i = model.profiles.findIndex((p) => p.id === pid);
   const p = model.profiles[i];

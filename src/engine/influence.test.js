@@ -20,7 +20,7 @@ describe('influence (rule 4)', () => {
   });
 });
 
-describe('influence explanation (plan point 13)', () => {
+describe('influence explanation', () => {
   it('quotes rule 4 from meta.ai_engine_rules and matches tier data', () => {
     const rule = influenceRule(model);
     expect(rule).toMatch(/Influence/);

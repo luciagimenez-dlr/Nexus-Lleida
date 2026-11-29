@@ -1,4 +1,4 @@
-// Plan v2 point 10: the moment matters. Repeating a sector on the same zone
+// The moment matters. Repeating a sector on the same zone
 // tires it out; a zone in crisis amplifies whatever hits it.
 import { MEMORY_SIZE } from './config.js';
 

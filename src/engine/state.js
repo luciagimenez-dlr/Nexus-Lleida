@@ -48,7 +48,7 @@ export function createState(model, seed = 42, config = {}) {
   };
 }
 
-// Plan v2 point 11: N rounds, or reaching the win tier (optionally with a city floor).
+// End of game: N rounds, or reaching the win tier (optionally with a city floor).
 export function checkEnd(state, model) {
   const c = state.config ?? GAME_CONFIG;
   const city = cityOverall(model, state.zones);
